@@ -1,12 +1,14 @@
 # ESA data and complete pipeline guide
 
+The data section applies to all PRISM work. The one-command workflow below runs the historical August 2026 pipeline and exhibit. For the current remedies and audits, use the [README](../README.md) and the section on current analyses at the end.
+
 ## What is already downloaded
 
 `data/raw/train_data.zip` is the labeled ESA Collision Avoidance Challenge training archive. It contains `train_data.csv` with 162,634 CDM rows, 13,154 event IDs, and 103 columns. This is the file PRISM can use for local training and held-out evaluation.
 
 `data/raw/test_data.csv` is the official 2019 challenge test input. Every row has `time_to_tca >= 2`. The `risk` column is a pre-cutoff snapshot, not the final label.
 
-Final official-test labels were released on 25 January 2021 as Zenodo record 4463683 (DOI `10.5281/zenodo.4463683`). PRISM stores that archive as `data/raw/zenodo_4463683.zip` (gitignored). The scored label is `true_risk` in member `Collision Avoidance Challenge - Dataset/kelvins_competition_data/test_data_private.csv` (one row per event, 2167 events, about 150 high-risk). Private CDM fields in that file are not features. The `raw_data/` members are anonymized extracts used by the revision for its archive-semantics audit, not as model features.
+Final official-test labels were released on 25 January 2021 as Zenodo record 4463683 (DOI `10.5281/zenodo.4463683`). PRISM stores that archive as `data/raw/zenodo_4463683.zip` (gitignored). The scored label is `true_risk` in member `Collision Avoidance Challenge - Dataset/kelvins_competition_data/test_data_private.csv` (one row per event, 2167 events, 150 high-risk). Private CDM fields in that file are not features. The `raw_data/` members are anonymized extracts used by the revision for its archive-semantics audit, not as model features.
 
 `event_id` is independently numbered in Kelvins train and test. Numeric ID overlap does not mean the same conjunction. Features come only from `test_data.csv`; labels are joined on `event_id` after cutoff-safe histories are built.
 
@@ -78,5 +80,22 @@ npm run build
 ```
 
 Do not extract or edit the original ZIP in `data/raw/`; keeping it unchanged preserves provenance. Generated feature tables belong in `data/processed/`, transient manifests belong in `data/interim/`, trained files belong in `ml/artifacts/`, and evaluation images belong in `docs/figures/`.
+
+## Current analyses
+
+| Analysis | Reads | Writes |
+|---|---|---|
+| Remedy refit: `ml/src/fmts_review.py` | The three raw files and `experiments/fmts_review.json` | `ml/artifacts/fmts_review` |
+| Source audit: `scripts/audit_fmts_sources.py` | Zenodo archive, metadata, DOI records | Audit JSON in the same directory |
+| Paired summaries: `scripts/summarize_fmts_revision.py` | Saved predictions and reports | Paired strata, simulation aggregate, manuscript numbers |
+| Workload audit: `ml/src/review_budget.py` | Six ESA prediction archives | `experiments/review_budget.json` |
+| Prevalence audit: `ml/src/atom_shift.py` | The same six archives | `experiments/atom_shift.json` |
+| Offline replay: `scripts/reproduce.py` | Saved evidence only | Nothing in the repository |
+
+The cohort keeps events with at least two messages, one at least two days before closest approach, and a final message less than one day before it. That gives 8,293 events and 233 numeric features. `mission_id` is excluded. The official file has 2,167 events, of which 1,673 end at −30 and 150 are high risk.
+
+The two audits need only the saved arrays, so they run without the raw downloads. The refit needs all three raw files and writes over tracked evidence, so run it in a separate copy.
+
+## Where the exhibit code lives
 
 Geometry features live in `ml/src/features.py`. The T−48 ensemble lives in `ml/src/pipeline.py` and `ml/src/inference.py`. Abstention rules live in `ml/src/abstention.py`.

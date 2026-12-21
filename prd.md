@@ -3,6 +3,8 @@
 **Predictive Risk Intelligence for Space Monitoring**  
 An explainable AI copilot for T-48-hour space-debris conjunction risk forecasting
 
+> **Historical document.** This is the August 2026 exhibit contract. It does not describe the FMTS revision, the guarded hurdle, category prediction sets, or the workload and prevalence audits. For current results see [README.md](README.md) and [paper/main.tex](paper/main.tex).
+
 | Field | Value |
 |---|---|
 | Product | PRISM |
@@ -30,7 +32,7 @@ Version 1.0 below remains the original contract. The exhibit is still a CDM fore
 
 Do not quote 3.052. That was an earlier freeze of the August ensemble.
 
-Numbers and scripts: `README.md`, `docs/model-card.md`, `docs/presentation.md`, `ml/artifacts/metrics.json`.
+Numbers and scripts: `README.md`, `docs/model-card.md`, `ml/artifacts/metrics.json`. The presentation script was removed in October 2026 and remains in Git history.
 
 ---
 

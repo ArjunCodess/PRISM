@@ -1,5 +1,7 @@
 # Deploy the PRISM exhibit and API
 
+This guide covers the historical exhibit, which serves the frozen August 2026 floor hurdle. The revision's guarded hurdle, category sets and audits have no API route and are not deployed. Do not present the exhibit's numbers as the current manuscript results.
+
 PRISM is two services. The website talks **only** to the live API. There is no frozen-JSON fallback in development or production. If FastAPI is down, the site shows an error.
 
 - **Website** (`apps/web`): Next.js exhibit.
@@ -9,7 +11,7 @@ Copy `.env.example` to `.env.local` (website) or set the same names on the host.
 
 The intended exhibit is a **local laptop prototype**: Next + FastAPI on the presentation machine, Wi-Fi off if you want, API still running. A public Vercel deploy without an always-on API is a worse exhibit.
 
-There is no public host in this repository. After you deploy, put the website URL in the README.
+There is no public host in this repository. After you deploy, put the website URL in the README's **Historical exhibit** section.
 
 ## What you need
 
@@ -157,6 +159,6 @@ npm run start -- --hostname 127.0.0.1 --port 3000
 
 ## 5. After it is live
 
-Add the public website URL to the README **Exhibit** and **Running** sections so a reader does not have to clone the repo to see the six cases.
+Add the public website URL to the README **Historical exhibit** section so a reader does not have to clone the repo to see the six cases.
 
 Keep the disclaimer on the deployed site: research prototype, not flight software, not an operational decision system.

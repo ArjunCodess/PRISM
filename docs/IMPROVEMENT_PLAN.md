@@ -1,5 +1,21 @@
 # PRISM evidence upgrade
 
+## Status, 21 December 2026
+
+The original plan is kept unchanged below. A, B and C are on `main` at commit `0f09786`.
+
+| Part | Status | Result |
+|---|---|---|
+| A. Fixed workload | Done, exploratory | [Report](../experiments/review_budget.json). At the official 10% budget the combined rank captures 20 of 35 misses, one fewer than persistence alone. Combining ranks is not shown to help. |
+| B. Prevalence sensitivity | Done, exploratory | [Report](../experiments/atom_shift.json). Guarded and direct MAE cross at 68.0% atom mass on official events and at 57.1–61.5% on local redraws. |
+| C. Offline release gate | Works locally, hosted run pending | `verify_release.py` and `reproduce.py` pass locally. The corrected workflow still needs its first GitHub-hosted run after GitHub rejected the original workflow. See the [validation record](FMTS_VALIDATION.md). |
+| Integration | Done | Refit matched all 66 archives. The renderer, both PDFs and the manifests are current. |
+| Consistency pass | Done, awaiting author review | Added redraw, category-set and simulation tables to the supplement, and reported the negative results that the earlier text left out. |
+
+TODO, not run: CI on Linux, a refit on a second platform, author verification, and any test that compares one ranking with another.
+
+## Original plan
+
 The reported risk at the last update is the target. Neither collision truth nor the recording mechanism is identified. Freeze the existing fits and splits. Treat new analyses as exploratory because official labels have already been examined. Redraws overlap and cannot serve as independent replicates. No calendar or object-pair generalization claim is possible.
 
 ## A. Fixed workload benchmark

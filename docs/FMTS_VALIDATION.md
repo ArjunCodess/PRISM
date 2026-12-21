@@ -13,17 +13,54 @@ Install `experiments/release-requirements.txt` in a CPython 3.14 environment, th
 
 The official labels had already been examined, so both analyses are exploratory. Random-allocation tails are unadjusted comparisons against random selection within the same guarded low calls. They do not test one ranking against another, and the overlapping redraws cannot be pooled as independent replicates. The prevalence curves describe how changing mixture weights affects MAE with fixed conditional errors. Conditional errors could change under deployment shift. Both analyses use the last reported risk as their target, and the data do not establish collision truth, the mechanism behind the −30 atom, or calendar and object-pair generalization.
 
-To render the manuscript macros, tables, and figure, run `python scripts/render_audits.py` from the repository root. It reads the two JSON reports and writes `paper/audit_results.tex` and `docs/figures/review-sensitivity.png`. The renderer uses no sampling and runs separately from offline replay. Its `--tex` and `--figure` options direct output elsewhere.
+To render the manuscript macros, tables, and figure, run `python scripts/render_audits.py` from the repository root. It reads the two JSON reports plus `esa_seed42.json` to `esa_seed46.json`, `paired_strata.json` and `simulation_aggregate.json`. It writes `paper/audit_results.tex` and `docs/figures/review-sensitivity.png`. The renderer uses no sampling and runs separately from offline replay. Its `--tex` and `--figure` options direct output elsewhere.
+
+## Documentation and manuscript consistency pass, 21 December 2026
+
+These are the current figures. This pass started from commit `0f09786`, changed no model, prediction, report or analysis setting, and ran no refit. It checked every active document and manuscript claim against the saved outputs and the code that made them. The manuscript now has seven pages and the supplement four.
+
+Commands ran in the working tree with the `.venv` interpreter, CPython 3.14.0 on Windows.
+
+| Command | Exit status and result |
+|---|---|
+| `python scripts/render_audits.py` | 0. A second render to a temporary path matched the shipped TeX and PNG byte for byte. The PNG is unchanged from `0f09786`. |
+| `./scripts/compile-paper.ps1` | 0. No overfull boxes or undefined references. The final pages were rendered and inspected. |
+| `python scripts/verify_release.py --write-manifest --strict` | 0. 235 hashes matched. The regenerated `release_manifest.json` was unchanged, because no evidence file changed. |
+| `python scripts/reproduce.py` | 0. Both analyses matched (seed 42 for the prevalence bootstrap, no random draws for the workload audit). |
+| `python -m pytest -p no:cacheprovider` | 0. 272 passed in two parallel parts (83 in `test_fmts_review.py`, 189 in the rest), with the same two dependency warnings as before. |
+| `python -m ruff check .` | 0. |
+| `git diff --check` | 0. |
+
+Not rerun in this pass: the raw-data refit, the clean export, `mypy`, and the web checks. No code they cover changed, except that `mypy` was not repeated on the extended `render_audits.py`.
+
+### Findings added or corrected
+
+The findings use the saved revision reports and prediction arrays. Tests in `ml/tests/test_render_audits.py` check the manuscript wording against the reports and recompute the redraw tables from the saved predictions. The tests also recompute the redraw-44 non-floor MAE interval from those predictions using 1,000 paired bootstrap resamples with seed 42.
+
+- **Selection.** In all five redraws the guarded candidate ties persistence on validation ESA loss and decision cost, and 37 to 42 of the 70 candidates tie on ESA loss. Non-floor MAE decided. Earlier text said validation ESA loss selected the policy.
+- **Redraw losses.** In redraws 44 and 45 the guarded hurdle adds one false high call, so test ESA loss rises from 0.569 to 0.574 and from 1.869 to 1.886. Earlier text said only that every redraw selects a guard. The redraw-44 non-floor interval, [−1.140,0.028], includes zero.
+- **Review cost.** Earlier text compared the guarded policy with review (0.158) to persistence without review (0.352). Under the same official category-set rule persistence costs 0.150 and direct regression 0.134, so the guarded policy has no advantage on this proxy.
+- **Tail coverage.** Category sets lower the guarded policy's official high-risk coverage from 98.0% to 92.0%. In redraw 46, coverage is 50.0% for direct and 70.0% for guarded. Every high-risk radius equals the largest of 9 to 15 calibration errors.
+- **Simulations.** The guarded policy's failures under stationary clipping at mass 0.2 and under structural-atom drift are now reported, as is universal review in all 20 clipping runs.
+- **Challenge context.** The 0.694 baseline, the 0.556 winning score, the 12-of-97 count, the residual target and the "−30 or lower" caption were checked against the authors' preprint, [arXiv:2008.03069](https://arxiv.org/abs/2008.03069). The journal version was not compared.
+- **Model card.** The 90.4% figure is the share of events accepted. Interval coverage is 90.1%. The 50% bootstrap band covers 26.0% of outcomes, not 25.8%.
+- **This record.** The refit section said seed 42 was used for every bootstrap. The paired intervals inside each ESA and simulation report use that run's own seed (42–46). Paired strata and the prevalence audit use seed 42.
+
+### Open items
+
+- **GitHub-hosted Linux run pending.** GitHub rejected `.github/workflows/research.yml` at `0f09786` before any job started. The unquoted install command on line 20 contained `:all: -r`, which YAML read as mapping syntax. The corrected workflow puts the command in a YAML block scalar and still needs its first GitHub-hosted run.
+- TODO: refit on a second platform, author verification, and any test that compares one ranking with another.
+- The first full test run of this pass had 7 failures, all `OSError`, in tests that write temporary files. The system drive had 1.3 GB free of 586 GB. Low disk space is the likely cause, not a confirmed one. The affected files passed when rerun without code changes, and the complete rerun is the one in the table.
 
 ## Raw ESA refit verification
 
 Run `python ml/src/fmts_review.py --config experiments/fmts_review.json --dataset esa` in a separate repository copy after installing `experiments/requirements-fmts-review.txt` under CPython 3.14.0 and staging the three raw inputs listed in [input provenance](../ml/artifacts/fmts_review/input_provenance.json). The config uses seeds 42–46, CPU fits, and the seed-42 fit for official transfer. The runner checks the seed-42 local event IDs against the frozen split manifest. The pinned Windows run reproduced every array in the six ESA prediction archives and matched the three raw SHA-256 digests. The full refit below extends this to the simulations. To check a refit, compare the regenerated `input_provenance.json` with the shipped digest map, then load each matching `esa_*_predictions.npz` with `numpy.load(..., allow_pickle=False)`, check that the array names agree, and use `numpy.testing.assert_array_equal` on each named array.
 
-## Release verification, 21 December 2026
+## Release verification of commit 0f09786, 21 December 2026 (superseded by the section above)
 
-These are the current figures. Sections marked historical below describe the 2 October 2026 revision and are kept as recorded.
+Page and test counts here describe that commit. Sections marked historical below describe the 2 October 2026 revision and are kept as recorded.
 
-The active manuscript has six pages and the supplement two. `./scripts/compile-paper.ps1` now ends by running `scripts/write_build_manifest.py`, which refreshes `paper/build_manifest.json` with the compiler version, page counts, and hashes of both sources, both PDFs, `audit_results.tex`, the embedded snippets, and both figures. It refuses to write if a log has overfull boxes or reference warnings, or if a PDF is older than one of its inputs. `verify_release.py` checks those hashes and fails if the paper reads an input or figure that the manifest does not record.
+The manuscript had six pages and the supplement two. `./scripts/compile-paper.ps1` now ends by running `scripts/write_build_manifest.py`, which refreshes `paper/build_manifest.json` with the compiler version, page counts, and hashes of both sources, both PDFs, `audit_results.tex`, the embedded snippets, and both figures. It refuses to write if a log has overfull boxes or reference warnings, or if a PDF is older than one of its inputs. `verify_release.py` checks those hashes and fails if the paper reads an input or figure that the manifest does not record.
 
 All commands ran on Windows with CPython 3.14.0. "Working tree" uses the versions in `experiments/requirements-fmts-review.txt`. "Export" is a fresh LF checkout of every tracked and new file, run in a separate environment installed from `experiments/release-requirements.txt`.
 
@@ -43,7 +80,7 @@ All commands ran on Windows with CPython 3.14.0. "Working tree" uses the version
 
 ### Full refit
 
-The current code was copied with the raw inputs into an ignored directory, and all five steps ran there: source audit (14 s), ESA (55 s), simulation (50 s), outputs (2 s), and summary (1 s). Each returned 0. Seeds were 42–46 for the ESA redraws and the simulations, seed 42 for the official transfer, and seed 42 for every bootstrap. No shipped evidence was overwritten.
+The current code was copied with the raw inputs into an ignored directory, and all five steps ran there: source audit (14 s), ESA (55 s), simulation (50 s), outputs (2 s), and summary (1 s). Each returned 0. Seeds were 42–46 for the ESA redraws and the simulations, seed 42 for the official transfer, and seed 42 for the paired strata. The paired intervals inside each report use that run's own seed. No shipped evidence was overwritten.
 
 - All 66 prediction archives were rewritten by the run and are byte-identical to the shipped files: 6 ESA archives with 384 arrays and 60 simulation archives with 4,040 arrays.
 - 74 of 77 JSON reports have identical content. `zenodo_metadata.json` differs only in the order Zenodo returned three communities. `runtime.json` differs only in three source hashes, because the shipped values hash LF files and this checkout has CRLF copies. `artifact_hashes.json` differs in three entries: those two files, and `publisher_reference_checks.json`, whose line endings differ.
@@ -60,7 +97,7 @@ The current code was copied with the raw inputs into an ignored directory, and a
 
 ### Limits
 
-- The CI workflow has not run on GitHub. Its commands passed locally on Windows, and its pins resolve to Linux wheels, but no Linux run is recorded.
+- The workflow commands passed locally on Windows, and the pins resolved to Linux wheels. GitHub rejected the workflow file at `0f09786` before starting a job, so this validation recorded no hosted Linux result.
 - The refit was checked on one machine. Byte equality is not claimed for other platforms or package versions.
 - `numpy==2.4.0` was yanked from PyPI for a backward compatibility bug. It is kept because it is the recorded runtime, and exact pins still install it.
 - The `fmts-2026-submitted` tag exists only in the author's local repository. The commit it names is in the public history of `main`.
