@@ -21,7 +21,6 @@ from evaluate import (
     bootstrap_mae_advantage,
     floor_mask,
     floor_mask_at,
-    floor_sliced_metrics,
     reliability_bins,
 )
 from feature_sets import (
@@ -35,7 +34,6 @@ from features import build_feature_table
 from floor_model import floor_confusion
 from sklearn.impute import SimpleImputer
 from sklearn.linear_model import LinearRegression, LogisticRegression
-from sklearn.metrics import roc_auc_score
 from sklearn.model_selection import GroupShuffleSplit
 from sklearn.pipeline import Pipeline
 from split import subset
@@ -208,7 +206,11 @@ def matched_cohort_horizons(
         test = subset(by_hours[hour], test_common)
         y = test["y"].to_numpy(dtype=float)
         persist = persistence_predict(test)
-        pred = predict_model(fit_xgboost(train), test) if len(train) >= 20 and len(test) >= 8 else persist
+        pred = (
+            predict_model(fit_xgboost(train), test)
+            if len(train) >= 20 and len(test) >= 8
+            else persist
+        )
         floor = floor_mask(y)
         persist_mae = _mae(y, persist)
         model_mae = _mae(y, pred)
@@ -393,7 +395,9 @@ def scientific_baselines(train: pd.DataFrame, test: pd.DataFrame) -> dict[str, o
     families = {
         "persistence": persist,
         "trend": trend,
-        "snapshotOnly": predict_model(fit_xgboost(_keep(train, snapshot_columns())), _keep(test, snapshot_columns())),
+        "snapshotOnly": predict_model(
+            fit_xgboost(_keep(train, snapshot_columns())), _keep(test, snapshot_columns())
+        ),
         "historyOnly": predict_model(fit_xgboost(history_only), _keep(test, history_columns()))
         if len(history_columns())
         else persist,
@@ -425,7 +429,9 @@ def simple_floor_baselines(train: pd.DataFrame, test: pd.DataFrame) -> dict[str,
     train_gap = attach_gap(train)
     test_gap = attach_gap(test)
 
-    def _threshold_rule(series_train: np.ndarray, series_test: np.ndarray, greater: bool) -> dict[str, object]:
+    def _threshold_rule(
+        series_train: np.ndarray, series_test: np.ndarray, greater: bool
+    ) -> dict[str, object]:
         grid = np.nanquantile(series_train, np.linspace(0.05, 0.95, 19))
         best_t = float(grid[0])
         best_f1 = -1.0
@@ -488,9 +494,9 @@ def simple_floor_baselines(train: pd.DataFrame, test: pd.DataFrame) -> dict[str,
 def attach_gap(frame: pd.DataFrame) -> pd.DataFrame:
     out = frame.copy()
     if "dilution_gap" not in out.columns:
-        out["dilution_gap"] = pd.to_numeric(out["max_risk_estimate"], errors="coerce") - pd.to_numeric(
-            out["risk"], errors="coerce"
-        )
+        out["dilution_gap"] = pd.to_numeric(
+            out["max_risk_estimate"], errors="coerce"
+        ) - pd.to_numeric(out["risk"], errors="coerce")
     return out
 
 
@@ -663,7 +669,9 @@ def base_rates(
     }
 
 
-def residual_shap_summary(residual_model, test: pd.DataFrame, max_rows: int = 80) -> dict[str, object]:
+def residual_shap_summary(
+    residual_model, test: pd.DataFrame, max_rows: int = 80
+) -> dict[str, object]:
     try:
         import shap
     except ImportError:
@@ -708,7 +716,9 @@ def _physical_tag(name: str) -> str:
     return "other"
 
 
-def dataset_flow_counts(raw_n_rows: int, raw_n_events: int, n_eligible: int, manifest: dict) -> dict[str, int]:
+def dataset_flow_counts(
+    raw_n_rows: int, raw_n_events: int, n_eligible: int, manifest: dict
+) -> dict[str, int]:
     return {
         "cdmRows": int(raw_n_rows),
         "events": int(raw_n_events),

@@ -65,7 +65,9 @@ def load_floor_hurdle(artifacts: Path, schema: list[str]) -> dict[str, Any]:
     }
 
 
-def predict_floor_hurdle(bundle: dict[str, Any], frame: pd.DataFrame) -> tuple[np.ndarray, np.ndarray]:
+def predict_floor_hurdle(
+    bundle: dict[str, Any], frame: pd.DataFrame
+) -> tuple[np.ndarray, np.ndarray]:
     proba = predict_floor_proba(bundle["classifier"], frame)
     reconstructed = predict_reconstructed(bundle["residual"], frame)
     pred = combine_floor_hurdle(

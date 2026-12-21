@@ -175,7 +175,10 @@ DEMO_SLOTS = [
         "key": "high_now",
         "story": "high",
         "title": "Already at the line",
-        "blurb": "Today's report is already in the ESA high-risk class. The forecast may still call a later drop.",
+        "blurb": (
+            "Today's report is already in the ESA high-risk class. "
+            "The forecast may still call a later drop."
+        ),
     },
     {
         "key": "high_stays",

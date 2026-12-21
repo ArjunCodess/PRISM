@@ -72,7 +72,9 @@ class PrismModel:
         floor_called = float(scored["floorProba"][0]) >= self.bundle["threshold"]
         current_risk = float(series["risk"]) if pd.notna(series.get("risk")) else float("nan")
         miss_distance = (
-            float(series["miss_distance"]) if pd.notna(series.get("miss_distance")) else float("nan")
+            float(series["miss_distance"])
+            if pd.notna(series.get("miss_distance"))
+            else float("nan")
         )
         decision = decide_policy_abstention(
             rule=self.abstention_rule,

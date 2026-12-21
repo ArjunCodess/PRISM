@@ -42,18 +42,6 @@ from evaluate import (  # noqa: E402
     regression_metrics,
     reliability_bins,
 )
-from experiments import (  # noqa: E402
-    abstention_study,
-    cluster_test_failures,
-    dilution_probe,
-    forecast_horizon_table,
-    historical_ablation,
-    leave_one_high_risk_out,
-    repeated_grouped_splits,
-    shap_outcome_contrast,
-    threshold_sweep,
-    error_anatomy,
-)
 from explain import grouped_importance, shap_explainer  # noqa: E402
 from export_demo_cases import assemble_demo_cases, write_json  # noqa: E402
 from features import build_feature_table  # noqa: E402
@@ -75,7 +63,6 @@ from split import grouped_splits, subset  # noqa: E402
 from train_classifier import TrainedClassifier, fit_warning_classifier  # noqa: E402
 from train_regressor import (  # noqa: E402
     TrainedRegressor,
-    fit_residual_xgboost,
     fit_ridge,
     fit_xgboost,
     median_predict,
@@ -84,6 +71,19 @@ from train_regressor import (  # noqa: E402
     predict_reconstructed,
 )
 from validate import validate_cdm_frame  # noqa: E402
+
+from experiments import (  # noqa: E402
+    abstention_study,
+    cluster_test_failures,
+    dilution_probe,
+    error_anatomy,
+    forecast_horizon_table,
+    historical_ablation,
+    leave_one_high_risk_out,
+    repeated_grouped_splits,
+    shap_outcome_contrast,
+    threshold_sweep,
+)
 
 HONEST_DEFINITIONS = {
     "floorExcludedMae": (
@@ -505,7 +505,9 @@ def score_frozen_honest_metrics() -> dict[str, object]:
     else:
         metrics["officialTest"] = score_official_test(ROOT, artifacts)
 
-    exhibit_conformal = json.loads((artifacts / "exhibit_conformal.json").read_text(encoding="utf-8"))
+    exhibit_conformal = json.loads(
+        (artifacts / "exhibit_conformal.json").read_text(encoding="utf-8")
+    )
     hurdle_bundle = load_floor_hurdle(artifacts, schema)
     floor_cal, _ = predict_floor_hurdle(hurdle_bundle, calibration)
     mission_features = build_feature_table(events, include_mission=True)

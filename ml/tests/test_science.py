@@ -22,7 +22,6 @@ from abstention import (  # noqa: E402
 )
 from build_events import build_event_histories  # noqa: E402
 from constants import CUTOFF_DAYS, DEMO_SLOTS, HIGH_RISK_THRESHOLD  # noqa: E402
-from experiments import cluster_test_failures, dilution_probe  # noqa: E402
 from export_demo_cases import story_fit  # noqa: E402
 from feature_sets import (  # noqa: E402
     FAMILIES,
@@ -39,6 +38,8 @@ from train_regressor import (  # noqa: E402
     residual_target,
 )
 from validate import validate_cdm_frame  # noqa: E402
+
+from experiments import cluster_test_failures, dilution_probe  # noqa: E402
 
 
 def test_feature_families_are_nested() -> None:
@@ -332,6 +333,7 @@ def test_dilution_probe_logistic_recovers_floor_signal() -> None:
 
 def test_repeated_splits_and_loo_run_on_synthetic() -> None:
     from constants import HIGH_RISK_THRESHOLD
+
     from experiments import leave_one_high_risk_out, repeated_grouped_splits
 
     frame = validate_cdm_frame(generate_synthetic_cdms(n_events=60, seed=5))

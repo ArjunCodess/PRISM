@@ -114,7 +114,9 @@ def case_briefing(story: str, persist: float, pred: float, actual: float, abstai
     if story == "high_now":
         if pred >= HIGH_RISK_THRESHOLD:
             return f"Today {today}. Already at the ESA class; the forecast stays there ({guess})."
-        return f"Today {today}. Already at the ESA class; the forecast calls a later drop ({guess})."
+        return (
+            f"Today {today}. Already at the ESA class; the forecast calls a later drop ({guess})."
+        )
     if story == "high_stays":
         return f"Today {today}. Forecast copies today's report ({guess})."
     if story == "high_drop":

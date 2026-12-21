@@ -39,6 +39,8 @@ addopts = "-q"
 [tool.ruff]
 line-length = 100
 target-version = "py311"
+# The submitted packages are preserved byte for byte, so lint must not rewrite them.
+extend-exclude = ["submissions"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP"]
