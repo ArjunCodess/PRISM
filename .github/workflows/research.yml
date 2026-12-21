@@ -1,0 +1,36 @@
+name: research
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  offline-release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - name: Install pinned research dependencies
+        run: python -m pip install --only-binary=:all: -r experiments/release-requirements.txt
+      - name: Verify recorded evidence offline
+        run: python scripts/verify_release.py --strict
+      - name: Lint all sources outside the preserved submissions
+        run: python -m ruff check .
+      - name: Research tests
+        run: python -m pytest -p no:cacheprovider ml/tests
+      - name: Replay recorded analyses offline
+        run: python scripts/reproduce.py
+      # The figure is drawn but not compared: its bytes depend on the platform. The tests
+      # check the input digest stored in the tracked PNG instead.
+      - name: Render audit outputs and compare the TeX
+        run: |
+          python scripts/render_audits.py \
+            --tex "$RUNNER_TEMP/audit_results.tex" \
+            --figure "$RUNNER_TEMP/review-sensitivity.png"
+          diff -u paper/audit_results.tex "$RUNNER_TEMP/audit_results.tex"
