@@ -31,8 +31,9 @@ $latexmkOk = [bool](Get-Command latexmk -ErrorAction SilentlyContinue)
 $pdflatexOk = [bool](Get-Command pdflatex -ErrorAction SilentlyContinue)
 
 if ($latexmkOk -and $perlOk) {
-    Write-Host "latexmk -pdf"
-    & latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
+    # -g rebuilds even when no input changed, so the PDF is never older than its inputs.
+    Write-Host "latexmk -g -pdf"
+    & latexmk -g -pdf -interaction=nonstopmode -halt-on-error main.tex
     if ($LASTEXITCODE -ne 0) {
         throw "latexmk failed. See paper/main.log."
     }
@@ -59,3 +60,10 @@ if (Test-Path (Join-Path $paper "supplement.tex")) {
     if ($LASTEXITCODE -ne 0) { throw "supplement pdflatex failed" }
     Write-Host "Wrote $(Join-Path $paper 'supplement.pdf')"
 }
+
+# Record source, figure and PDF hashes. This step fails on layout or reference warnings.
+$root = Split-Path $PSScriptRoot -Parent
+$python = Join-Path $root ".venv/Scripts/python.exe"
+if (-not (Test-Path $python)) { $python = "python" }
+& $python (Join-Path $PSScriptRoot "write_build_manifest.py")
+if ($LASTEXITCODE -ne 0) { throw "Paper compiled, but paper/build_manifest.json was not refreshed." }
