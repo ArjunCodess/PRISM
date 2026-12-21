@@ -4,21 +4,21 @@
   "exit_status": 0,
   "artifacts": {
     "main.tex": {
-      "sha256": "bbccd7b5ba2da15603fec27903270a921c340b366ff57595951eb21d29b510a5"
+      "sha256": "842d4348475f02109dc98b6f62dd7e71e099e77f02017abd4f3f8260972d0839"
     },
     "main.pdf": {
-      "sha256": "4ef4f42fe6cd8ff276e57e58be8e0b1c6db2e065e610cf641a556188c2cb3633",
-      "pages": 6
+      "sha256": "08271a4dc93e9186f8affdc301bc8fc093ba660b57e052a9fb289a862d9f501b",
+      "pages": 7
     },
     "supplement.tex": {
-      "sha256": "267eb435216f142863762b17815b5b036ffd984e48facbd56f34e6836c25b389"
+      "sha256": "72db9346cf96d8c4bd3708468f40643d5f837ade2905ac04458d907ab5d839fd"
     },
     "supplement.pdf": {
-      "sha256": "ba72bfb07fb8e2c6f70ed6ed91989e57af7ee7bb728d6234c9cc2085e54a77aa",
-      "pages": 2
+      "sha256": "135deb2477d29da0987937b9d35a3b5abe8592ce162e89f09f2f5b9ca8c20449",
+      "pages": 4
     },
     "audit_results.tex": {
-      "sha256": "50fce25d1e5e2487af02abd9b5add8ec2f72ac8b1923515fed078805f5496d5d"
+      "sha256": "26db9528eb04a5b76ccd5bbe13aab9be38b39ea696a9a440d026c351578892c8"
     },
     "fmts_review_numbers.tex": {
       "sha256": "69ec1d12d1a7dafbae6c163b6bcf50e15e9a122daef5e639a02596b710931ecc"
