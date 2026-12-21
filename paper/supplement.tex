@@ -2,11 +2,13 @@
 \usepackage[margin=1in]{geometry}
 \usepackage{hyperref}
 \hypersetup{hidelinks}
+\setlength{\belowcaptionskip}{6pt}
 \input{audit_results}
 \setlength{\emergencystretch}{1em}
 \title{PRISM revision artifact guide}
 \author{Arjun Vijay Prakash}
 \date{21 December 2026}
+\renewcommand{\thetable}{S\arabic{table}}
 \begin{document}
 \maketitle
 The original submission remains under submissions/fmts\_2026 and at commit 091d7c4, tagged fmts-2026-submitted.
@@ -17,6 +19,14 @@ The directory ml/artifacts/fmts\_review contains five ESA redraw reports, offici
 
 Known clipping, structural atoms, and missing-update conventions are simulated assumptions, not asserted ESA semantics. Structural-atom and missing-update simulations are observationally identical by construction. Calendar ordering is tested in simulation, not inferred from randomized ESA IDs. No second empirical domain, foundation-model efficacy, latent collision probability, or manoeuvre benefit is claimed.
 
+\section*{Saved revision results}
+Tables~\ref{tab:models} to~\ref{tab:sims} are rendered from the saved JSON reports by scripts/render\_audits.py. They add no fits, resamples, or tests. They complete the main text, which quotes selected values. Residual regression is omitted from the redraw and simulation tables only for space; its results are in the same files.
+
+Table~\ref{tab:models} gives point metrics with paired intervals. Stratum intervals resample within the stratum with seed 42. Table~\ref{tab:coverage} compares marginal and category sets and shows the review burden for every model under the same rule. Table~\ref{tab:redraws} reports the five overlapping redraws, whose intervals use the redraw's own seed. ``Ties'' counts the candidates, out of 70, whose validation challenge loss equals that of the selected policy; persistence is always among them. Table~\ref{tab:redrawsets} shows how category sets depend on a handful of high-risk calibration events. In every redraw the corrected rank equals the number of those events, so the radius is the largest calibration error.
+
+\section*{Simulation design}
+Each run draws two standard normal covariates $a,b$ and a latent risk $-12+5a+2b$ plus normal noise with standard deviation 2. Drift adds 3 from the 65th percentile of event order, which is the start of calibration. Clipping shifts the latent risk so that approximately the requested share falls at or below $-30$, then clips to $[-30,0]$. The atom mechanisms assign $-30$ with a logistic probability that decreases in $a$ and, under drift, falls further; other targets are clipped to $[-29.99,0]$. Four preceding observations are noisy versions of the unshifted signal with standard deviation 3. Under clipping these observations are not moved with the target, which makes persistence a poor forecast by construction. Structural-atom and missing-update rows in Table~\ref{tab:sims} are identical because they use the same data under two interpretations. They are one experiment, not two.
+
 \section*{Workload and prevalence audits}
 Both audits read the saved prediction arrays and are exploratory. Run these commands from the repository root, in this order:
 \begin{verbatim}
@@ -24,7 +34,7 @@ python ml/src/review_budget.py
 python ml/src/atom_shift.py
 python scripts/render_audits.py
 \end{verbatim}
-The first command uses exact counting and no random draws. The second uses NumPy's default generator with seed 42 in every split and 1,000 paired event resamples. Their outputs, review\_budget.json and atom\_shift.json, are in the experiments directory. The third writes the tables below, the manuscript values, and the review-sensitivity.png figure. The recorded run used CPython 3.14.0, NumPy 2.4.0, and Matplotlib 3.10.8.
+The first command uses exact counting and no random draws. The second uses NumPy's default generator with seed 42 in every split and 1,000 paired event resamples. Their outputs, review\_budget.json and atom\_shift.json, are in the experiments directory. The third writes every table in this supplement, the audit values in the manuscript, and the review-sensitivity.png figure. The recorded run used CPython 3.14.0, NumPy 2.4.0, and Matplotlib 3.10.8.
 
 Table~\ref{tab:budget} reports every budget. Redraws overlap and are not independent replicates, so their tail probabilities must not be combined. The probabilities compare a ranking with random allocation, not with another ranking, and are unadjusted. Every alternative tie break at a budget boundary gives the same capture count.
 
@@ -32,7 +42,47 @@ Table~\ref{tab:shift} reports the crossover mass between guarded and direct MAE 
 
 \begin{table}[p]
 \centering\scriptsize
-\setlength{\tabcolsep}{3.5pt}\renewcommand{\arraystretch}{1.25}
+\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\caption{Point metrics for the seed-42 fits. Error columns are stratum MAEs. The last two columns are paired differences from persistence with 95\% bootstrap intervals; negative favors the model. Raw high risk uses unclipped forecasts.}
+\label{tab:models}
+\AuditModelTable
+\end{table}
+
+\begin{table}[p]
+\centering\scriptsize
+\setlength{\tabcolsep}{3.5pt}\renewcommand{\arraystretch}{1.1}
+\caption{Nominal 90\% prediction sets for the seed-42 fits, in percent. Accepted misses are high-risk reports that a policy calls low without review. Proxy costs assume that review always resolves the case. High-risk counts are 9 local and 150 official.}
+\label{tab:coverage}
+\AuditCoverageTable
+\end{table}
+
+\begin{table}[p]
+\centering\scriptsize
+\setlength{\tabcolsep}{3.5pt}\renewcommand{\arraystretch}{1.1}
+\caption{Local redraws. P is persistence and G the guarded policy. False high counts high calls on low-risk reports. Every selected policy uses the guard. The last column has a 95\% paired bootstrap interval.}
+\label{tab:redraws}
+\AuditRedrawTable
+\end{table}
+
+\begin{table}[p]
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\caption{High-risk coverage and review burden across redraws, in percent except for counts.}
+\label{tab:redrawsets}
+\AuditRedrawSetTable
+\end{table}
+
+\begin{table}[p]
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\caption{Simulation means over five seeds. P is persistence, D direct, M mixture mean, H prior hurdle, G guarded, and T Tobit, which is fitted only under known clipping. Costs are the no-review proxy. The last column is the guarded policy's category-set review rate.}
+\label{tab:sims}
+\AuditSimulationTable
+\end{table}
+
+\begin{table}[p]
+\centering\scriptsize
+\setlength{\tabcolsep}{3.5pt}\renewcommand{\arraystretch}{1.1}
 \caption{Review of guarded low calls. Random is the expected capture count; C is misses captured, R is residual misses, and $P$ is the exact one-sided probability that random review captures at least C.}
 \label{tab:budget}
 \AuditBudgetTable
@@ -40,11 +90,11 @@ Table~\ref{tab:shift} reports the crossover mass between guarded and direct MAE 
 
 \begin{table}[p]
 \centering\scriptsize
-\setlength{\tabcolsep}{3.5pt}\renewcommand{\arraystretch}{1.25}
+\setlength{\tabcolsep}{3.5pt}\renewcommand{\arraystretch}{1.1}
 \caption{Prevalence sensitivity with 95\% percentile intervals. Mass is the observed atom share. Negative differences favor the guarded policy.}
 \label{tab:shift}
 \AuditShiftTable
 \end{table}
 
-The author reports no funding and no conflicts. Codex assisted in research, coding, execution, artifacts, and writing. Claude Code assisted with rendering, testing, and describing the workload and prevalence audits. Author approval, independent verification, and earlier AI-use history remain pending.
+The author reports no funding and no conflicts. Codex assisted in research, coding, execution, artifacts, and writing. Claude Code assisted with rendering, testing, and describing the workload and prevalence audits, and with the consistency pass that added Tables~\ref{tab:models} to~\ref{tab:sims}. Author approval, independent verification, and earlier AI-use history remain pending.
 \end{document}
