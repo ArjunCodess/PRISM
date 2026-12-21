@@ -1,0 +1,1558 @@
+{
+  "method": {
+    "candidates": "events with decision_hurdle < -6; guarded high calls are not reviewed",
+    "miss": "candidate whose last reported log10(Pc) is >= -6",
+    "combined": "equal-weight sum of persistence and direct midranks among candidates",
+    "budget": "floor(percent * all events / 100), capped at the candidate count",
+    "ties": "ascending event_id; tie_break_captures spans every other boundary tie break",
+    "random": "uniform draw without replacement from the same candidates, same budget",
+    "tail": "exact hypergeometric P(random captures >= observed captures), one-sided"
+  },
+  "limits": [
+    "Exploratory: official labels were examined before this analysis.",
+    "Redraws overlap and are not independent replicates; tails must not be pooled.",
+    "Tail probabilities are not adjusted for multiple budgets, rankings or splits.",
+    "Tails compare with random allocation only, not one ranking with another.",
+    "The target is the last reported risk, not collision truth."
+  ],
+  "focal_descriptive_contrast": {
+    "split": "official",
+    "budget_percent": 10,
+    "combined_captured": 20,
+    "combined_minus_persistence": -1,
+    "combined_minus_direct": 2,
+    "combined_minus_random_expectation": 16.199095022624434
+  },
+  "splits": {
+    "redraw_seed42": {
+      "input": "esa_seed42_test_predictions.npz",
+      "input_sha256": "3a9c0622a6fad99d82b2b0b34fae8883b9c790ed7cbe516b872a35a75c7ab786",
+      "events": 1659,
+      "guarded_high_calls": 61,
+      "guarded_low_calls": 1598,
+      "reported_high_events": 9,
+      "misses_before_review": 2,
+      "budgets": {
+        "1": {
+          "requested_reviews": 16,
+          "reviews": 16,
+          "random": {
+            "expected_captured": 0.02002503128911139,
+            "expected_residual_misses": 1.9799749687108885
+          },
+          "rankings": {
+            "combined": {
+              "captured": 0,
+              "residual_misses": 2,
+              "capture_fraction": 0.0,
+              "random_tail_probability": 1.0,
+              "tie_break_captures": {
+                "tied_at_boundary": 1,
+                "taken_from_tie": 1,
+                "min": 0,
+                "max": 0,
+                "mean": 0.0
+              },
+              "tie_break_tail_probability_range": [
+                1.0,
+                1.0
+              ]
+            },
+            "persistence": {
+              "captured": 0,
+              "residual_misses": 2,
+              "capture_fraction": 0.0,
+              "random_tail_probability": 1.0,
+              "tie_break_captures": {
+                "tied_at_boundary": 1,
+                "taken_from_tie": 1,
+                "min": 0,
+                "max": 0,
+                "mean": 0.0
+              },
+              "tie_break_tail_probability_range": [
+                1.0,
+                1.0
+              ]
+            },
+            "direct": {
+              "captured": 0,
+              "residual_misses": 2,
+              "capture_fraction": 0.0,
+              "random_tail_probability": 1.0,
+              "tie_break_captures": {
+                "tied_at_boundary": 1,
+                "taken_from_tie": 1,
+                "min": 0,
+                "max": 0,
+                "mean": 0.0
+              },
+              "tie_break_tail_probability_range": [
+                1.0,
+                1.0
+              ]
+            }
+          }
+        },
+        "5": {
+          "requested_reviews": 82,
+          "reviews": 82,
+          "random": {
+            "expected_captured": 0.10262828535669587,
+            "expected_residual_misses": 1.8973717146433042
+          },
+          "rankings": {
+            "combined": {
+              "captured": 0,
+              "residual_misses": 2,
+              "capture_fraction": 0.0,
+              "random_tail_probability": 1.0,
+              "tie_break_captures": {
+                "tied_at_boundary": 1,
+                "taken_from_tie": 1,
+                "min": 0,
+                "max": 0,
+                "mean": 0.0
+              },
+              "tie_break_tail_probability_range": [
+                1.0,
+                1.0
+              ]
+            },
+            "persistence": {
+              "captured": 0,
+              "residual_misses": 2,
+              "capture_fraction": 0.0,
+              "random_tail_probability": 1.0,
+              "tie_break_captures": {
+                "tied_at_boundary": 1,
+                "taken_from_tie": 1,
+                "min": 0,
+                "max": 0,
+                "mean": 0.0
+              },
+              "tie_break_tail_probability_range": [
+                1.0,
+                1.0
+              ]
+            },
+            "direct": {
+              "captured": 0,
+              "residual_misses": 2,
+              "capture_fraction": 0.0,
+              "random_tail_probability": 1.0,
+              "tie_break_captures": {
+                "tied_at_boundary": 1,
+                "taken_from_tie": 1,
+                "min": 0,
+                "max": 0,
+                "mean": 0.0
+              },
+              "tie_break_tail_probability_range": [
+                1.0,
+                1.0
+              ]
+            }
+          }
+        },
+        "10": {
+          "requested_reviews": 165,
+          "reviews": 165,
+          "random": {
+            "expected_captured": 0.2065081351689612,
+            "expected_residual_misses": 1.7934918648310387
+          },
+          "rankings": {
+            "combined": {
+              "captured": 1,
+              "residual_misses": 1,
+              "capture_fraction": 0.5,
+              "random_tail_probability": 0.19590471182277786,
+              "tie_break_captures": {
+                "tied_at_boundary": 2,
+                "taken_from_tie": 2,
+                "min": 1,
+                "max": 1,
+                "mean": 1.0
+              },
+              "tie_break_tail_probability_range": [
+                0.19590471182277786,
+                0.19590471182277786
+              ]
+            },
+            "persistence": {
+              "captured": 1,
+              "residual_misses": 1,
+              "capture_fraction": 0.5,
+              "random_tail_probability": 0.19590471182277786,
+              "tie_break_captures": {
+                "tied_at_boundary": 1,
+                "taken_from_tie": 1,
+                "min": 1,
+                "max": 1,
+                "mean": 1.0
+              },
+              "tie_break_tail_probability_range": [
+                0.19590471182277786,
+                0.19590471182277786
+              ]
+            },
+            "direct": {
+              "captured": 0,
+              "residual_misses": 2,
+              "capture_fraction": 0.0,
+              "random_tail_probability": 1.0,
+              "tie_break_captures": {
+                "tied_at_boundary": 1,
+                "taken_from_tie": 1,
+                "min": 0,
+                "max": 0,
+                "mean": 0.0
+              },
+              "tie_break_tail_probability_range": [
+                1.0,
+                1.0
+              ]
+            }
+          }
+        },
+        "20": {
+          "requested_reviews": 331,
+          "reviews": 331,
+          "random": {
+            "expected_captured": 0.4142678347934919,
+            "expected_residual_misses": 1.5857321652065082
+          },
+          "rankings": {
+            "combined": {
+              "captured": 2,
+              "residual_misses": 0,
+              "capture_fraction": 1.0,
+              "random_tail_probability": 0.04280162350715477,
+              "tie_break_captures": {
+                "tied_at_boundary": 1,
+                "taken_from_tie": 1,
+                "min": 2,
+                "max": 2,
+                "mean": 2.0
+              },
+              "tie_break_tail_probability_range": [
+                0.04280162350715477,
+                0.04280162350715477
+              ]
+            },
+            "persistence": {
+              "captured": 2,
+              "residual_misses": 0,
+              "capture_fraction": 1.0,
+              "random_tail_probability": 0.04280162350715477,
+              "tie_break_captures": {
+                "tied_at_boundary": 1,
+                "taken_from_tie": 1,
+                "min": 2,
+                "max": 2,
+                "mean": 2.0
+              },
+              "tie_break_tail_probability_range": [
+                0.04280162350715477,
+                0.04280162350715477
+              ]
+            },
+            "direct": {
+              "captured": 2,
+              "residual_misses": 0,
+              "capture_fraction": 1.0,
+              "random_tail_probability": 0.04280162350715477,
+              "tie_break_captures": {
+                "tied_at_boundary": 1,
+                "taken_from_tie": 1,
+                "min": 2,
+                "max": 2,
+                "mean": 2.0
+              },
+              "tie_break_tail_probability_range": [
+                0.04280162350715477,
+                0.04280162350715477
+              ]
+            }
+          }
+        }
+      }
+    },
+    "redraw_seed43": {
+      "input": "esa_seed43_test_predictions.npz",
+      "input_sha256": "5aabe18e7a42f5eeb16df6421a516dbd9da5aa26c22e3489d8fbbf56ac4cffa9",
+      "events": 1659,
+      "guarded_high_calls": 57,
+      "guarded_low_calls": 1602,
+      "reported_high_events": 14,
+      "misses_before_review": 3,
+      "budgets": {
+        "1": {
+          "requested_reviews": 16,
+          "reviews": 16,
+          "random": {
+            "expected_captured": 0.0299625468164794,
+            "expected_residual_misses": 2.9700374531835205
+          },
+          "rankings": {
+            "combined": {
+              "captured": 0,
+              "residual_misses": 3,
+              "capture_fraction": 0.0,
+              "random_tail_probability": 1.0,
+              "tie_break_captures": {
+                "tied_at_boundary": 1,
+                "taken_from_tie": 1,
+                "min": 0,
+                "max": 0,
+                "mean": 0.0
+              },
+              "tie_break_tail_probability_range": [
+                1.0,
+                1.0
+              ]
+            },
+            "persistence": {
+              "captured": 1,
+              "residual_misses": 2,
+              "capture_fraction": 0.3333333333333333,
+              "random_tail_probability": 0.029682642168869174,
+              "tie_break_captures": {
+                "tied_at_boundary": 1,
+                "taken_from_tie": 1,
+                "min": 1,
+                "max": 1,
+                "mean": 1.0
+              },
+              "tie_break_tail_probability_range": [
+                0.029682642168869174,
+                0.029682642168869174
+              ]
+            },
+            "direct": {
+              "captured": 0,
+              "residual_misses": 3,
+              "capture_fraction": 0.0,
+              "random_tail_probability": 1.0,
+              "tie_break_captures": {
+                "tied_at_boundary": 1,
+                "taken_from_tie": 1,
+                "min": 0,
+                "max": 0,
+                "mean": 0.0
+              },
+              "tie_break_tail_probability_range": [
+                1.0,
+                1.0
+              ]
+            }
+          }
+        },
+        "5": {
+          "requested_reviews": 82,
+          "reviews": 82,
+          "random": {
+            "expected_captured": 0.15355805243445692,
+            "expected_residual_misses": 2.846441947565543
+          },
+          "rankings": {
+            "combined": {
+              "captured": 1,
+              "residual_misses": 2,
+              "capture_fraction": 0.3333333333333333,
+              "random_tail_probability": 0.14591851534738354,
+              "tie_break_captures": {
+                "tied_at_boundary": 2,
+                "taken_from_tie": 2,
+                "min": 1,
+                "max": 1,
+                "mean": 1.0
+              },
+              "tie_break_tail_probability_range": [
+                0.14591851534738354,
+                0.14591851534738354
+              ]
+            },
+            "persistence": {
+              "captured": 2,
+              "residual_misses": 1,
+              "capture_fraction": 0.6666666666666666,
+              "random_tail_probability": 0.007510053407631466,
+              "tie_break_captures": {
+                "tied_at_boundary": 1,
+                "taken_from_tie": 1,
+                "min": 2,
+                "max": 2,
+                "mean": 2.0
+              },
+              "tie_break_tail_probability_range": [
+                0.007510053407631466,
+                0.007510053407631466
+              ]
+            },
+            "direct": {
+              "captured": 0,
+              "residual_misses": 3,
+              "capture_fraction": 0.0,
+              "random_tail_probability": 1.0,
+              "tie_break_captures": {
+                "tied_at_boundary": 1,
+                "taken_from_tie": 1,
+                "min": 0,
+                "max": 0,
+                "mean": 0.0
+              },
+              "tie_break_tail_probability_range": [
+                1.0,
+                1.0
+              ]
+            }
+          }
+        },
+        "10": {
+          "requested_reviews": 165,
+          "reviews": 165,
+          "random": {
+            "expected_captured": 0.3089887640449438,
+            "expected_residual_misses": 2.691011235955056
+          },
+          "rankings": {
+            "combined": {
+              "captured": 2,
+              "residual_misses": 1,
+              "capture_fraction": 0.6666666666666666,
+              "random_tail_probability": 0.02950189722247565,
+              "tie_break_captures": {
+                "tied_at_boundary": 1,
+                "taken_from_tie": 1,
+                "min": 2,
+                "max": 2,
+                "mean": 2.0
+              },
+              "tie_break_tail_probability_range": [
+                0.02950189722247565,
+                0.02950189722247565
+              ]
+            },
+            "persistence": {
+              "captured": 2,
+              "residual_misses": 1,
+              "capture_fraction": 0.6666666666666666,
+              "random_tail_probability": 0.02950189722247565,
+              "tie_break_captures": {
+                "tied_at_boundary": 1,
+                "taken_from_tie": 1,
+                "min": 2,
+                "max": 2,
+                "mean": 2.0
+              },
+              "tie_break_tail_probability_range": [
+                0.02950189722247565,
+                0.02950189722247565
+              ]
+            },
+            "direct": {
+              "captured": 1,
+              "residual_misses": 2,
+              "capture_fraction": 0.3333333333333333,
+              "random_tail_probability": 0.2784120323908044,
+              "tie_break_captures": {
+                "tied_at_boundary": 1,
+                "taken_from_tie": 1,
+                "min": 1,
+                "max": 1,
+                "mean": 1.0
+              },
+              "tie_break_tail_probability_range": [
+                0.2784120323908044,
+                0.2784120323908044
+              ]
+            }
+          }
+        },
+        "20": {
+          "requested_reviews": 331,
+          "reviews": 331,
+          "random": {
+            "expected_captured": 0.6198501872659176,
+            "expected_residual_misses": 2.3801498127340825
+          },
+          "rankings": {
+            "combined": {
+              "captured": 3,
+              "residual_misses": 0,
+              "capture_fraction": 1.0,
+              "random_tail_probability": 0.008757174530431589,
+              "tie_break_captures": {
+                "tied_at_boundary": 2,
+                "taken_from_tie": 1,
+                "min": 3,
+                "max": 3,
+                "mean": 3.0
+              },
+              "tie_break_tail_probability_range": [
+                0.008757174530431589,
+                0.008757174530431589
+              ]
+            },
+            "persistence": {
+              "captured": 2,
+              "residual_misses": 1,
+              "capture_fraction": 0.6666666666666666,
+              "random_tail_probability": 0.11024989940743964,
+              "tie_break_captures": {
+                "tied_at_boundary": 1,
+                "taken_from_tie": 1,
+                "min": 2,
+                "max": 2,
+                "mean": 2.0
+              },
+              "tie_break_tail_probability_range": [
+                0.11024989940743964,
+                0.11024989940743964
+              ]
+            },
+            "direct": {
+              "captured": 3,
+              "residual_misses": 0,
+              "capture_fraction": 1.0,
+              "random_tail_probability": 0.008757174530431589,
+              "tie_break_captures": {
+                "tied_at_boundary": 1,
+                "taken_from_tie": 1,
+                "min": 3,
+                "max": 3,
+                "mean": 3.0
+              },
+              "tie_break_tail_probability_range": [
+                0.008757174530431589,
+                0.008757174530431589
+              ]
+            }
+          }
+        }
+      }
+    },
+    "redraw_seed44": {
+      "input": "esa_seed44_test_predictions.npz",
+      "input_sha256": "f11febe135c562c7c4210e72187ac19c3c4095b78e5ae1646b94d2127314eae1",
+      "events": 1659,
+      "guarded_high_calls": 58,
+      "guarded_low_calls": 1601,
+      "reported_high_events": 11,
+      "misses_before_review": 4,
+      "budgets": {
+        "1": {
+          "requested_reviews": 16,
+          "reviews": 16,
+          "random": {
+            "expected_captured": 0.03997501561524047,
+            "expected_residual_misses": 3.9600249843847597
+          },
+          "rankings": {
+            "combined": {
+              "captured": 1,
+              "residual_misses": 3,
+              "capture_fraction": 0.25,
+              "random_tail_probability": 0.0394161415360495,
+              "tie_break_captures": {
+                "tied_at_boundary": 2,
+                "taken_from_tie": 1,
+                "min": 1,
+                "max": 1,
+                "mean": 1.0
+              },
+              "tie_break_tail_probability_range": [
+                0.0394161415360495,
+                0.0394161415360495
+              ]
+            },
+            "persistence": {
+              "captured": 1,
+              "residual_misses": 3,
+              "capture_fraction": 0.25,
+              "random_tail_probability": 0.0394161415360495,
+              "tie_break_captures": {
+                "tied_at_boundary": 1,
+                "taken_from_tie": 1,
+                "min": 1,
+                "max": 1,
+                "mean": 1.0
+              },
+              "tie_break_tail_probability_range": [
+                0.0394161415360495,
+                0.0394161415360495
+              ]
+            },
+            "direct": {
+              "captured": 0,
+              "residual_misses": 4,
+              "capture_fraction": 0.0,
+              "random_tail_probability": 1.0,
+              "tie_break_captures": {
+                "tied_at_boundary": 1,
+                "taken_from_tie": 1,
+                "min": 0,
+                "max": 0,
+                "mean": 0.0
+              },
+              "tie_break_tail_probability_range": [
+                1.0,
+                1.0
+              ]
+            }
+          }
+        },
+        "5": {
+          "requested_reviews": 82,
+          "reviews": 82,
+          "random": {
+            "expected_captured": 0.20487195502810743,
+            "expected_residual_misses": 3.7951280449718925
+          },
+          "rankings": {
+            "combined": {
+              "captured": 3,
+              "residual_misses": 1,
+              "capture_fraction": 0.75,
+              "random_tail_probability": 0.0004996666483659516,
+              "tie_break_captures": {
+                "tied_at_boundary": 1,
+                "taken_from_tie": 1,
+                "min": 3,
+                "max": 3,
+                "mean": 3.0
+              },
+              "tie_break_tail_probability_range": [
+                0.0004996666483659516,
+                0.0004996666483659516
+              ]
+            },
+            "persistence": {
+              "captured": 3,
+              "residual_misses": 1,
+              "capture_fraction": 0.75,
+              "random_tail_probability": 0.0004996666483659516,
+              "tie_break_captures": {
+                "tied_at_boundary": 1,
+                "taken_from_tie": 1,
+                "min": 3,
+                "max": 3,
+                "mean": 3.0
+              },
+              "tie_break_tail_probability_range": [
+                0.0004996666483659516,
+                0.0004996666483659516
+              ]
+            },
+            "direct": {
+              "captured": 3,
+              "residual_misses": 1,
+              "capture_fraction": 0.75,
+              "random_tail_probability": 0.0004996666483659516,
+              "tie_break_captures": {
+                "tied_at_boundary": 1,
+                "taken_from_tie": 1,
+                "min": 3,
+                "max": 3,
+                "mean": 3.0
+              },
+              "tie_break_tail_probability_range": [
+                0.0004996666483659516,
+                0.0004996666483659516
+              ]
+            }
+          }
+        },
+        "10": {
+          "requested_reviews": 165,
+          "reviews": 165,
+          "random": {
+            "expected_captured": 0.4122423485321674,
+            "expected_residual_misses": 3.5877576514678324
+          },
+          "rankings": {
+            "combined": {
+              "captured": 4,
+              "residual_misses": 0,
+              "capture_fraction": 1.0,
+              "random_tail_probability": 0.00010916762394640348,
+              "tie_break_captures": {
+                "tied_at_boundary": 1,
+                "taken_from_tie": 1,
+                "min": 4,
+                "max": 4,
+                "mean": 4.0
+              },
+              "tie_break_tail_probability_range": [
+                0.00010916762394640348,
+                0.00010916762394640348
+              ]
+            },
+            "persistence": {
+              "captured": 3,
+              "residual_misses": 1,
+              "capture_fraction": 0.75,
+              "random_tail_probability": 0.003979901154490487,
+              "tie_break_captures": {
+                "tied_at_boundary": 1,
+                "taken_from_tie": 1,
+                "min": 3,
+                "max": 3,
+                "mean": 3.0
+              },
+              "tie_break_tail_probability_range": [
+                0.003979901154490487,
+                0.003979901154490487
+              ]
+            },
+            "direct": {
+              "captured": 4,
+              "residual_misses": 0,
+              "capture_fraction": 1.0,
+              "random_tail_probability": 0.00010916762394640348,
+              "tie_break_captures": {
+                "tied_at_boundary": 1,
+                "taken_from_tie": 1,
+                "min": 4,
+                "max": 4,
+                "mean": 4.0
+              },
+              "tie_break_tail_probability_range": [
+                0.00010916762394640348,
+                0.00010916762394640348
+              ]
+            }
+          }
+        },
+        "20": {
+          "requested_reviews": 331,
+          "reviews": 331,
+          "random": {
+            "expected_captured": 0.8269831355402874,
+            "expected_residual_misses": 3.1730168644597128
+          },
+          "rankings": {
+            "combined": {
+              "captured": 4,
+              "residual_misses": 0,
+              "capture_fraction": 1.0,
+              "random_tail_probability": 0.001800839972754585,
+              "tie_break_captures": {
+                "tied_at_boundary": 1,
+                "taken_from_tie": 1,
+                "min": 4,
+                "max": 4,
+                "mean": 4.0
+              },
+              "tie_break_tail_probability_range": [
+                0.001800839972754585,
+                0.001800839972754585
+              ]
+            },
+            "persistence": {
+              "captured": 4,
+              "residual_misses": 0,
+              "capture_fraction": 1.0,
+              "random_tail_probability": 0.001800839972754585,
+              "tie_break_captures": {
+                "tied_at_boundary": 1,
+                "taken_from_tie": 1,
+                "min": 4,
+                "max": 4,
+                "mean": 4.0
+              },
+              "tie_break_tail_probability_range": [
+                0.001800839972754585,
+                0.001800839972754585
+              ]
+            },
+            "direct": {
+              "captured": 4,
+              "residual_misses": 0,
+              "capture_fraction": 1.0,
+              "random_tail_probability": 0.001800839972754585,
+              "tie_break_captures": {
+                "tied_at_boundary": 1,
+                "taken_from_tie": 1,
+                "min": 4,
+                "max": 4,
+                "mean": 4.0
+              },
+              "tie_break_tail_probability_range": [
+                0.001800839972754585,
+                0.001800839972754585
+              ]
+            }
+          }
+        }
+      }
+    },
+    "redraw_seed45": {
+      "input": "esa_seed45_test_predictions.npz",
+      "input_sha256": "1ecec3d5e69e861b56e66d1220574e90d67f95511324706942dbd4e0e787fb92",
+      "events": 1659,
+      "guarded_high_calls": 70,
+      "guarded_low_calls": 1589,
+      "reported_high_events": 10,
+      "misses_before_review": 3,
+      "budgets": {
+        "1": {
+          "requested_reviews": 16,
+          "reviews": 16,
+          "random": {
+            "expected_captured": 0.030207677784770296,
+            "expected_residual_misses": 2.9697923222152296
+          },
+          "rankings": {
+            "combined": {
+              "captured": 0,
+              "residual_misses": 3,
+              "capture_fraction": 0.0,
+              "random_tail_probability": 1.0,
+              "tie_break_captures": {
+                "tied_at_boundary": 2,
+                "taken_from_tie": 2,
+                "min": 0,
+                "max": 0,
+                "mean": 0.0
+              },
+              "tie_break_tail_probability_range": [
+                1.0,
+                1.0
+              ]
+            },
+            "persistence": {
+              "captured": 1,
+              "residual_misses": 2,
+              "capture_fraction": 0.3333333333333333,
+              "random_tail_probability": 0.029923179828206685,
+              "tie_break_captures": {
+                "tied_at_boundary": 1,
+                "taken_from_tie": 1,
+                "min": 1,
+                "max": 1,
+                "mean": 1.0
+              },
+              "tie_break_tail_probability_range": [
+                0.029923179828206685,
+                0.029923179828206685
+              ]
+            },
+            "direct": {
+              "captured": 0,
+              "residual_misses": 3,
+              "capture_fraction": 0.0,
+              "random_tail_probability": 1.0,
+              "tie_break_captures": {
+                "tied_at_boundary": 1,
+                "taken_from_tie": 1,
+                "min": 0,
+                "max": 0,
+                "mean": 0.0
+              },
+              "tie_break_tail_probability_range": [
+                1.0,
+                1.0
+              ]
+            }
+          }
+        },
+        "5": {
+          "requested_reviews": 82,
+          "reviews": 82,
+          "random": {
+            "expected_captured": 0.15481434864694776,
+            "expected_residual_misses": 2.8451856513530522
+          },
+          "rankings": {
+            "combined": {
+              "captured": 3,
+              "residual_misses": 0,
+              "capture_fraction": 1.0,
+              "random_tail_probability": 0.00013268979899554121,
+              "tie_break_captures": {
+                "tied_at_boundary": 1,
+                "taken_from_tie": 1,
+                "min": 3,
+                "max": 3,
+                "mean": 3.0
+              },
+              "tie_break_tail_probability_range": [
+                0.00013268979899554121,
+                0.00013268979899554121
+              ]
+            },
+            "persistence": {
+              "captured": 3,
+              "residual_misses": 0,
+              "capture_fraction": 1.0,
+              "random_tail_probability": 0.00013268979899554121,
+              "tie_break_captures": {
+                "tied_at_boundary": 1,
+                "taken_from_tie": 1,
+                "min": 3,
+                "max": 3,
+                "mean": 3.0
+              },
+              "tie_break_tail_probability_range": [
+                0.00013268979899554121,
+                0.00013268979899554121
+              ]
+            },
+            "direct": {
+              "captured": 0,
+              "residual_misses": 3,
+              "capture_fraction": 0.0,
+              "random_tail_probability": 1.0,
+              "tie_break_captures": {
+                "tied_at_boundary": 1,
+                "taken_from_tie": 1,
+                "min": 0,
+                "max": 0,
+                "mean": 0.0
+              },
+              "tie_break_tail_probability_range": [
+                1.0,
+                1.0
+              ]
+            }
+          }
+        },
+        "10": {
+          "requested_reviews": 165,
+          "reviews": 165,
+          "random": {
+            "expected_captured": 0.3115166771554437,
+            "expected_residual_misses": 2.688483322844556
+          },
+          "rankings": {
+            "combined": {
+              "captured": 3,
+              "residual_misses": 0,
+              "capture_fraction": 1.0,
+              "random_tail_probability": 0.001101448192587988,
+              "tie_break_captures": {
+                "tied_at_boundary": 2,
+                "taken_from_tie": 1,
+                "min": 3,
+                "max": 3,
+                "mean": 3.0
+              },
+              "tie_break_tail_probability_range": [
+                0.001101448192587988,
+                0.001101448192587988
+              ]
+            },
+            "persistence": {
+              "captured": 3,
+              "residual_misses": 0,
+              "capture_fraction": 1.0,
+              "random_tail_probability": 0.001101448192587988,
+              "tie_break_captures": {
+                "tied_at_boundary": 1,
+                "taken_from_tie": 1,
+                "min": 3,
+                "max": 3,
+                "mean": 3.0
+              },
+              "tie_break_tail_probability_range": [
+                0.001101448192587988,
+                0.001101448192587988
+              ]
+            },
+            "direct": {
+              "captured": 1,
+              "residual_misses": 2,
+              "capture_fraction": 0.3333333333333333,
+              "random_tail_probability": 0.2804463778332377,
+              "tie_break_captures": {
+                "tied_at_boundary": 1,
+                "taken_from_tie": 1,
+                "min": 1,
+                "max": 1,
+                "mean": 1.0
+              },
+              "tie_break_tail_probability_range": [
+                0.2804463778332377,
+                0.2804463778332377
+              ]
+            }
+          }
+        },
+        "20": {
+          "requested_reviews": 331,
+          "reviews": 331,
+          "random": {
+            "expected_captured": 0.6249213341724354,
+            "expected_residual_misses": 2.3750786658275644
+          },
+          "rankings": {
+            "combined": {
+              "captured": 3,
+              "residual_misses": 0,
+              "capture_fraction": 1.0,
+              "random_tail_probability": 0.00897400918185241,
+              "tie_break_captures": {
+                "tied_at_boundary": 1,
+                "taken_from_tie": 1,
+                "min": 3,
+                "max": 3,
+                "mean": 3.0
+              },
+              "tie_break_tail_probability_range": [
+                0.00897400918185241,
+                0.00897400918185241
+              ]
+            },
+            "persistence": {
+              "captured": 3,
+              "residual_misses": 0,
+              "capture_fraction": 1.0,
+              "random_tail_probability": 0.00897400918185241,
+              "tie_break_captures": {
+                "tied_at_boundary": 1,
+                "taken_from_tie": 1,
+                "min": 3,
+                "max": 3,
+                "mean": 3.0
+              },
+              "tie_break_tail_probability_range": [
+                0.00897400918185241,
+                0.00897400918185241
+              ]
+            },
+            "direct": {
+              "captured": 3,
+              "residual_misses": 0,
+              "capture_fraction": 1.0,
+              "random_tail_probability": 0.00897400918185241,
+              "tie_break_captures": {
+                "tied_at_boundary": 1,
+                "taken_from_tie": 1,
+                "min": 3,
+                "max": 3,
+                "mean": 3.0
+              },
+              "tie_break_tail_probability_range": [
+                0.00897400918185241,
+                0.00897400918185241
+              ]
+            }
+          }
+        }
+      }
+    },
+    "redraw_seed46": {
+      "input": "esa_seed46_test_predictions.npz",
+      "input_sha256": "c6d57175807a5944b2b6aa19c69b15ccdbcf56c89811bc554b6c25bab2e9da13",
+      "events": 1659,
+      "guarded_high_calls": 43,
+      "guarded_low_calls": 1616,
+      "reported_high_events": 10,
+      "misses_before_review": 3,
+      "budgets": {
+        "1": {
+          "requested_reviews": 16,
+          "reviews": 16,
+          "random": {
+            "expected_captured": 0.0297029702970297,
+            "expected_residual_misses": 2.9702970297029703
+          },
+          "rankings": {
+            "combined": {
+              "captured": 0,
+              "residual_misses": 3,
+              "capture_fraction": 0.0,
+              "random_tail_probability": 1.0,
+              "tie_break_captures": {
+                "tied_at_boundary": 1,
+                "taken_from_tie": 1,
+                "min": 0,
+                "max": 0,
+                "mean": 0.0
+              },
+              "tie_break_tail_probability_range": [
+                1.0,
+                1.0
+              ]
+            },
+            "persistence": {
+              "captured": 1,
+              "residual_misses": 2,
+              "capture_fraction": 0.3333333333333333,
+              "random_tail_probability": 0.029427888983380827,
+              "tie_break_captures": {
+                "tied_at_boundary": 1,
+                "taken_from_tie": 1,
+                "min": 1,
+                "max": 1,
+                "mean": 1.0
+              },
+              "tie_break_tail_probability_range": [
+                0.029427888983380827,
+                0.029427888983380827
+              ]
+            },
+            "direct": {
+              "captured": 0,
+              "residual_misses": 3,
+              "capture_fraction": 0.0,
+              "random_tail_probability": 1.0,
+              "tie_break_captures": {
+                "tied_at_boundary": 1,
+                "taken_from_tie": 1,
+                "min": 0,
+                "max": 0,
+                "mean": 0.0
+              },
+              "tie_break_tail_probability_range": [
+                1.0,
+                1.0
+              ]
+            }
+          }
+        },
+        "5": {
+          "requested_reviews": 82,
+          "reviews": 82,
+          "random": {
+            "expected_captured": 0.15222772277227722,
+            "expected_residual_misses": 2.847772277227723
+          },
+          "rankings": {
+            "combined": {
+              "captured": 1,
+              "residual_misses": 2,
+              "capture_fraction": 0.3333333333333333,
+              "random_tail_probability": 0.14471891737840442,
+              "tie_break_captures": {
+                "tied_at_boundary": 2,
+                "taken_from_tie": 2,
+                "min": 1,
+                "max": 1,
+                "mean": 1.0
+              },
+              "tie_break_tail_probability_range": [
+                0.14471891737840442,
+                0.14471891737840442
+              ]
+            },
+            "persistence": {
+              "captured": 2,
+              "residual_misses": 1,
+              "capture_fraction": 0.6666666666666666,
+              "random_tail_probability": 0.007382659986163888,
+              "tie_break_captures": {
+                "tied_at_boundary": 1,
+                "taken_from_tie": 1,
+                "min": 2,
+                "max": 2,
+                "mean": 2.0
+              },
+              "tie_break_tail_probability_range": [
+                0.007382659986163888,
+                0.007382659986163888
+              ]
+            },
+            "direct": {
+              "captured": 0,
+              "residual_misses": 3,
+              "capture_fraction": 0.0,
+              "random_tail_probability": 1.0,
+              "tie_break_captures": {
+                "tied_at_boundary": 1,
+                "taken_from_tie": 1,
+                "min": 0,
+                "max": 0,
+                "mean": 0.0
+              },
+              "tie_break_tail_probability_range": [
+                1.0,
+                1.0
+              ]
+            }
+          }
+        },
+        "10": {
+          "requested_reviews": 165,
+          "reviews": 165,
+          "random": {
+            "expected_captured": 0.3063118811881188,
+            "expected_residual_misses": 2.693688118811881
+          },
+          "rankings": {
+            "combined": {
+              "captured": 2,
+              "residual_misses": 1,
+              "capture_fraction": 0.6666666666666666,
+              "random_tail_probability": 0.029011107746980343,
+              "tie_break_captures": {
+                "tied_at_boundary": 1,
+                "taken_from_tie": 1,
+                "min": 2,
+                "max": 2,
+                "mean": 2.0
+              },
+              "tie_break_tail_probability_range": [
+                0.029011107746980343,
+                0.029011107746980343
+              ]
+            },
+            "persistence": {
+              "captured": 2,
+              "residual_misses": 1,
+              "capture_fraction": 0.6666666666666666,
+              "random_tail_probability": 0.029011107746980343,
+              "tie_break_captures": {
+                "tied_at_boundary": 1,
+                "taken_from_tie": 1,
+                "min": 2,
+                "max": 2,
+                "mean": 2.0
+              },
+              "tie_break_tail_probability_range": [
+                0.029011107746980343,
+                0.029011107746980343
+              ]
+            },
+            "direct": {
+              "captured": 0,
+              "residual_misses": 3,
+              "capture_fraction": 0.0,
+              "random_tail_probability": 1.0,
+              "tie_break_captures": {
+                "tied_at_boundary": 1,
+                "taken_from_tie": 1,
+                "min": 0,
+                "max": 0,
+                "mean": 0.0
+              },
+              "tie_break_tail_probability_range": [
+                1.0,
+                1.0
+              ]
+            }
+          }
+        },
+        "20": {
+          "requested_reviews": 331,
+          "reviews": 331,
+          "random": {
+            "expected_captured": 0.614480198019802,
+            "expected_residual_misses": 2.385519801980198
+          },
+          "rankings": {
+            "combined": {
+              "captured": 2,
+              "residual_misses": 1,
+              "capture_fraction": 0.6666666666666666,
+              "random_tail_probability": 0.10849661680751385,
+              "tie_break_captures": {
+                "tied_at_boundary": 3,
+                "taken_from_tie": 2,
+                "min": 2,
+                "max": 2,
+                "mean": 2.0
+              },
+              "tie_break_tail_probability_range": [
+                0.10849661680751385,
+                0.10849661680751385
+              ]
+            },
+            "persistence": {
+              "captured": 2,
+              "residual_misses": 1,
+              "capture_fraction": 0.6666666666666666,
+              "random_tail_probability": 0.10849661680751385,
+              "tie_break_captures": {
+                "tied_at_boundary": 1,
+                "taken_from_tie": 1,
+                "min": 2,
+                "max": 2,
+                "mean": 2.0
+              },
+              "tie_break_tail_probability_range": [
+                0.10849661680751385,
+                0.10849661680751385
+              ]
+            },
+            "direct": {
+              "captured": 2,
+              "residual_misses": 1,
+              "capture_fraction": 0.6666666666666666,
+              "random_tail_probability": 0.10849661680751385,
+              "tie_break_captures": {
+                "tied_at_boundary": 1,
+                "taken_from_tie": 1,
+                "min": 2,
+                "max": 2,
+                "mean": 2.0
+              },
+              "tie_break_tail_probability_range": [
+                0.10849661680751385,
+                0.10849661680751385
+              ]
+            }
+          }
+        }
+      }
+    },
+    "official": {
+      "input": "esa_seed42_official_predictions.npz",
+      "input_sha256": "238744fba942ddd0565013cbeb6402c56f89c55f5ee48a64b6f120cce658780b",
+      "events": 2167,
+      "guarded_high_calls": 178,
+      "guarded_low_calls": 1989,
+      "reported_high_events": 150,
+      "misses_before_review": 35,
+      "budgets": {
+        "1": {
+          "requested_reviews": 21,
+          "reviews": 21,
+          "random": {
+            "expected_captured": 0.3695324283559578,
+            "expected_residual_misses": 34.63046757164404
+          },
+          "rankings": {
+            "combined": {
+              "captured": 5,
+              "residual_misses": 30,
+              "capture_fraction": 0.14285714285714285,
+              "random_tail_probability": 2.0891579090039153e-05,
+              "tie_break_captures": {
+                "tied_at_boundary": 1,
+                "taken_from_tie": 1,
+                "min": 5,
+                "max": 5,
+                "mean": 5.0
+              },
+              "tie_break_tail_probability_range": [
+                2.0891579090039153e-05,
+                2.0891579090039153e-05
+              ]
+            },
+            "persistence": {
+              "captured": 6,
+              "residual_misses": 29,
+              "capture_fraction": 0.17142857142857143,
+              "random_tail_probability": 8.538868204844449e-07,
+              "tie_break_captures": {
+                "tied_at_boundary": 1,
+                "taken_from_tie": 1,
+                "min": 6,
+                "max": 6,
+                "mean": 6.0
+              },
+              "tie_break_tail_probability_range": [
+                8.538868204844449e-07,
+                8.538868204844449e-07
+              ]
+            },
+            "direct": {
+              "captured": 3,
+              "residual_misses": 32,
+              "capture_fraction": 0.08571428571428572,
+              "random_tail_probability": 0.0053452888549363,
+              "tie_break_captures": {
+                "tied_at_boundary": 1,
+                "taken_from_tie": 1,
+                "min": 3,
+                "max": 3,
+                "mean": 3.0
+              },
+              "tie_break_tail_probability_range": [
+                0.0053452888549363,
+                0.0053452888549363
+              ]
+            }
+          }
+        },
+        "5": {
+          "requested_reviews": 108,
+          "reviews": 108,
+          "random": {
+            "expected_captured": 1.9004524886877827,
+            "expected_residual_misses": 33.09954751131222
+          },
+          "rankings": {
+            "combined": {
+              "captured": 16,
+              "residual_misses": 19,
+              "capture_fraction": 0.45714285714285713,
+              "random_tail_probability": 3.255172324351439e-12,
+              "tie_break_captures": {
+                "tied_at_boundary": 1,
+                "taken_from_tie": 1,
+                "min": 16,
+                "max": 16,
+                "mean": 16.0
+              },
+              "tie_break_tail_probability_range": [
+                3.255172324351439e-12,
+                3.255172324351439e-12
+              ]
+            },
+            "persistence": {
+              "captured": 16,
+              "residual_misses": 19,
+              "capture_fraction": 0.45714285714285713,
+              "random_tail_probability": 3.255172324351439e-12,
+              "tie_break_captures": {
+                "tied_at_boundary": 1,
+                "taken_from_tie": 1,
+                "min": 16,
+                "max": 16,
+                "mean": 16.0
+              },
+              "tie_break_tail_probability_range": [
+                3.255172324351439e-12,
+                3.255172324351439e-12
+              ]
+            },
+            "direct": {
+              "captured": 8,
+              "residual_misses": 27,
+              "capture_fraction": 0.22857142857142856,
+              "random_tail_probability": 0.00040166303004359144,
+              "tie_break_captures": {
+                "tied_at_boundary": 1,
+                "taken_from_tie": 1,
+                "min": 8,
+                "max": 8,
+                "mean": 8.0
+              },
+              "tie_break_tail_probability_range": [
+                0.00040166303004359144,
+                0.00040166303004359144
+              ]
+            }
+          }
+        },
+        "10": {
+          "requested_reviews": 216,
+          "reviews": 216,
+          "random": {
+            "expected_captured": 3.8009049773755654,
+            "expected_residual_misses": 31.199095022624434
+          },
+          "rankings": {
+            "combined": {
+              "captured": 20,
+              "residual_misses": 15,
+              "capture_fraction": 0.5714285714285714,
+              "random_tail_probability": 1.6810391364008445e-11,
+              "tie_break_captures": {
+                "tied_at_boundary": 1,
+                "taken_from_tie": 1,
+                "min": 20,
+                "max": 20,
+                "mean": 20.0
+              },
+              "tie_break_tail_probability_range": [
+                1.6810391364008445e-11,
+                1.6810391364008445e-11
+              ]
+            },
+            "persistence": {
+              "captured": 21,
+              "residual_misses": 14,
+              "capture_fraction": 0.6,
+              "random_tail_probability": 1.3251042856340735e-12,
+              "tie_break_captures": {
+                "tied_at_boundary": 1,
+                "taken_from_tie": 1,
+                "min": 21,
+                "max": 21,
+                "mean": 21.0
+              },
+              "tie_break_tail_probability_range": [
+                1.3251042856340735e-12,
+                1.3251042856340735e-12
+              ]
+            },
+            "direct": {
+              "captured": 18,
+              "residual_misses": 17,
+              "capture_fraction": 0.5142857142857142,
+              "random_tail_probability": 1.9026872558854357e-09,
+              "tie_break_captures": {
+                "tied_at_boundary": 1,
+                "taken_from_tie": 1,
+                "min": 18,
+                "max": 18,
+                "mean": 18.0
+              },
+              "tie_break_tail_probability_range": [
+                1.9026872558854357e-09,
+                1.9026872558854357e-09
+              ]
+            }
+          }
+        },
+        "20": {
+          "requested_reviews": 433,
+          "reviews": 433,
+          "random": {
+            "expected_captured": 7.6194067370537955,
+            "expected_residual_misses": 27.380593262946203
+          },
+          "rankings": {
+            "combined": {
+              "captured": 28,
+              "residual_misses": 7,
+              "capture_fraction": 0.8,
+              "random_tail_probability": 2.0254257643381852e-13,
+              "tie_break_captures": {
+                "tied_at_boundary": 1,
+                "taken_from_tie": 1,
+                "min": 28,
+                "max": 28,
+                "mean": 28.0
+              },
+              "tie_break_tail_probability_range": [
+                2.0254257643381852e-13,
+                2.0254257643381852e-13
+              ]
+            },
+            "persistence": {
+              "captured": 26,
+              "residual_misses": 9,
+              "capture_fraction": 0.7428571428571429,
+              "random_tail_probability": 3.167514897333584e-11,
+              "tie_break_captures": {
+                "tied_at_boundary": 1,
+                "taken_from_tie": 1,
+                "min": 26,
+                "max": 26,
+                "mean": 26.0
+              },
+              "tie_break_tail_probability_range": [
+                3.167514897333584e-11,
+                3.167514897333584e-11
+              ]
+            },
+            "direct": {
+              "captured": 27,
+              "residual_misses": 8,
+              "capture_fraction": 0.7714285714285715,
+              "random_tail_probability": 2.738545507247345e-12,
+              "tie_break_captures": {
+                "tied_at_boundary": 1,
+                "taken_from_tie": 1,
+                "min": 27,
+                "max": 27,
+                "mean": 27.0
+              },
+              "tie_break_tail_probability_range": [
+                2.738545507247345e-12,
+                2.738545507247345e-12
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}
