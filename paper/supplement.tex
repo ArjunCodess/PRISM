@@ -1,13 +1,15 @@
 \documentclass{article}
 \usepackage[margin=1in]{geometry}
 \usepackage{hyperref}
+\hypersetup{hidelinks}
+\input{audit_results}
 \setlength{\emergencystretch}{1em}
 \title{PRISM revision artifact guide}
 \author{Arjun Vijay Prakash}
-\date{2 October 2026}
+\date{21 December 2026}
 \begin{document}
 \maketitle
-The original submission remains under submissions/fmts\_2026 and at the fmts-2026-submitted tag.
+The original submission remains under submissions/fmts\_2026 and at commit 091d7c4, tagged fmts-2026-submitted.
 
 Methods, related work, archive semantics, and negative results are in the main paper. Review responses and the claim audit are in docs/FMTS\_REVIEW\_RESPONSE\_MATRIX.md; reproduction commands and verification results are in docs/FMTS\_VALIDATION.md. The configuration is experiments/fmts\_review.json.
 
@@ -15,5 +17,34 @@ The directory ml/artifacts/fmts\_review contains five ESA redraw reports, offici
 
 Known clipping, structural atoms, and missing-update conventions are simulated assumptions, not asserted ESA semantics. Structural-atom and missing-update simulations are observationally identical by construction. Calendar ordering is tested in simulation, not inferred from randomized ESA IDs. No second empirical domain, foundation-model efficacy, latent collision probability, or manoeuvre benefit is claimed.
 
-The author reports no funding and no conflicts. Codex assisted in research, coding, execution, artifacts, and writing. Author approval, independent verification, and earlier AI-use history remain pending.
+\section*{Workload and prevalence audits}
+Both audits read the saved prediction arrays and are exploratory. Run these commands from the repository root, in this order:
+\begin{verbatim}
+python ml/src/review_budget.py
+python ml/src/atom_shift.py
+python scripts/render_audits.py
+\end{verbatim}
+The first command uses exact counting and no random draws. The second uses NumPy's default generator with seed 42 in every split and 1,000 paired event resamples. Their outputs, review\_budget.json and atom\_shift.json, are in the experiments directory. The third writes the tables below, the manuscript values, and the review-sensitivity.png figure. The recorded run used CPython 3.14.0, NumPy 2.4.0, and Matplotlib 3.10.8.
+
+Table~\ref{tab:budget} reports every budget. Redraws overlap and are not independent replicates, so their tail probabilities must not be combined. The probabilities compare a ranking with random allocation, not with another ranking, and are unadjusted. Every alternative tie break at a budget boundary gives the same capture count.
+
+Table~\ref{tab:shift} reports the crossover mass between guarded and direct MAE and the MAE differences at each split's observed atom mass. Every resample in every split had a unique crossover between zero and one, so no draw was dropped. Intervals are pointwise and treat the stated mass as known. They assume event rows are independent conditional on the frozen fits, and exclude fit and split uncertainty and dependence from repeated object pairs. The seed-42 and official persistence intervals differ slightly from the paired MAE intervals in the main text. Both use the same 1,000 resamples, but the main text lets the atom share vary with each resample, whereas this table holds it at its observed value.
+
+\begin{table}[p]
+\centering\scriptsize
+\setlength{\tabcolsep}{3.5pt}\renewcommand{\arraystretch}{1.25}
+\caption{Review of guarded low calls. Random is the expected capture count; C is misses captured, R is residual misses, and $P$ is the exact one-sided probability that random review captures at least C.}
+\label{tab:budget}
+\AuditBudgetTable
+\end{table}
+
+\begin{table}[p]
+\centering\scriptsize
+\setlength{\tabcolsep}{3.5pt}\renewcommand{\arraystretch}{1.25}
+\caption{Prevalence sensitivity with 95\% percentile intervals. Mass is the observed atom share. Negative differences favor the guarded policy.}
+\label{tab:shift}
+\AuditShiftTable
+\end{table}
+
+The author reports no funding and no conflicts. Codex assisted in research, coding, execution, artifacts, and writing. Claude Code assisted with rendering, testing, and describing the workload and prevalence audits. Author approval, independent verification, and earlier AI-use history remain pending.
 \end{document}

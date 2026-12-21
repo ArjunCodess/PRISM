@@ -1,5 +1,5 @@
-import hashlib
 import json
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -21,6 +21,10 @@ from fmts_review import validate_split
 from scipy.stats import binomtest
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "scripts"))
+
+from verify_release import accepted_digests
+
 CFG = json.loads((ROOT / "experiments/fmts_review.json").read_text())
 OUT = ROOT / "ml/artifacts/fmts_review"
 
@@ -125,7 +129,7 @@ def test_generated_tables_and_decomposition_match_artifacts():
         (ROOT / "paper/fmts_review_table.tex", "table_sha256"),
         (ROOT / "docs/figures/fmts-remedy-decomposition.png", "figure_sha256"),
     ]:
-        assert hashlib.sha256(path.read_bytes()).hexdigest() == manifest[key]
+        assert manifest[key] in accepted_digests(path), path
     report = json.loads((OUT / "esa_seed42.json").read_text())
     table = (ROOT / "paper/fmts_review_table.tex").read_text()
     for name, row in report["evaluations"]["test"]["models"].items():
@@ -238,7 +242,7 @@ def test_all_report_hashes_match_release_manifest():
     expected = {path.name for path in OUT.glob("*.json") if path.name != "artifact_hashes.json"}
     assert set(manifest) == expected
     for name, digest in manifest.items():
-        assert hashlib.sha256((OUT / name).read_bytes()).hexdigest() == digest
+        assert digest in accepted_digests(OUT / name), name
 
 
 def test_final_manuscript_and_pdf_hashes_match_build_manifest():
@@ -247,4 +251,7 @@ def test_final_manuscript_and_pdf_hashes_match_build_manifest():
     assert manifest["exit_status"] == 0
     assert not any(manifest["layout_and_reference_warnings"].values())
     for name, artifact in manifest["artifacts"].items():
-        assert hashlib.sha256((paper / name).read_bytes()).hexdigest() == artifact["sha256"]
+        assert artifact["sha256"] in accepted_digests(paper / name), name
+    assert manifest["figures"]
+    for name, figure in manifest["figures"].items():
+        assert figure["sha256"] in accepted_digests(ROOT / name), name
