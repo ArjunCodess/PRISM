@@ -1,7 +1,8 @@
-"""Render the workload and prevalence audits as LaTeX macros, tables and one figure.
+"""Render the audits and the saved revision results as LaTeX macros, tables and one figure.
 
-Reads experiments/review_budget.json and experiments/atom_shift.json only. Nothing is
-refitted, resampled or drawn at random here, so equal inputs give equal outputs.
+Reads experiments/review_budget.json, experiments/atom_shift.json and the saved reports in
+ml/artifacts/fmts_review. Nothing is refitted, resampled or drawn at random here, so equal
+inputs give equal outputs.
 """
 
 import argparse
@@ -16,6 +17,7 @@ from matplotlib.figure import Figure
 ROOT = Path(__file__).resolve().parents[1]
 BUDGET = ROOT / "experiments/review_budget.json"
 SHIFT = ROOT / "experiments/atom_shift.json"
+EVIDENCE = ROOT / "ml/artifacts/fmts_review"
 TEX = ROOT / "paper/audit_results.tex"
 FIGURE = ROOT / "docs/figures/review-sensitivity.png"
 
@@ -26,6 +28,15 @@ SPLITS.append(("Official", "official", "esa_seed42_official"))
 BUDGETS = ("1", "5", "10", "20")
 RANKINGS = ("combined", "persistence", "direct")
 COMPARATORS = ("direct", "persistence", "old_hurdle")
+MODELS = {
+    "persistence": "Persistence",
+    "direct": "Direct",
+    "residual": "Residual",
+    "mixture_mean": "Mixture mean",
+    "old_hurdle": "Prior hurdle",
+    "decision_hurdle": "Guarded",
+}
+POPULATIONS = (("test", "Local test, seed 42"), ("official", "Official transfer"))
 
 INK, MUTED, GRID = "#191919", "#5f5f5f", "#e4e4e4"
 RANKING_COLORS = {"persistence": "#257de0", "combined": "#f47230", "direct": "#00b894"}
@@ -36,9 +47,27 @@ def load(path):
     return json.loads(Path(path).read_text(encoding="utf-8"))
 
 
-def digest(budget, shift):
+def load_evidence(directory=EVIDENCE):
+    """Only the parts of the saved revision reports that the tables use."""
+    directory = Path(directory)
+    redraws = {}
+    for seed in SEEDS:
+        report = load(directory / f"esa_seed{seed}.json")
+        redraws[str(seed)] = {
+            "candidates": report["selection"]["candidates"],
+            "parameters": report["selection"]["decision_parameters"],
+            "evaluations": report["evaluations"],
+        }
+    return {
+        "redraws": redraws,
+        "strata": load(directory / "paired_strata.json"),
+        "simulation": load(directory / "simulation_aggregate.json"),
+    }
+
+
+def digest(*reports):
     """SHA-256 of the parsed inputs, so line endings do not matter."""
-    text = json.dumps([budget, shift], sort_keys=True, separators=(",", ":"))
+    text = json.dumps(reports, sort_keys=True, separators=(",", ":"))
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
 
@@ -148,13 +177,202 @@ def shift_table(shift):
     return [*lines, r"\hline\end{tabular}}"]
 
 
-def render_tex(budget, shift):
+def number(value, digits=3):
+    return "--" if value is None else f"{value:.{digits}f}"
+
+
+def esa_loss(row):
+    if row["esa_loss"] is not None:
+        return number(row["esa_loss"])
+    return "--" if row["esa_undefined"] == "no positives" else r"$\infty$"
+
+
+def signed_ci(entry):
+    low, high = entry["ci95"]
+    return f"${entry['difference']:+.3f}$ $[{low:+.3f},{high:+.3f}]$"
+
+
+def percent(value):
+    return "--" if value is None else f"{100 * value:.1f}"
+
+
+def model_table(evidence):
+    lines = [
+        r"\newcommand{\AuditModelTable}{%",
+        r"\begin{tabular}{lrrrrrrll}\hline",
+        r" & & & & & & & \multicolumn{2}{c}{Model minus persistence MAE}\\",
+        r"Model & $L$ & Recall & Precision & Floor & Non-floor & MAE & Non-floor & Raw high risk"
+        r"\\\hline",
+    ]
+    for population, title in POPULATIONS:
+        rows = evidence["redraws"]["42"]["evaluations"][population]["models"]
+        lines.append(rf"\multicolumn{{9}}{{l}}{{{title}}}\\")
+        for key, label in MODELS.items():
+            row = rows[key]
+            paired = evidence["strata"][population][key]["mae_model_minus_persistence"]
+            cells = [
+                label,
+                esa_loss(row),
+                number(row["recall"]),
+                number(row["precision"]),
+                number(row["floor_mae"]),
+                number(row["nonfloor_mae"]),
+                number(row["mae"]),
+            ]
+            if key == "persistence":
+                cells += ["--", "--"]
+            else:
+                cells += [signed_ci(paired["nonfloor"]), signed_ci(paired["high"])]
+            lines.append(" & ".join(cells) + r"\\")
+        lines[-1] += r"\hline"
+    return [*lines, r"\end{tabular}}"]
+
+
+def coverage_table(evidence):
+    lines = [
+        r"\newcommand{\AuditCoverageTable}{%",
+        r"\begin{tabular}{lrrrrrrrrr}\hline",
+        r" & \multicolumn{2}{c}{High-risk coverage} & \multicolumn{3}{c}{Category coverage}"
+        r" & Review & Accepted & \multicolumn{2}{c}{Proxy cost}\\",
+        r"Model & Marginal & Category & Floor & Non-floor low & All & \% & misses"
+        r" & No review & Review\\\hline",
+    ]
+    for population, title in POPULATIONS:
+        evaluation = evidence["redraws"]["42"]["evaluations"][population]
+        lines.append(rf"\multicolumn{{10}}{{l}}{{{title}}}\\")
+        for key, label in MODELS.items():
+            sets = evaluation["intervals"][key]
+            cover = sets["coverage"]
+            cells = [
+                label,
+                *(percent(cover["high"][kind]["coverage"]) for kind in ("marginal", "mondrian")),
+                *(
+                    percent(cover[group]["mondrian"]["coverage"])
+                    for group in ("floor", "nonfloor_low", "all")
+                ),
+                percent(sets["review_fraction"]),
+                str(sets["accepted_false_reassurance"]),
+                number(evaluation["models"][key]["decision_cost"]),
+                number(sets["review_decision_cost"]),
+            ]
+            lines.append(" & ".join(cells) + r"\\")
+        lines[-1] += r"\hline"
+    return [*lines, r"\end{tabular}}"]
+
+
+def validation_ties(redraw):
+    """Candidates whose validation challenge loss equals the selected policy's."""
+    chosen = next(
+        c["validation"] for c in redraw["candidates"] if c["parameters"] == redraw["parameters"]
+    )
+    return sum(c["validation"]["esa_loss"] == chosen["esa_loss"] for c in redraw["candidates"])
+
+
+def redraw_table(evidence):
+    lines = [
+        r"\newcommand{\AuditRedrawTable}{%",
+        r"\begin{tabular}{lrrrrrrrrrl}\hline",
+        r" & \multicolumn{3}{c}{Selection} & \multicolumn{2}{c}{$L$}"
+        r" & \multicolumn{2}{c}{False high} & \multicolumn{2}{c}{Non-floor MAE}"
+        r" & MAE difference\\",
+        r"Seed & Threshold & Weight & Ties & P & G & P & G & P & G & G minus P\\\hline",
+    ]
+    for seed, redraw in evidence["redraws"].items():
+        evaluation = redraw["evaluations"]["test"]
+        rows = [evaluation["models"][key] for key in ("persistence", "decision_hurdle")]
+        threshold, weight, _ = redraw["parameters"]
+        paired = evaluation["paired_difference_model_minus_persistence"]["decision_hurdle"]
+        gap = {"difference": rows[1]["mae"] - rows[0]["mae"], "ci95": paired["mae"]["ci95"]}
+        cells = [
+            seed,
+            number(threshold, 2),
+            number(weight, 2),
+            str(validation_ties(redraw)),
+            *(esa_loss(row) for row in rows),
+            *(str(row["fp"]) for row in rows),
+            *(number(row["nonfloor_mae"]) for row in rows),
+            signed_ci(gap),
+        ]
+        lines.append(" & ".join(cells) + r"\\")
+    return [*lines, r"\hline\end{tabular}}"]
+
+
+def redraw_set_table(evidence):
+    names = ("direct", "decision_hurdle")
+    lines = [
+        r"\newcommand{\AuditRedrawSetTable}{%",
+        r"\begin{tabular}{lrr" + "rrrr" * len(names) + r"}\hline",
+        r" & \multicolumn{2}{c}{High-risk events}"
+        + "".join(rf" & \multicolumn{{4}}{{c}}{{{MODELS[name]}}}" for name in names)
+        + r"\\",
+        r"Seed & Calibration & Test"
+        + r" & Marginal & Category & Review \% & Accepted misses" * len(names)
+        + r"\\\hline",
+    ]
+    for seed, redraw in evidence["redraws"].items():
+        intervals = redraw["evaluations"]["test"]["intervals"]
+        first = intervals[names[0]]
+        cells = [
+            seed,
+            str(first["category_quantiles"]["2"]["n"]),
+            str(first["coverage"]["high"]["n"]),
+        ]
+        for name in names:
+            sets = intervals[name]
+            cells += [
+                *(
+                    percent(sets["coverage"]["high"][kind]["coverage"])
+                    for kind in ("marginal", "mondrian")
+                ),
+                percent(sets["review_fraction"]),
+                str(sets["accepted_false_reassurance"]),
+            ]
+        lines.append(" & ".join(cells) + r"\\")
+    return [*lines, r"\hline\end{tabular}}"]
+
+
+def simulation_table(evidence):
+    mechanisms = {
+        "clipping": "Clipping",
+        "structural_atom": "Structural atom",
+        "missing_update": "Missing update",
+    }
+    points = ("persistence", "direct", "mixture_mean", "old_hurdle", "decision_hurdle")
+    lines = [
+        r"\newcommand{\AuditSimulationTable}{%",
+        r"\begin{tabular}{lrlrrrrrrrrrrrr}\hline",
+        r" & & & \multicolumn{6}{c}{Mean MAE} & \multicolumn{5}{c}{Mean proxy cost} & Review\\",
+        r"Mechanism & Mass & Drift & P & D & M & H & G & T & P & D & M & H & G & G, \%\\\hline",
+    ]
+    for key, group in evidence["simulation"].items():
+        mechanism, mass, drift = key.split("/")
+        models = group["models"]
+        tobit = models.get("known_clipping_tobit")
+        cells = [
+            mechanisms[mechanism],
+            mass.removeprefix("mass="),
+            "yes" if drift == "drift=True" else "no",
+            *(number(models[name]["mae_mean"]) for name in points),
+            number(tobit and tobit["mae_mean"]),
+            *(number(models[name]["mean_decision_cost"]) for name in points),
+            percent(models["decision_hurdle"]["mean_review_fraction"]),
+        ]
+        lines.append(" & ".join(cells) + r"\\")
+    return [*lines, r"\hline\end{tabular}}"]
+
+
+def render_tex(budget, shift, evidence):
     lines = [
         "% Generated by scripts/render_audits.py; do not hand-edit.",
-        f"% Input digest: {digest(budget, shift)}",
+        f"% Input digest: {digest(budget, shift, evidence)}",
         *macros(budget, shift),
         *budget_table(budget),
         *shift_table(shift),
+        *model_table(evidence),
+        *coverage_table(evidence),
+        *redraw_table(evidence),
+        *redraw_set_table(evidence),
+        *simulation_table(evidence),
     ]
     return "\n".join(lines) + "\n"
 
@@ -283,11 +501,13 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("--budget", type=Path, default=BUDGET)
     parser.add_argument("--shift", type=Path, default=SHIFT)
+    parser.add_argument("--evidence", type=Path, default=EVIDENCE)
     parser.add_argument("--tex", type=Path, default=TEX)
     parser.add_argument("--figure", type=Path, default=FIGURE)
     args = parser.parse_args(argv)
     budget, shift = load(args.budget), load(args.shift)
-    args.tex.write_text(render_tex(budget, shift), encoding="utf-8", newline="\n")
+    text = render_tex(budget, shift, load_evidence(args.evidence))
+    args.tex.write_text(text, encoding="utf-8", newline="\n")
     render_figure(budget, shift, args.figure)
     print(f"wrote {args.tex}")
     print(f"wrote {args.figure}")

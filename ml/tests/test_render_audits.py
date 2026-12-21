@@ -11,10 +11,12 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[2]
 SPEC = importlib.util.spec_from_file_location("render_audits", ROOT / "scripts/render_audits.py")
+if SPEC is None or SPEC.loader is None:
+    raise ImportError("Cannot load scripts/render_audits.py")
 ra = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(ra)
 
-BUDGET, SHIFT = ra.load(ra.BUDGET), ra.load(ra.SHIFT)
+BUDGET, SHIFT, EVIDENCE = ra.load(ra.BUDGET), ra.load(ra.SHIFT), ra.load_evidence()
 ARRAYS = {
     key: ROOT / f"ml/artifacts/fmts_review/{shift_key}_predictions.npz"
     for _, key, shift_key in ra.SPLITS
@@ -30,7 +32,7 @@ def midranks(values):
 
 
 def test_tracked_tex_matches_the_reports():
-    assert ra.TEX.read_text(encoding="utf-8") == ra.render_tex(BUDGET, SHIFT)
+    assert ra.TEX.read_text(encoding="utf-8") == ra.render_tex(BUDGET, SHIFT, EVIDENCE)
 
 
 def test_tracked_figure_was_drawn_from_the_reports():
@@ -149,6 +151,129 @@ def test_statements_written_as_prose_hold():
         for key in ("esa_seed42_test", "esa_seed42_official")
     )
     assert local[1] < transfer[0]
+
+
+def table_rows(name):
+    """Body rows of a generated table, as lists of cell text."""
+    text = ra.TEX.read_text(encoding="utf-8")
+    body = text.split(rf"\newcommand{{\{name}}}", 1)[1].split(r"\end{tabular}", 1)[0]
+    return [
+        [cell.strip() for cell in line.replace(r"\hline", "").removesuffix(r"\\").split("&")]
+        for line in body.splitlines()
+    ]
+
+
+def paper_text(name):
+    return " ".join((ROOT / "paper" / name).read_text(encoding="utf-8").split())
+
+
+@pytest.mark.parametrize("seed", ra.SEEDS)
+def test_redraw_tables_recomputed_from_arrays(seed):
+    with np.load(ARRAYS[f"redraw_seed{seed}"], allow_pickle=False) as data:
+        y, high = data["y"], data["y"] >= -6
+        persistence, guarded = data["persistence"], data["decision_hurdle"]
+        false_high = [int((pred[~high] >= -6).sum()) for pred in (persistence, guarded)]
+        nonfloor = ~np.isclose(y, -30)
+        errors = [np.abs(y - pred)[nonfloor].mean() for pred in (persistence, guarded)]
+        covered = data["direct_set_high_lo"] <= y
+        covered &= y <= data["direct_set_high_hi"]
+        review = data["direct_set_review"]
+        missed = int((high & ~review & (data["direct"] < -6)).sum())
+    row = next(r for r in table_rows("AuditRedrawTable") if r[0] == str(seed))
+    assert row[6:8] == [str(count) for count in false_high]
+    assert row[8:10] == [f"{error:.3f}" for error in errors]
+    row = next(r for r in table_rows("AuditRedrawSetTable") if r[0] == str(seed))
+    assert row[2] == str(high.sum())
+    assert row[4:7] == [
+        f"{100 * covered[high].mean():.1f}",
+        f"{100 * review.mean():.1f}",
+        str(missed),
+    ]
+
+
+def test_selection_and_redraw_statements():
+    paper = paper_text("main.tex")
+    ties, losses = [], {}
+    for seed, redraw in EVIDENCE["redraws"].items():
+        chosen, unchanged = (
+            next(c["validation"] for c in redraw["candidates"] if c["parameters"] == parameters)
+            for parameters in (redraw["parameters"], [0.05, 0.0, False])  # weight 0 is persistence
+        )
+        assert chosen["esa_loss"] == unchanged["esa_loss"]
+        assert chosen["decision_cost"] == unchanged["decision_cost"]
+        assert chosen["nonfloor_mae"] < unchanged["nonfloor_mae"]
+        assert redraw["parameters"][2] is True and len(redraw["candidates"]) == 70
+        ties.append(ra.validation_ties(redraw))
+        models = redraw["evaluations"]["test"]["models"]
+        p, g = models["persistence"], models["decision_hurdle"]
+        assert g["nonfloor_mae"] < p["nonfloor_mae"] and g["recall"] == p["recall"]
+        paired = redraw["evaluations"]["test"]["paired_difference_model_minus_persistence"]
+        assert paired["decision_hurdle"]["mae"]["ci95"][1] < 0
+        if g["esa_loss"] != p["esa_loss"]:
+            assert g["esa_loss"] > p["esa_loss"] and g["fp"] == p["fp"] + 1
+            losses[seed] = f"from {p['esa_loss']:.3f} to {g['esa_loss']:.3f}"
+    assert f"{min(ties)} to {max(ties)} of the 70 candidates" in paper
+    assert set(losses) == {"44", "45"}
+    assert f"{losses['44']} and {losses['45']}" in paper
+
+    with np.load(ARRAYS["redraw_seed44"], allow_pickle=False) as data:
+        nonfloor = ~np.isclose(data["y"], -30)
+        gap = np.abs(data["y"] - data["decision_hurdle"]) - np.abs(data["y"] - data["persistence"])
+    gap, rng = gap[nonfloor], np.random.default_rng(42)
+    means = [gap[rng.integers(0, len(gap), len(gap))].mean() for _ in range(1000)]
+    low, high = np.quantile(means, [0.025, 0.975])
+    assert f"$[{low:.3f},{high:.3f}]$ includes zero" in paper
+
+
+def test_category_set_statements():
+    paper = paper_text("main.tex")
+    models = EVIDENCE["redraws"]["42"]["evaluations"]["official"]["intervals"]
+    cost = {name: sets["review_decision_cost"] for name, sets in models.items()}
+    assert min(cost, key=cost.__getitem__) == "direct"
+    assert cost["persistence"] < cost["decision_hurdle"]
+    p, d, g = (models[name] for name in ("persistence", "direct", "decision_hurdle"))
+    assert p["accepted_false_reassurance"] == g["accepted_false_reassurance"] == 9
+    assert d["accepted_false_reassurance"] == 5
+    assert (
+        rf"review {100 * p['review_fraction']:.1f}\%, also accept nine misses, "
+        f"and cost {p['review_decision_cost']:.3f}"
+    ) in paper
+    assert (
+        rf"review {100 * d['review_fraction']:.1f}\%, accept five, "
+        f"and cost {d['review_decision_cost']:.3f}"
+    ) in paper
+    high = g["coverage"]["high"]
+    assert (
+        rf"falls from {100 * high['marginal']['coverage']:.1f}\% with marginal bands "
+        rf"to {100 * high['mondrian']['coverage']:.1f}\%"
+    ) in paper
+    counts = []
+    for redraw in EVIDENCE["redraws"].values():
+        n = redraw["evaluations"]["test"]["intervals"]["direct"]["category_quantiles"]["2"]["n"]
+        assert int(np.ceil((n + 1) * 0.9)) == n  # the radius is the largest calibration error
+        counts.append(n)
+    assert (min(counts), max(counts)) == (9, 15)
+
+
+def test_simulation_statements():
+    paper, groups = paper_text("main.tex"), EVIDENCE["simulation"]
+    models = groups["clipping/mass=0.2/drift=False"]["models"]
+    guarded, direct = (models[k]["mae_mean"] for k in ("decision_hurdle", "direct"))
+    assert f"its mean MAE is {guarded:.3f} against {direct:.3f}" in paper
+    for mass in ("0.2", "0.8"):
+        models = groups[f"structural_atom/mass={mass}/drift=True"]["models"]
+        p, g = (models[k]["mean_decision_cost"] for k in ("persistence", "decision_hurdle"))
+        assert p < g and f"{p:.3f} against {g:.3f} at mass {mass}" in paper
+    for path in (ROOT / "ml/artifacts/fmts_review").glob("sim_clipping_*.json"):
+        intervals = json.loads(path.read_text())["evaluations"]["test"]["intervals"]
+        for sets in intervals.values():
+            assert sets["category_quantiles"]["2"]["n"] <= 4
+            assert sets["review_fraction"] == 1
+
+
+def test_supplement_table_numbers_used_in_the_paper():
+    labels = re.findall(r"\\label\{(tab:\w+)\}", paper_text("supplement.tex"))
+    assert labels[:5] == ["tab:models", "tab:coverage", "tab:redraws", "tab:redrawsets", "tab:sims"]
 
 
 def test_crossover_direction_in_docs():
