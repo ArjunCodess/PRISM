@@ -1,0 +1,18 @@
+# Text is stored and checked out with LF so SHA-256 digests match on every OS.
+* text=auto eol=lf
+*.json text eol=lf
+*.tex text eol=lf
+*.bib text eol=lf
+*.py text eol=lf
+*.md text eol=lf
+*.txt text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.toml text eol=lf
+*.ps1 text eol=lf
+
+# Binary evidence is hashed byte for byte and must never be converted.
+*.npz binary
+*.joblib binary
+*.pdf binary
+*.png binary
