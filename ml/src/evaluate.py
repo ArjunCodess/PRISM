@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from typing import TypedDict
+
 import numpy as np
 from constants import FLOOR_EPS, HIGH_RISK_THRESHOLD, NEGLIGIBLE_RISK, RANDOM_STATE
 from scipy.stats import wilcoxon
@@ -58,9 +60,17 @@ def _error_slice(y_true: np.ndarray, y_pred: np.ndarray) -> dict[str, float | in
     }
 
 
+class _FloorSlicedMetrics(TypedDict):
+    all: dict[str, float | int]
+    nonFloor: dict[str, float | int]
+    floor: dict[str, float | int]
+    nFloor: int
+    nNonFloor: int
+
+
 def floor_sliced_metrics(
     y_true: np.ndarray, y_pred: np.ndarray, eps: float = FLOOR_EPS
-) -> dict[str, object]:
+) -> _FloorSlicedMetrics:
     y_true = np.asarray(y_true, dtype=float)
     y_pred = np.asarray(y_pred, dtype=float)
     floor = floor_mask(y_true, eps)
