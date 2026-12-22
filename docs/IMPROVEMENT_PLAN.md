@@ -8,11 +8,25 @@ The original plan is kept unchanged below. A, B and C are on `main` at commit `0
 |---|---|---|
 | A. Fixed workload | Done, exploratory | [Report](../experiments/review_budget.json). At the official 10% budget the combined rank captures 20 of 35 misses, one fewer than persistence alone. Combining ranks is not shown to help. |
 | B. Prevalence sensitivity | Done, exploratory | [Report](../experiments/atom_shift.json). Guarded and direct MAE cross at 68.0% atom mass on official events and at 57.1–61.5% on local redraws. |
-| C. Offline release gate | Works locally, hosted run pending | `verify_release.py` and `reproduce.py` pass locally. The corrected workflow still needs its first GitHub-hosted run after GitHub rejected the original workflow. See the [validation record](FMTS_VALIDATION.md). |
+| C. Offline release gate | Done. Hosted run passed (corrected 22 December) | `verify_release.py` and `reproduce.py` pass locally. GitHub rejected the original workflow at `0f09786`. The corrected workflow then passed every step in [run 50827746315](https://github.com/ArjunCodess/PRISM/actions/runs/50827746315) at `934cb6b` (21 December). That run covers verification, lint, tests and replay, not a refit. See the [validation record](FMTS_VALIDATION.md). |
 | Integration | Done | Refit matched all 66 archives. The renderer, both PDFs and the manifests are current. |
 | Consistency pass | Done, awaiting author review | Added redraw, category-set and simulation tables to the supplement, and reported the negative results that the earlier text left out. |
 
-TODO, not run: CI on Linux, a refit on a second platform, author verification, and any test that compares one ranking with another.
+TODO, not run: a refit on a second platform, author verification, and any test that compares one ranking with another.
+
+## Round 2 status, 22 December 2026
+
+Plan: [IMPROVEMENT_PLAN_R2.md](IMPROVEMENT_PLAN_R2.md), written against `934cb6b`. Files for A, B and C are generated in the working tree, not committed and not checked by a hosted run. All results are exploratory. Updated after the review-correction pass of 22 December.
+
+| Part | Status | Result |
+|---|---|---|
+| A. −30 audit | Done | [Report](../experiments/floor_audit.json). The released fields are compatible with a hard lower bound on the self-computed risk. An additive floor, a higher cutoff and a geometry-independent sentinel fit the counts worse. Caveats: 82,484 raw atom messages come from only 10,612 events, post hoc tolerance, large reconstruction error in the band holding the atom, 171 raw (137 training) unexplained non-atom messages, and a selective sentinel is not excluded. **Departures from the plan:** no exact binomial limit and no automatic rule label. Messages within events are dependent, events share signatures, and a selective sentinel is observationally identical to a hard bound, so the report gives counts, shares and assumption-scenario ratios only, with no confidence levels, bounds or statistical rejections. |
+| B. Blocked selector | Done | [Report](../experiments/selector.json). No demonstrated advantage over always using safeguarded direct, the ungated baseline: pooled difference −0.006 [−0.029,0.016]. Flux blocks and official transfer agree. Pooled over the blocks the guarded policy has worse recall (39 against 47 of 66) and ESA loss (1.135 against 0.804) than persistence, all of the recall gap from rotation 4. ID blocks are arbitrary partitions, neither chronological nor independent, and flux blocks are not chronological. The ID-order diagnostic and the pooled 200-shuffle summary were added to the report on 22 December. |
+| C. Pin and refit | Windows done, Linux not run | [Windows report](../experiments/refit_windows.json): `numpy==2.4.6`, 66 of 66 archives byte-identical. The Linux workflow exists in the working tree, is not on `main`, and has not run. `refit_linux.json` does not exist. |
+| D. Documents | Done, awaiting author review | The manuscript, supplement, `paper/round2_results.tex` and both round 2 figures are rendered by `scripts/render_round2.py` from the saved JSON, and corrected after review on 22 December. `verify_release.py` covers the round 2 JSON and selector arrays, `reproduce.py` replays the selector report, `paper/build_manifest.json` hashes the round 2 TeX and figures, and the research workflow re-renders and compares the TeX. The release manifest was refreshed in the final build verification. |
+| E. Verification, commits, push | Local verification done; commits, push and hosted runs not done | The final build verification on 22 December refreshed the release manifest (263 hashes), rebuilt both PDFs, passed the full local suite (408 research and 4 API tests), Ruff, mypy on the new modules, the web checks, actionlint, `reproduce.py` and an offline check without raw files, and reran the floor audit, selector fit and report and the strict Windows refit in scratch directories with byte-identical results ([validation record](FMTS_VALIDATION.md)). Commits, push, the hosted `research` run and the Linux refit remain open. |
+
+Plan decisions 2 and 3 are in B: the implied-risk ablation and the flux blocks. Neither helped. The `.venv` cleanup (decision 1) belongs to the lead, and its status is not recorded here.
 
 ## Original plan
 
