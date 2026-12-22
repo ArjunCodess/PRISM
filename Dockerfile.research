@@ -1,0 +1,18 @@
+FROM python:3.14.0-slim-bookworm@sha256:d13fa0424035d290decef3d575cea23d1b7d5952cdf429df8f5542c71e961576
+
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+WORKDIR /research
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends libgomp1 \
+    && rm -rf /var/lib/apt/lists/*
+COPY experiments/release-requirements.txt experiments/
+RUN python -m pip install --no-cache-dir --only-binary=:all: -r experiments/release-requirements.txt
+
+COPY scripts/refit_compare.py scripts/
+COPY experiments/fmts_review.json experiments/
+COPY ml/src/ ml/src/
+COPY ml/artifacts/fmts_review/ ml/artifacts/fmts_review/
+COPY ml/artifacts/split_manifest.json ml/artifacts/
+
+ENTRYPOINT ["python", "scripts/refit_compare.py"]
