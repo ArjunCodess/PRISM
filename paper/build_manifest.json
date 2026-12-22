@@ -4,18 +4,18 @@
   "exit_status": 0,
   "artifacts": {
     "main.tex": {
-      "sha256": "717f4e4553c5acaa3c611a4bee52b5b1fe7e4f99b7efe73f7baea4eb6f020716"
+      "sha256": "99fec41cb2dc0ddc88af2e07c06936ee694b189ef4cd43ea68fd6962bdaa9bc0"
     },
     "main.pdf": {
-      "sha256": "26961c08fccb4a40f02854ba174b4bf43d8dc1d8e94b2e9b5efed70aa9795eb6",
+      "sha256": "cb87066c7b1469616a3ef68a15c2541d783ba89748754679f6ba13645488e0d2",
       "pages": 11
     },
     "supplement.tex": {
-      "sha256": "045d82e0f1de4538f81dc3cae28a5ab80f178c04850fd6796fc0e644d12b6ffc"
+      "sha256": "57327030e8b07fa657160b18ed6ee7a96915c90155935f6919b134345457b2ac"
     },
     "supplement.pdf": {
-      "sha256": "3ccbf9b58850a5fd4bbb286305e17edc098d1a9c6524eb5210003f63ba2f3412",
-      "pages": 7
+      "sha256": "d41627977f539fe6cb8b11deddfb6ab6008229f57948cc89e30f0385bfc46383",
+      "pages": 8
     },
     "audit_results.tex": {
       "sha256": "26db9528eb04a5b76ccd5bbe13aab9be38b39ea696a9a440d026c351578892c8"
@@ -27,7 +27,7 @@
       "sha256": "1ef4b6c119c24c700ebfa8e3d2a39f3a74c4d200442b379f14c0fa955eb73c5b"
     },
     "round2_results.tex": {
-      "sha256": "0d9118f97f4789dc5a918b86b2ef5643aa94dfb2ccdf65ddadc3f97a4e8828da"
+      "sha256": "3c7034552248f954dce1da735173e3c2788caaf6c8139ba6c5f6a456510b6f46"
     }
   },
   "figures": {
