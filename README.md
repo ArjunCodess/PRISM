@@ -2,7 +2,7 @@
 
 PRISM forecasts later reported conjunction risk from information available 48 hours before closest approach. The target is a reported `log10(Pc)` estimate, not a collision outcome. This is a research prototype, not flight software.
 
-The current manuscript is [paper/main.tex](paper/main.tex), with the rebuilt [main PDF](paper/main.pdf) and [supplement PDF](paper/supplement.pdf). The exact FMTS submission is commit `091d7c49fa74d28405c4cb1c9cfff4b9ab793712`, preserved by annotated tag `fmts-2026-submitted` and the package in `submissions/fmts_2026`.
+The current manuscript is [paper/main.tex](paper/main.tex), with the rebuilt [main PDF](paper/main.pdf), [supplement PDF](paper/supplement.pdf) and a four-page [workshop version](paper/workshop4.pdf) ([source](paper/workshop4.tex)). The exact FMTS submission is commit `091d7c49fa74d28405c4cb1c9cfff4b9ab793712`, preserved by annotated tag `fmts-2026-submitted` and the package in `submissions/fmts_2026`.
 
 | Material | Status | Where |
 |---|---|---|
@@ -11,12 +11,40 @@ The current manuscript is [paper/main.tex](paper/main.tex), with the rebuilt [ma
 | Remedy revision | Current, saved October 2026. Refitted byte-identically on one Windows machine on 21 December 2026 (historical NumPy 2.4.0) and 22 December 2026 (NumPy 2.4.6). A hosted Linux refit on 22 December 2026 reproduced none of the 66 archives | [ml/artifacts/fmts_review](ml/artifacts/fmts_review), [Windows refit](experiments/refit_windows.json), [Linux refit](experiments/refit_linux.json) |
 | Workload and prevalence audits | Current, exploratory, 21 December 2026 | [review budget](experiments/review_budget.json), [atom sensitivity](experiments/atom_shift.json) |
 | Round 2 audits: −30 bound and blocked selector | Current, exploratory, 22 December 2026. Committed at `c0438af` and replayed offline by hosted run 51012690577 (not a refit) | [floor audit](experiments/floor_audit.json), [selector](experiments/selector.json) |
+| Round 3 audits: alert layer, seed ensembles, temporal proxy, platform diagnosis | Current, exploratory, 22 December 2026. Not yet run by a hosted workflow | [alert audit](experiments/alert_audit.json), [ensembles](experiments/ensemble_audit.json), [temporal proxy](experiments/temporal_proxy.json), [platform probe](experiments/platform_probe.json), [WSL Linux refit](experiments/refit_linux_wsl.json) |
+
+## Quickstart
+
+Requires CPython 3.14 (the reference run used 3.14.0 on Windows) and, for the paper, a TeX installation with `pdflatex` or `latexmk`. Run from the repository root; PowerShell syntax shown. Nothing below needs the raw ESA files or a network connection once the dependencies are installed.
+
+```powershell
+# 1. Install the pinned environment (use a fresh virtual environment)
+python -m pip install -r experiments/release-requirements.txt
+
+# 2. Run the research tests (the API tests also need requirements.txt)
+python -m pytest -p no:cacheprovider ml/tests
+
+# 3. Verify every recorded evidence, figure and PDF hash (offline)
+python scripts/verify_release.py --strict
+
+# 4. Replay the audits offline from saved predictions
+python scripts/reproduce.py
+
+# 5. Rebuild the three paper PDFs and refresh paper/build_manifest.json
+./scripts/compile-paper.ps1
+```
+
+Step 3 prints `release verification passed` and exits 0 when every hash matches. Step 4 replays the atom-shift, review-budget, selector, alert and ensemble reports. Step 5 overwrites `paper/main.pdf`, `paper/supplement.pdf` and `paper/workshop4.pdf`; rebuilt PDFs may no longer match the recorded hashes, so rerun step 3 afterwards. `python scripts/verify_release.py --help` lists the gate's options. Refitting from the raw data is a separate procedure (see [Raw-data refit](#raw-data-refit)). To cite this software, see [CITATION.cff](CITATION.cff).
 
 ## Findings
 
 "Guarded" means the validation-selected guarded hurdle, named `decision_hurdle` in the files. The refitted prior hurdle is `old_hurdle`. Its scores differ from the frozen exhibit hurdle's (local MAE 2.188 against 2.109) because it is a refit.
 
-**What improved.** With the historical seed-42 fit, on the original 1,659-event local test, the guarded hurdle reduces non-floor MAE from 4.073 to 3.309 and ties persistence at ESA loss 0.167. On 2,167 official events, non-floor MAE falls from 4.287 to 3.192, a paired difference of −1.095 with 95% paired bootstrap interval [−1.550,−0.640], and ESA loss ties at 0.694. These ties belong to the seed-42 fit as shipped. The round 2 blocked refit does not keep them, and neither does the Linux refit: on the official events the guarded hurdle has one more false high call (64 against 63), so its ESA loss is 0.695 against persistence's 0.694, while its non-floor MAE is 3.218 (persistence 4.287). Direct regression's category-set high-risk coverage is 97.3% instead of 93.3%, with marginal sets at 21.3% instead of 24.0%. Outcome-category conformal sets raise direct regression's official high-risk coverage from 24.0% to 93.3%. They use the category of each candidate outcome, not the unseen true category.
+**Main message.** On ESA's Collision Avoidance Challenge archive, the released fields are consistent with the dominant value −30 being a hard lower bound on the computed risk. No tested learned remedy beats the last-known-risk (persistence) baseline on the challenge loss across refits, ensembles, platforms and alert layers, and the MAE gains that do appear depend on the atom mass and on post-cutoff labels. The [novelty statement](docs/NOVELTY.md) separates what is new, what is standard and what is not claimed.
+
+**What improved, and how far it holds.** On point accuracy, only MAE improves, and only conditionally. With the historical seed-42 fit, on the original 1,659-event local test, the guarded hurdle reduces non-floor MAE from 4.073 to 3.309 and ties persistence at ESA loss 0.167. On 2,167 official events, non-floor MAE falls from 4.287 to 3.192, a paired difference of −1.095 with 95% paired bootstrap interval [−1.550,−0.640], and ESA loss ties at 0.694. That tie is mechanical: the guard copies persistence's high calls and clipping equalises the rest, so it shows no decision value. These ties belong to the seed-42 fit as shipped. The round 2 blocked refit does not keep them, and neither does the Linux refit: on the official events the guarded hurdle has one more false high call (64 against 63), so its ESA loss is 0.695 against persistence's 0.694, while its non-floor MAE is 3.218 (persistence 4.287). In that Linux refit, direct regression's category-set high-risk coverage is 97.3% instead of 93.3%, with marginal sets at 21.3% instead of 24.0%. Over 20 XGBoost seeds the guarded hurdle is better on official ESA loss in 2, tied in 7 and worse in 11, and seed ensembles never beat persistence (better/tied/worse 0/110/90 for 200 five-seed subsets, 0/101/99 for ten-seed subsets, an exact tie for the 20-seed ensemble). In a lead-time proxy without post-cutoff labels, the guarded policy's MAE is worse than persistence's by +0.544 [+0.378, +0.719], against −0.802 [−0.988, −0.620] for a random split on the same test events. Non-floor MAE lies below the high-risk threshold and is a diagnostic with no demonstrated decision value.
+
+**Coverage.** Outcome-category conformal sets raise direct regression's official high-risk coverage from 24.0% to 93.3%. They use the category of each candidate outcome, not the unseen true category.
 
 **What did not.**
 
@@ -28,6 +56,8 @@ The current manuscript is [paper/main.tex](paper/main.tex), with the rebuilt [ma
 - With category sets, the guarded hurdle reviews 30.0% of official events, accepts nine falsely reassuring forecasts, and has proxy cost 0.158. The same sets around persistence review 26.8%, also accept nine, and cost 0.150. Around direct regression they cost 0.134.
 - Category calibration rests on 9 to 15 high-risk events. Direct regression's high-risk coverage ranges from 50% to 100% across redraws. Both redraws at 100% send about 90% of events to review.
 - The mixture mean, direct, residual and prior hurdle have zero local high-risk recall. Category sets around the prior hurdle send every event to review.
+- A cheap alert layer aimed at the decision metric does not help. No alert rule out of 34 has a decision-cost interval below zero against persistence; the primary rule costs 0.0915 against 0.0773, interval [+0.0005, +0.0285] ([alert audit](docs/ALERT_AUDIT.md)).
+- The fit is not reproducible across platforms. The Linux refits differ as models, not as float noise, and the WSL refit, the only Linux refit whose archives exist, fails the opt-in tolerance check (0 of 66 archives within 1e-6, or within 0.05). The probable cause, the XGBoost row subsampler, is inferred and not verified ([platform diagnosis](docs/PLATFORM_DETERMINISM.md)).
 
 **Exploratory audits.** At the official 10% review budget (216 events), the combined rank surfaces 20 of 35 guarded misses and leaves 15. Persistence alone surfaces 21, direct alone surfaces 18, and random review of guarded low calls would surface 3.80 in expectation. Holding conditional errors fixed, the guarded forecast has lower official MAE than direct below a −30 atom mass of 68.0% (paired bootstrap 95% interval 64.6–70.8%), and direct has lower MAE above it. At the observed 77.2% mass, guarded minus direct MAE is +0.841. Official labels had already been examined, the redraws overlap, and the crossover depends on the fixed-error assumption. No test compares one ranking with another.
 
@@ -56,15 +86,13 @@ What weakens this:
 
 Boosted trees, two-part and mixture models, Tobit regression, sigmoid calibration, split and category-conditional conformal sets, paired bootstrap intervals, hypergeometric tails, prevalence reweighting, exact binomial limits, and choosing between two predictors with a classifier are all established methods. The relation between a maximum collision probability and covariance scaling is also earlier work (Alfano 2005, cited in the audit file; only its metadata was checked, not the full text). PRISM introduces no estimator, metric or theorem.
 
-The additions are specific to this benchmark:
+The contributions are specific to this benchmark ([novelty statement](docs/NOVELTY.md)):
 
-- an audit of the released archive's −30 value. It compares four explanations with released fields, reports counts of atom messages above the bound under stated tolerances, and gives the arithmetic a geometry-independent sentinel would imply. It assigns no statistical rejections and leaves the generation rule unidentified
-- a comparison of known remedies that keeps the failures
-- a fixed-workload audit of the guarded policy's misses
-- a prevalence audit of where the MAE ordering reverses
-- a blocked stress test of a predicted-atom selector, reported as no demonstrated advantage
-- a comparator that grades each refitted archive as byte-identical, array-equal or different
-- saved per-event evidence with hash checks and an offline replay
+1. a message-level audit of the released archive's −30 value. It compares four explanations with released fields, reports counts of atom messages above the bound under stated tolerances, and gives the arithmetic a geometry-independent sentinel would imply. It assigns no statistical rejections and leaves the generation rule unidentified
+2. a negative result on the decision metric that survives refitting: across seeds, seed ensembles, the Linux refit, event-ID blocks, the temporal proxy and an alert layer, no remedy beats persistence on the challenge loss
+3. an account of why MAE rankings mislead here: the ordering reverses with the atom mass, and the MAE gain reverses without post-cutoff labels
+
+A platform diagnosis is secondary. The per-event prediction archives, hash checks, archive comparator and offline replay are an artifact, not a contribution. The earlier workload and prevalence audits and the blocked selector stress test (no demonstrated advantage) support these points.
 
 No systematic search for earlier uses of the two audits was made, so no priority is claimed.
 
@@ -74,6 +102,9 @@ There is one empirical archive. ESA's public release has no calendar timestamps 
 
 ## Documentation
 
+- [Novelty statement](docs/NOVELTY.md): the message, what is new, what is standard, what is not claimed, and open limitations
+- [Red team, round 3](docs/RED_TEAM_R3.md) and [bibliography check](docs/BIBLIOGRAPHY_CHECK.md): the referee-style critique this round answers, and which references were verified
+- Round 3 audits: [alert layer](docs/ALERT_AUDIT.md), [seed ensembles](docs/ENSEMBLE_AUDIT.md), [temporal proxy](docs/TEMPORAL_PROXY.md) and [platform determinism](docs/PLATFORM_DETERMINISM.md)
 - [Validation record](docs/FMTS_VALIDATION.md): commands, seeds, exit statuses, artifacts, intervals and known gaps
 - [Response matrix](docs/FMTS_REVIEW_RESPONSE_MATRIX.md): reviewer concerns, old and revised claims, and claim-to-evidence links
 - [Improvement plan](docs/IMPROVEMENT_PLAN.md): status of both rounds, with the [round 2 plan](docs/IMPROVEMENT_PLAN_R2.md)
@@ -85,8 +116,13 @@ There is one empirical archive. ESA's public release has no calendar timestamps 
 
 | Command | Purpose |
 |---|---|
-| `python scripts/reproduce.py` | Verify hashes, then replay both audits offline |
-| `python scripts/verify_release.py --strict` | Check every recorded evidence, figure and PDF hash |
+| `python scripts/reproduce.py` | Verify hashes, then replay the audits offline (atom shift, review budget, selector, alert, ensembles) |
+| `python scripts/verify_release.py --strict` | Check every recorded evidence, document, figure and PDF hash |
+| `python scripts/verify_release.py --strict --tolerance-refit <refit dir>` | Also compare a kept cross-platform refit with the shipped archives within tolerances (opt-in; never replaces byte identity) |
+| `python scripts/alert_audit.py --check` | Rebuild the alert audit from the saved selector arrays and fail on any byte difference |
+| `python scripts/ensemble_audit.py replay --report <path>` | Replay the seed-ensemble audit from `ml/artifacts/ensemble` (no model, no raw data). `fit` refits the 20 seeds and needs the raw files |
+| `python scripts/temporal_proxy.py --output <path> --compare experiments/temporal_proxy.json` | Rerun the time-ordered proxy validation (needs `data/raw/train_data.zip`) |
+| `python scripts/platform_probe.py analyze` | Grade the recorded refit differences offline; `probe` and `compare` refit diagnostic variants |
 | `python ml/src/review_budget.py` | Write the workload audit (exact counts, no random draws) |
 | `python ml/src/atom_shift.py` | Write the prevalence audit (seed 42, 1,000 resamples per split) |
 | `python ml/src/floor_audit.py --output experiments/floor_audit.json` | Write the −30 audit (needs the raw Zenodo ZIP and `train_data.zip` in `data/raw`; seed 42 for the random-message sample) |
@@ -95,8 +131,8 @@ There is one empirical archive. ESA's public release has no calendar timestamps 
 | `python scripts/fit_sensitivity.py --report <path>` (with `OPENBLAS_NUM_THREADS=1`) | Refit the frozen seed-42 ESA split with other XGBoost seeds and thread counts and compare with persistence (needs the raw files; refuses output inside `ml/artifacts` or `submissions`) |
 | `python scripts/render_audits.py` | Render [paper/audit_results.tex](paper/audit_results.tex) and [the audit figure](docs/figures/review-sensitivity.png) from saved reports |
 | `python scripts/render_round2.py` | Draw the two round 2 figures and `paper/round2_results.tex` from the saved reports (no random draws). `paper/build_manifest.json` hashes its TeX and both figures, and the research workflow re-renders it and compares the TeX |
-| `./scripts/compile-paper.ps1` | Build both PDFs, then refresh `paper/build_manifest.json` through `write_build_manifest.py` |
-| `python -m pytest -p no:cacheprovider` | Run all Python tests |
+| `./scripts/compile-paper.ps1` | Build the main, supplement and workshop PDFs, then refresh `paper/build_manifest.json` through `write_build_manifest.py` |
+| `python -m pytest -p no:cacheprovider ml/tests` | Run the research tests (add `apps/api/tests`, or no path, with `requirements.txt` installed) |
 
 ## Offline replay
 
@@ -107,7 +143,7 @@ python -m pip install -r experiments/release-requirements.txt
 python scripts/reproduce.py
 ```
 
-Once dependencies are installed, the replay runs offline. It verifies the release hashes first, then regenerates both analyses from saved predictions in a temporary directory and compares them with the shipped JSON. The prediction arrays, reports, and figures stay untouched. Rendering is a separate step that reads saved reports and draws no random numbers.
+Once dependencies are installed, the replay runs offline. It verifies the release hashes first, then regenerates the analyses from saved predictions in a temporary directory and compares them with the shipped JSON. The prediction arrays, reports, and figures stay untouched. Rendering is a separate step that reads saved reports and draws no random numbers.
 
 GitHub rejected the workflow at commit `0f09786` before any job started. After the fix, [hosted run 50827746315](https://github.com/ArjunCodess/PRISM/actions/runs/50827746315) passed every step at `934cb6b` on 21 December 2026: pinned install, release verification, lint, tests, replay, and the TeX comparison. That run used the pins of that commit (`numpy==2.4.0`), covers the committed code only, and is not a refit. [Hosted run 51012690577](https://github.com/ArjunCodess/PRISM/actions/runs/51012690577) passed every step at `c0438af` on 22 December 2026, with the round 2 files and the `numpy==2.4.6` pins: release verification, offline replay from the saved arrays, lint, tests and both TeX comparisons. It refits nothing, so it says nothing about the Linux refit below. See the [validation record](docs/FMTS_VALIDATION.md).
 
