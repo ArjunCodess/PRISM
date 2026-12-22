@@ -206,6 +206,19 @@ def test_compare_flags_differences(tmp_path):
     assert run(tmp_path / "r.json") == 1
 
 
+def test_recorded_linux_ci_report_matches_windows_report():
+    import xplat_refit
+
+    windows = ROOT / "experiments/xplat_windows.json"
+    linux = ROOT / "experiments/xplat_linux_ci.json"
+    sys.argv = ["x", "compare", "--left", str(windows), "--right", str(linux)]
+    assert xplat_refit.main() == 0
+    sums = [
+        json.loads(p.read_bytes())["summary"]["combined_archive_sha256"] for p in (windows, linux)
+    ]
+    assert sums[0] == sums[1]
+
+
 def test_ols_slope_matches_frozen_lstsq_slope():
     from features import _slope
 
