@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata in this file."
+type: software
+title: "PRISM: Predictive Risk Intelligence for Space Monitoring"
+abstract: >-
+  PRISM forecasts later reported conjunction risk from information available
+  48 hours before closest approach, using the ESA Collision Avoidance
+  Challenge data. The target is a reported log10(Pc) estimate, not a
+  collision outcome. This is a research prototype, not flight software.
+version: 0.2.0
+authors:
+  - family-names: Prakash
+    given-names: Arjun Vijay
+repository-code: "https://github.com/ArjunCodess/PRISM"
+license: MIT
+keywords:
+  - conjunction assessment
+  - collision probability
+  - space situational awareness
+  - conformal prediction
+  - reproducibility
