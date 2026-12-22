@@ -1,0 +1,1231 @@
+{
+  "command": [
+    "C:\\Users\\USER\\Desktop\\code\\PRISM\\.venv\\r2\\Scripts\\python.exe",
+    "scripts/refit_compare.py",
+    "--zenodo-zip",
+    "data/raw/zenodo_4463683.zip",
+    "--require-identical",
+    "--report",
+    "experiments/refit_windows.json"
+  ],
+  "python": "3.14.0 (tags/v3.14.0:ebf955d, Oct  7 2025, 10:15:03) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-10-10.0.19045-SP0",
+  "machine": "AMD64",
+  "require_identical": true,
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "paired_bootstrap_draws": 1000,
+  "high_threshold": -6.0,
+  "cpu": "Intel(R) Core(TM) i7-14700K",
+  "logical_cpus": 28,
+  "packages": {
+    "Pygments": "2.21.0",
+    "cloudpickle": "3.1.3",
+    "colorama": "0.4.6",
+    "contourpy": "1.4.0",
+    "cycler": "0.12.1",
+    "fonttools": "4.69.1",
+    "iniconfig": "2.3.1",
+    "joblib": "1.6.0",
+    "kiwisolver": "1.5.1",
+    "llvmlite": "0.50.0",
+    "matplotlib": "3.10.8",
+    "numba": "0.68.1",
+    "numpy": "2.4.6",
+    "packaging": "26.4",
+    "pandas": "2.3.3",
+    "pillow": "13.0.0",
+    "pip": "26.3.1",
+    "pluggy": "1.7.0",
+    "pyparsing": "3.3.4",
+    "pytest": "9.0.2",
+    "python-dateutil": "4.0.0",
+    "pytz": "2026.6",
+    "ruff": "0.15.7",
+    "scikit-learn": "1.8.0",
+    "scipy": "1.16.3",
+    "shap": "0.51.0",
+    "slicer": "0.0.8",
+    "threadpoolctl": "3.8.0",
+    "tqdm": "4.67.1",
+    "typing_extensions": "4.15.0",
+    "tzdata": "2026.6",
+    "xgboost": "3.4.0"
+  },
+  "fit_source_hashes": {
+    "config_sha256": "acbff2c72747a79600fc0e7c27f5aa1f36a25b5303aeb92ba54e7f3d792824d2",
+    "source_sha256": "ac6a27e042ccc895caa4c8d5a54b5d1bd2055043dbbf956cc33857e40b8b08b7",
+    "remedies_sha256": "a1bc9633e2a0725e1c2d0d378a64a247fa6eead9f70c20d7a7a7d5fd5e640ac9"
+  },
+  "fit_source_hashes_lf": {
+    "config_sha256": "791b35b9e693ceebf1d2e0f3c5578be7e78eacf065e83d67e7f72d9627d131e7",
+    "source_sha256": "14b55a48aea16956d50bfd1d12eb9f170e007df2b64a6d19271a8958412ea5d3",
+    "remedies_sha256": "5d7bafee54d1930113c7018280981f8c92a487465a52a01df0fae27d8a0334fa"
+  },
+  "input_sha256": {
+    "zenodo_4463683.zip": "df1500146705305006ea506eeccc97f5c2e9593928d6650c503c4f5b5529d0bb",
+    "train_data.zip": "68362fe5629cc80f17291f2d73f733bf4e922675e37b91a8ee79afadb46f3edc",
+    "test_data.csv": "fc4110e979e7d569cb8aa819d450d29311e799115b2fe5b519b8a18eafa37323"
+  },
+  "expected_archives": 66,
+  "compared_archives": 66,
+  "compared_arrays": 4424,
+  "levels": {
+    "byte-identical": 66
+  },
+  "errors": [],
+  "archives": {
+    "esa_seed42_official_predictions.npz": {
+      "level": "byte-identical",
+      "array_count": 64,
+      "array_differences": {},
+      "errors": [],
+      "selected_policy_matches": true,
+      "selected_policy_changes": {},
+      "metric_changes": {},
+      "high_calls_match_by_model": {
+        "decision_hurdle": true,
+        "direct": true,
+        "mixture_mean": true,
+        "old_hurdle": true,
+        "persistence": true,
+        "residual": true
+      }
+    },
+    "esa_seed42_test_predictions.npz": {
+      "level": "byte-identical",
+      "array_count": 64,
+      "array_differences": {},
+      "errors": [],
+      "selected_policy_matches": true,
+      "selected_policy_changes": {},
+      "metric_changes": {},
+      "high_calls_match_by_model": {
+        "decision_hurdle": true,
+        "direct": true,
+        "mixture_mean": true,
+        "old_hurdle": true,
+        "persistence": true,
+        "residual": true
+      }
+    },
+    "esa_seed43_test_predictions.npz": {
+      "level": "byte-identical",
+      "array_count": 64,
+      "array_differences": {},
+      "errors": [],
+      "selected_policy_matches": true,
+      "selected_policy_changes": {},
+      "metric_changes": {},
+      "high_calls_match_by_model": {
+        "decision_hurdle": true,
+        "direct": true,
+        "mixture_mean": true,
+        "old_hurdle": true,
+        "persistence": true,
+        "residual": true
+      }
+    },
+    "esa_seed44_test_predictions.npz": {
+      "level": "byte-identical",
+      "array_count": 64,
+      "array_differences": {},
+      "errors": [],
+      "selected_policy_matches": true,
+      "selected_policy_changes": {},
+      "metric_changes": {},
+      "high_calls_match_by_model": {
+        "decision_hurdle": true,
+        "direct": true,
+        "mixture_mean": true,
+        "old_hurdle": true,
+        "persistence": true,
+        "residual": true
+      }
+    },
+    "esa_seed45_test_predictions.npz": {
+      "level": "byte-identical",
+      "array_count": 64,
+      "array_differences": {},
+      "errors": [],
+      "selected_policy_matches": true,
+      "selected_policy_changes": {},
+      "metric_changes": {},
+      "high_calls_match_by_model": {
+        "decision_hurdle": true,
+        "direct": true,
+        "mixture_mean": true,
+        "old_hurdle": true,
+        "persistence": true,
+        "residual": true
+      }
+    },
+    "esa_seed46_test_predictions.npz": {
+      "level": "byte-identical",
+      "array_count": 64,
+      "array_differences": {},
+      "errors": [],
+      "selected_policy_matches": true,
+      "selected_policy_changes": {},
+      "metric_changes": {},
+      "high_calls_match_by_model": {
+        "decision_hurdle": true,
+        "direct": true,
+        "mixture_mean": true,
+        "old_hurdle": true,
+        "persistence": true,
+        "residual": true
+      }
+    },
+    "sim_clipping_mass0.2_drift0_seed42_test_predictions.npz": {
+      "level": "byte-identical",
+      "array_count": 74,
+      "array_differences": {},
+      "errors": [],
+      "selected_policy_matches": true,
+      "selected_policy_changes": {},
+      "metric_changes": {},
+      "high_calls_match_by_model": {
+        "decision_hurdle": true,
+        "direct": true,
+        "known_clipping_tobit": true,
+        "mixture_mean": true,
+        "old_hurdle": true,
+        "persistence": true,
+        "residual": true
+      }
+    },
+    "sim_clipping_mass0.2_drift0_seed43_test_predictions.npz": {
+      "level": "byte-identical",
+      "array_count": 74,
+      "array_differences": {},
+      "errors": [],
+      "selected_policy_matches": true,
+      "selected_policy_changes": {},
+      "metric_changes": {},
+      "high_calls_match_by_model": {
+        "decision_hurdle": true,
+        "direct": true,
+        "known_clipping_tobit": true,
+        "mixture_mean": true,
+        "old_hurdle": true,
+        "persistence": true,
+        "residual": true
+      }
+    },
+    "sim_clipping_mass0.2_drift0_seed44_test_predictions.npz": {
+      "level": "byte-identical",
+      "array_count": 74,
+      "array_differences": {},
+      "errors": [],
+      "selected_policy_matches": true,
+      "selected_policy_changes": {},
+      "metric_changes": {},
+      "high_calls_match_by_model": {
+        "decision_hurdle": true,
+        "direct": true,
+        "known_clipping_tobit": true,
+        "mixture_mean": true,
+        "old_hurdle": true,
+        "persistence": true,
+        "residual": true
+      }
+    },
+    "sim_clipping_mass0.2_drift0_seed45_test_predictions.npz": {
+      "level": "byte-identical",
+      "array_count": 74,
+      "array_differences": {},
+      "errors": [],
+      "selected_policy_matches": true,
+      "selected_policy_changes": {},
+      "metric_changes": {},
+      "high_calls_match_by_model": {
+        "decision_hurdle": true,
+        "direct": true,
+        "known_clipping_tobit": true,
+        "mixture_mean": true,
+        "old_hurdle": true,
+        "persistence": true,
+        "residual": true
+      }
+    },
+    "sim_clipping_mass0.2_drift0_seed46_test_predictions.npz": {
+      "level": "byte-identical",
+      "array_count": 74,
+      "array_differences": {},
+      "errors": [],
+      "selected_policy_matches": true,
+      "selected_policy_changes": {},
+      "metric_changes": {},
+      "high_calls_match_by_model": {
+        "decision_hurdle": true,
+        "direct": true,
+        "known_clipping_tobit": true,
+        "mixture_mean": true,
+        "old_hurdle": true,
+        "persistence": true,
+        "residual": true
+      }
+    },
+    "sim_clipping_mass0.2_drift1_seed42_test_predictions.npz": {
+      "level": "byte-identical",
+      "array_count": 74,
+      "array_differences": {},
+      "errors": [],
+      "selected_policy_matches": true,
+      "selected_policy_changes": {},
+      "metric_changes": {},
+      "high_calls_match_by_model": {
+        "decision_hurdle": true,
+        "direct": true,
+        "known_clipping_tobit": true,
+        "mixture_mean": true,
+        "old_hurdle": true,
+        "persistence": true,
+        "residual": true
+      }
+    },
+    "sim_clipping_mass0.2_drift1_seed43_test_predictions.npz": {
+      "level": "byte-identical",
+      "array_count": 74,
+      "array_differences": {},
+      "errors": [],
+      "selected_policy_matches": true,
+      "selected_policy_changes": {},
+      "metric_changes": {},
+      "high_calls_match_by_model": {
+        "decision_hurdle": true,
+        "direct": true,
+        "known_clipping_tobit": true,
+        "mixture_mean": true,
+        "old_hurdle": true,
+        "persistence": true,
+        "residual": true
+      }
+    },
+    "sim_clipping_mass0.2_drift1_seed44_test_predictions.npz": {
+      "level": "byte-identical",
+      "array_count": 74,
+      "array_differences": {},
+      "errors": [],
+      "selected_policy_matches": true,
+      "selected_policy_changes": {},
+      "metric_changes": {},
+      "high_calls_match_by_model": {
+        "decision_hurdle": true,
+        "direct": true,
+        "known_clipping_tobit": true,
+        "mixture_mean": true,
+        "old_hurdle": true,
+        "persistence": true,
+        "residual": true
+      }
+    },
+    "sim_clipping_mass0.2_drift1_seed45_test_predictions.npz": {
+      "level": "byte-identical",
+      "array_count": 74,
+      "array_differences": {},
+      "errors": [],
+      "selected_policy_matches": true,
+      "selected_policy_changes": {},
+      "metric_changes": {},
+      "high_calls_match_by_model": {
+        "decision_hurdle": true,
+        "direct": true,
+        "known_clipping_tobit": true,
+        "mixture_mean": true,
+        "old_hurdle": true,
+        "persistence": true,
+        "residual": true
+      }
+    },
+    "sim_clipping_mass0.2_drift1_seed46_test_predictions.npz": {
+      "level": "byte-identical",
+      "array_count": 74,
+      "array_differences": {},
+      "errors": [],
+      "selected_policy_matches": true,
+      "selected_policy_changes": {},
+      "metric_changes": {},
+      "high_calls_match_by_model": {
+        "decision_hurdle": true,
+        "direct": true,
+        "known_clipping_tobit": true,
+        "mixture_mean": true,
+        "old_hurdle": true,
+        "persistence": true,
+        "residual": true
+      }
+    },
+    "sim_clipping_mass0.8_drift0_seed42_test_predictions.npz": {
+      "level": "byte-identical",
+      "array_count": 74,
+      "array_differences": {},
+      "errors": [],
+      "selected_policy_matches": true,
+      "selected_policy_changes": {},
+      "metric_changes": {},
+      "high_calls_match_by_model": {
+        "decision_hurdle": true,
+        "direct": true,
+        "known_clipping_tobit": true,
+        "mixture_mean": true,
+        "old_hurdle": true,
+        "persistence": true,
+        "residual": true
+      }
+    },
+    "sim_clipping_mass0.8_drift0_seed43_test_predictions.npz": {
+      "level": "byte-identical",
+      "array_count": 74,
+      "array_differences": {},
+      "errors": [],
+      "selected_policy_matches": true,
+      "selected_policy_changes": {},
+      "metric_changes": {},
+      "high_calls_match_by_model": {
+        "decision_hurdle": true,
+        "direct": true,
+        "known_clipping_tobit": true,
+        "mixture_mean": true,
+        "old_hurdle": true,
+        "persistence": true,
+        "residual": true
+      }
+    },
+    "sim_clipping_mass0.8_drift0_seed44_test_predictions.npz": {
+      "level": "byte-identical",
+      "array_count": 74,
+      "array_differences": {},
+      "errors": [],
+      "selected_policy_matches": true,
+      "selected_policy_changes": {},
+      "metric_changes": {},
+      "high_calls_match_by_model": {
+        "decision_hurdle": true,
+        "direct": true,
+        "known_clipping_tobit": true,
+        "mixture_mean": true,
+        "old_hurdle": true,
+        "persistence": true,
+        "residual": true
+      }
+    },
+    "sim_clipping_mass0.8_drift0_seed45_test_predictions.npz": {
+      "level": "byte-identical",
+      "array_count": 74,
+      "array_differences": {},
+      "errors": [],
+      "selected_policy_matches": true,
+      "selected_policy_changes": {},
+      "metric_changes": {},
+      "high_calls_match_by_model": {
+        "decision_hurdle": true,
+        "direct": true,
+        "known_clipping_tobit": true,
+        "mixture_mean": true,
+        "old_hurdle": true,
+        "persistence": true,
+        "residual": true
+      }
+    },
+    "sim_clipping_mass0.8_drift0_seed46_test_predictions.npz": {
+      "level": "byte-identical",
+      "array_count": 74,
+      "array_differences": {},
+      "errors": [],
+      "selected_policy_matches": true,
+      "selected_policy_changes": {},
+      "metric_changes": {},
+      "high_calls_match_by_model": {
+        "decision_hurdle": true,
+        "direct": true,
+        "known_clipping_tobit": true,
+        "mixture_mean": true,
+        "old_hurdle": true,
+        "persistence": true,
+        "residual": true
+      }
+    },
+    "sim_clipping_mass0.8_drift1_seed42_test_predictions.npz": {
+      "level": "byte-identical",
+      "array_count": 74,
+      "array_differences": {},
+      "errors": [],
+      "selected_policy_matches": true,
+      "selected_policy_changes": {},
+      "metric_changes": {},
+      "high_calls_match_by_model": {
+        "decision_hurdle": true,
+        "direct": true,
+        "known_clipping_tobit": true,
+        "mixture_mean": true,
+        "old_hurdle": true,
+        "persistence": true,
+        "residual": true
+      }
+    },
+    "sim_clipping_mass0.8_drift1_seed43_test_predictions.npz": {
+      "level": "byte-identical",
+      "array_count": 74,
+      "array_differences": {},
+      "errors": [],
+      "selected_policy_matches": true,
+      "selected_policy_changes": {},
+      "metric_changes": {},
+      "high_calls_match_by_model": {
+        "decision_hurdle": true,
+        "direct": true,
+        "known_clipping_tobit": true,
+        "mixture_mean": true,
+        "old_hurdle": true,
+        "persistence": true,
+        "residual": true
+      }
+    },
+    "sim_clipping_mass0.8_drift1_seed44_test_predictions.npz": {
+      "level": "byte-identical",
+      "array_count": 74,
+      "array_differences": {},
+      "errors": [],
+      "selected_policy_matches": true,
+      "selected_policy_changes": {},
+      "metric_changes": {},
+      "high_calls_match_by_model": {
+        "decision_hurdle": true,
+        "direct": true,
+        "known_clipping_tobit": true,
+        "mixture_mean": true,
+        "old_hurdle": true,
+        "persistence": true,
+        "residual": true
+      }
+    },
+    "sim_clipping_mass0.8_drift1_seed45_test_predictions.npz": {
+      "level": "byte-identical",
+      "array_count": 74,
+      "array_differences": {},
+      "errors": [],
+      "selected_policy_matches": true,
+      "selected_policy_changes": {},
+      "metric_changes": {},
+      "high_calls_match_by_model": {
+        "decision_hurdle": true,
+        "direct": true,
+        "known_clipping_tobit": true,
+        "mixture_mean": true,
+        "old_hurdle": true,
+        "persistence": true,
+        "residual": true
+      }
+    },
+    "sim_clipping_mass0.8_drift1_seed46_test_predictions.npz": {
+      "level": "byte-identical",
+      "array_count": 74,
+      "array_differences": {},
+      "errors": [],
+      "selected_policy_matches": true,
+      "selected_policy_changes": {},
+      "metric_changes": {},
+      "high_calls_match_by_model": {
+        "decision_hurdle": true,
+        "direct": true,
+        "known_clipping_tobit": true,
+        "mixture_mean": true,
+        "old_hurdle": true,
+        "persistence": true,
+        "residual": true
+      }
+    },
+    "sim_missing_update_mass0.2_drift0_seed42_test_predictions.npz": {
+      "level": "byte-identical",
+      "array_count": 64,
+      "array_differences": {},
+      "errors": [],
+      "selected_policy_matches": true,
+      "selected_policy_changes": {},
+      "metric_changes": {},
+      "high_calls_match_by_model": {
+        "decision_hurdle": true,
+        "direct": true,
+        "mixture_mean": true,
+        "old_hurdle": true,
+        "persistence": true,
+        "residual": true
+      }
+    },
+    "sim_missing_update_mass0.2_drift0_seed43_test_predictions.npz": {
+      "level": "byte-identical",
+      "array_count": 64,
+      "array_differences": {},
+      "errors": [],
+      "selected_policy_matches": true,
+      "selected_policy_changes": {},
+      "metric_changes": {},
+      "high_calls_match_by_model": {
+        "decision_hurdle": true,
+        "direct": true,
+        "mixture_mean": true,
+        "old_hurdle": true,
+        "persistence": true,
+        "residual": true
+      }
+    },
+    "sim_missing_update_mass0.2_drift0_seed44_test_predictions.npz": {
+      "level": "byte-identical",
+      "array_count": 64,
+      "array_differences": {},
+      "errors": [],
+      "selected_policy_matches": true,
+      "selected_policy_changes": {},
+      "metric_changes": {},
+      "high_calls_match_by_model": {
+        "decision_hurdle": true,
+        "direct": true,
+        "mixture_mean": true,
+        "old_hurdle": true,
+        "persistence": true,
+        "residual": true
+      }
+    },
+    "sim_missing_update_mass0.2_drift0_seed45_test_predictions.npz": {
+      "level": "byte-identical",
+      "array_count": 64,
+      "array_differences": {},
+      "errors": [],
+      "selected_policy_matches": true,
+      "selected_policy_changes": {},
+      "metric_changes": {},
+      "high_calls_match_by_model": {
+        "decision_hurdle": true,
+        "direct": true,
+        "mixture_mean": true,
+        "old_hurdle": true,
+        "persistence": true,
+        "residual": true
+      }
+    },
+    "sim_missing_update_mass0.2_drift0_seed46_test_predictions.npz": {
+      "level": "byte-identical",
+      "array_count": 64,
+      "array_differences": {},
+      "errors": [],
+      "selected_policy_matches": true,
+      "selected_policy_changes": {},
+      "metric_changes": {},
+      "high_calls_match_by_model": {
+        "decision_hurdle": true,
+        "direct": true,
+        "mixture_mean": true,
+        "old_hurdle": true,
+        "persistence": true,
+        "residual": true
+      }
+    },
+    "sim_missing_update_mass0.2_drift1_seed42_test_predictions.npz": {
+      "level": "byte-identical",
+      "array_count": 64,
+      "array_differences": {},
+      "errors": [],
+      "selected_policy_matches": true,
+      "selected_policy_changes": {},
+      "metric_changes": {},
+      "high_calls_match_by_model": {
+        "decision_hurdle": true,
+        "direct": true,
+        "mixture_mean": true,
+        "old_hurdle": true,
+        "persistence": true,
+        "residual": true
+      }
+    },
+    "sim_missing_update_mass0.2_drift1_seed43_test_predictions.npz": {
+      "level": "byte-identical",
+      "array_count": 64,
+      "array_differences": {},
+      "errors": [],
+      "selected_policy_matches": true,
+      "selected_policy_changes": {},
+      "metric_changes": {},
+      "high_calls_match_by_model": {
+        "decision_hurdle": true,
+        "direct": true,
+        "mixture_mean": true,
+        "old_hurdle": true,
+        "persistence": true,
+        "residual": true
+      }
+    },
+    "sim_missing_update_mass0.2_drift1_seed44_test_predictions.npz": {
+      "level": "byte-identical",
+      "array_count": 64,
+      "array_differences": {},
+      "errors": [],
+      "selected_policy_matches": true,
+      "selected_policy_changes": {},
+      "metric_changes": {},
+      "high_calls_match_by_model": {
+        "decision_hurdle": true,
+        "direct": true,
+        "mixture_mean": true,
+        "old_hurdle": true,
+        "persistence": true,
+        "residual": true
+      }
+    },
+    "sim_missing_update_mass0.2_drift1_seed45_test_predictions.npz": {
+      "level": "byte-identical",
+      "array_count": 64,
+      "array_differences": {},
+      "errors": [],
+      "selected_policy_matches": true,
+      "selected_policy_changes": {},
+      "metric_changes": {},
+      "high_calls_match_by_model": {
+        "decision_hurdle": true,
+        "direct": true,
+        "mixture_mean": true,
+        "old_hurdle": true,
+        "persistence": true,
+        "residual": true
+      }
+    },
+    "sim_missing_update_mass0.2_drift1_seed46_test_predictions.npz": {
+      "level": "byte-identical",
+      "array_count": 64,
+      "array_differences": {},
+      "errors": [],
+      "selected_policy_matches": true,
+      "selected_policy_changes": {},
+      "metric_changes": {},
+      "high_calls_match_by_model": {
+        "decision_hurdle": true,
+        "direct": true,
+        "mixture_mean": true,
+        "old_hurdle": true,
+        "persistence": true,
+        "residual": true
+      }
+    },
+    "sim_missing_update_mass0.8_drift0_seed42_test_predictions.npz": {
+      "level": "byte-identical",
+      "array_count": 64,
+      "array_differences": {},
+      "errors": [],
+      "selected_policy_matches": true,
+      "selected_policy_changes": {},
+      "metric_changes": {},
+      "high_calls_match_by_model": {
+        "decision_hurdle": true,
+        "direct": true,
+        "mixture_mean": true,
+        "old_hurdle": true,
+        "persistence": true,
+        "residual": true
+      }
+    },
+    "sim_missing_update_mass0.8_drift0_seed43_test_predictions.npz": {
+      "level": "byte-identical",
+      "array_count": 64,
+      "array_differences": {},
+      "errors": [],
+      "selected_policy_matches": true,
+      "selected_policy_changes": {},
+      "metric_changes": {},
+      "high_calls_match_by_model": {
+        "decision_hurdle": true,
+        "direct": true,
+        "mixture_mean": true,
+        "old_hurdle": true,
+        "persistence": true,
+        "residual": true
+      }
+    },
+    "sim_missing_update_mass0.8_drift0_seed44_test_predictions.npz": {
+      "level": "byte-identical",
+      "array_count": 64,
+      "array_differences": {},
+      "errors": [],
+      "selected_policy_matches": true,
+      "selected_policy_changes": {},
+      "metric_changes": {},
+      "high_calls_match_by_model": {
+        "decision_hurdle": true,
+        "direct": true,
+        "mixture_mean": true,
+        "old_hurdle": true,
+        "persistence": true,
+        "residual": true
+      }
+    },
+    "sim_missing_update_mass0.8_drift0_seed45_test_predictions.npz": {
+      "level": "byte-identical",
+      "array_count": 64,
+      "array_differences": {},
+      "errors": [],
+      "selected_policy_matches": true,
+      "selected_policy_changes": {},
+      "metric_changes": {},
+      "high_calls_match_by_model": {
+        "decision_hurdle": true,
+        "direct": true,
+        "mixture_mean": true,
+        "old_hurdle": true,
+        "persistence": true,
+        "residual": true
+      }
+    },
+    "sim_missing_update_mass0.8_drift0_seed46_test_predictions.npz": {
+      "level": "byte-identical",
+      "array_count": 64,
+      "array_differences": {},
+      "errors": [],
+      "selected_policy_matches": true,
+      "selected_policy_changes": {},
+      "metric_changes": {},
+      "high_calls_match_by_model": {
+        "decision_hurdle": true,
+        "direct": true,
+        "mixture_mean": true,
+        "old_hurdle": true,
+        "persistence": true,
+        "residual": true
+      }
+    },
+    "sim_missing_update_mass0.8_drift1_seed42_test_predictions.npz": {
+      "level": "byte-identical",
+      "array_count": 64,
+      "array_differences": {},
+      "errors": [],
+      "selected_policy_matches": true,
+      "selected_policy_changes": {},
+      "metric_changes": {},
+      "high_calls_match_by_model": {
+        "decision_hurdle": true,
+        "direct": true,
+        "mixture_mean": true,
+        "old_hurdle": true,
+        "persistence": true,
+        "residual": true
+      }
+    },
+    "sim_missing_update_mass0.8_drift1_seed43_test_predictions.npz": {
+      "level": "byte-identical",
+      "array_count": 64,
+      "array_differences": {},
+      "errors": [],
+      "selected_policy_matches": true,
+      "selected_policy_changes": {},
+      "metric_changes": {},
+      "high_calls_match_by_model": {
+        "decision_hurdle": true,
+        "direct": true,
+        "mixture_mean": true,
+        "old_hurdle": true,
+        "persistence": true,
+        "residual": true
+      }
+    },
+    "sim_missing_update_mass0.8_drift1_seed44_test_predictions.npz": {
+      "level": "byte-identical",
+      "array_count": 64,
+      "array_differences": {},
+      "errors": [],
+      "selected_policy_matches": true,
+      "selected_policy_changes": {},
+      "metric_changes": {},
+      "high_calls_match_by_model": {
+        "decision_hurdle": true,
+        "direct": true,
+        "mixture_mean": true,
+        "old_hurdle": true,
+        "persistence": true,
+        "residual": true
+      }
+    },
+    "sim_missing_update_mass0.8_drift1_seed45_test_predictions.npz": {
+      "level": "byte-identical",
+      "array_count": 64,
+      "array_differences": {},
+      "errors": [],
+      "selected_policy_matches": true,
+      "selected_policy_changes": {},
+      "metric_changes": {},
+      "high_calls_match_by_model": {
+        "decision_hurdle": true,
+        "direct": true,
+        "mixture_mean": true,
+        "old_hurdle": true,
+        "persistence": true,
+        "residual": true
+      }
+    },
+    "sim_missing_update_mass0.8_drift1_seed46_test_predictions.npz": {
+      "level": "byte-identical",
+      "array_count": 64,
+      "array_differences": {},
+      "errors": [],
+      "selected_policy_matches": true,
+      "selected_policy_changes": {},
+      "metric_changes": {},
+      "high_calls_match_by_model": {
+        "decision_hurdle": true,
+        "direct": true,
+        "mixture_mean": true,
+        "old_hurdle": true,
+        "persistence": true,
+        "residual": true
+      }
+    },
+    "sim_structural_atom_mass0.2_drift0_seed42_test_predictions.npz": {
+      "level": "byte-identical",
+      "array_count": 64,
+      "array_differences": {},
+      "errors": [],
+      "selected_policy_matches": true,
+      "selected_policy_changes": {},
+      "metric_changes": {},
+      "high_calls_match_by_model": {
+        "decision_hurdle": true,
+        "direct": true,
+        "mixture_mean": true,
+        "old_hurdle": true,
+        "persistence": true,
+        "residual": true
+      }
+    },
+    "sim_structural_atom_mass0.2_drift0_seed43_test_predictions.npz": {
+      "level": "byte-identical",
+      "array_count": 64,
+      "array_differences": {},
+      "errors": [],
+      "selected_policy_matches": true,
+      "selected_policy_changes": {},
+      "metric_changes": {},
+      "high_calls_match_by_model": {
+        "decision_hurdle": true,
+        "direct": true,
+        "mixture_mean": true,
+        "old_hurdle": true,
+        "persistence": true,
+        "residual": true
+      }
+    },
+    "sim_structural_atom_mass0.2_drift0_seed44_test_predictions.npz": {
+      "level": "byte-identical",
+      "array_count": 64,
+      "array_differences": {},
+      "errors": [],
+      "selected_policy_matches": true,
+      "selected_policy_changes": {},
+      "metric_changes": {},
+      "high_calls_match_by_model": {
+        "decision_hurdle": true,
+        "direct": true,
+        "mixture_mean": true,
+        "old_hurdle": true,
+        "persistence": true,
+        "residual": true
+      }
+    },
+    "sim_structural_atom_mass0.2_drift0_seed45_test_predictions.npz": {
+      "level": "byte-identical",
+      "array_count": 64,
+      "array_differences": {},
+      "errors": [],
+      "selected_policy_matches": true,
+      "selected_policy_changes": {},
+      "metric_changes": {},
+      "high_calls_match_by_model": {
+        "decision_hurdle": true,
+        "direct": true,
+        "mixture_mean": true,
+        "old_hurdle": true,
+        "persistence": true,
+        "residual": true
+      }
+    },
+    "sim_structural_atom_mass0.2_drift0_seed46_test_predictions.npz": {
+      "level": "byte-identical",
+      "array_count": 64,
+      "array_differences": {},
+      "errors": [],
+      "selected_policy_matches": true,
+      "selected_policy_changes": {},
+      "metric_changes": {},
+      "high_calls_match_by_model": {
+        "decision_hurdle": true,
+        "direct": true,
+        "mixture_mean": true,
+        "old_hurdle": true,
+        "persistence": true,
+        "residual": true
+      }
+    },
+    "sim_structural_atom_mass0.2_drift1_seed42_test_predictions.npz": {
+      "level": "byte-identical",
+      "array_count": 64,
+      "array_differences": {},
+      "errors": [],
+      "selected_policy_matches": true,
+      "selected_policy_changes": {},
+      "metric_changes": {},
+      "high_calls_match_by_model": {
+        "decision_hurdle": true,
+        "direct": true,
+        "mixture_mean": true,
+        "old_hurdle": true,
+        "persistence": true,
+        "residual": true
+      }
+    },
+    "sim_structural_atom_mass0.2_drift1_seed43_test_predictions.npz": {
+      "level": "byte-identical",
+      "array_count": 64,
+      "array_differences": {},
+      "errors": [],
+      "selected_policy_matches": true,
+      "selected_policy_changes": {},
+      "metric_changes": {},
+      "high_calls_match_by_model": {
+        "decision_hurdle": true,
+        "direct": true,
+        "mixture_mean": true,
+        "old_hurdle": true,
+        "persistence": true,
+        "residual": true
+      }
+    },
+    "sim_structural_atom_mass0.2_drift1_seed44_test_predictions.npz": {
+      "level": "byte-identical",
+      "array_count": 64,
+      "array_differences": {},
+      "errors": [],
+      "selected_policy_matches": true,
+      "selected_policy_changes": {},
+      "metric_changes": {},
+      "high_calls_match_by_model": {
+        "decision_hurdle": true,
+        "direct": true,
+        "mixture_mean": true,
+        "old_hurdle": true,
+        "persistence": true,
+        "residual": true
+      }
+    },
+    "sim_structural_atom_mass0.2_drift1_seed45_test_predictions.npz": {
+      "level": "byte-identical",
+      "array_count": 64,
+      "array_differences": {},
+      "errors": [],
+      "selected_policy_matches": true,
+      "selected_policy_changes": {},
+      "metric_changes": {},
+      "high_calls_match_by_model": {
+        "decision_hurdle": true,
+        "direct": true,
+        "mixture_mean": true,
+        "old_hurdle": true,
+        "persistence": true,
+        "residual": true
+      }
+    },
+    "sim_structural_atom_mass0.2_drift1_seed46_test_predictions.npz": {
+      "level": "byte-identical",
+      "array_count": 64,
+      "array_differences": {},
+      "errors": [],
+      "selected_policy_matches": true,
+      "selected_policy_changes": {},
+      "metric_changes": {},
+      "high_calls_match_by_model": {
+        "decision_hurdle": true,
+        "direct": true,
+        "mixture_mean": true,
+        "old_hurdle": true,
+        "persistence": true,
+        "residual": true
+      }
+    },
+    "sim_structural_atom_mass0.8_drift0_seed42_test_predictions.npz": {
+      "level": "byte-identical",
+      "array_count": 64,
+      "array_differences": {},
+      "errors": [],
+      "selected_policy_matches": true,
+      "selected_policy_changes": {},
+      "metric_changes": {},
+      "high_calls_match_by_model": {
+        "decision_hurdle": true,
+        "direct": true,
+        "mixture_mean": true,
+        "old_hurdle": true,
+        "persistence": true,
+        "residual": true
+      }
+    },
+    "sim_structural_atom_mass0.8_drift0_seed43_test_predictions.npz": {
+      "level": "byte-identical",
+      "array_count": 64,
+      "array_differences": {},
+      "errors": [],
+      "selected_policy_matches": true,
+      "selected_policy_changes": {},
+      "metric_changes": {},
+      "high_calls_match_by_model": {
+        "decision_hurdle": true,
+        "direct": true,
+        "mixture_mean": true,
+        "old_hurdle": true,
+        "persistence": true,
+        "residual": true
+      }
+    },
+    "sim_structural_atom_mass0.8_drift0_seed44_test_predictions.npz": {
+      "level": "byte-identical",
+      "array_count": 64,
+      "array_differences": {},
+      "errors": [],
+      "selected_policy_matches": true,
+      "selected_policy_changes": {},
+      "metric_changes": {},
+      "high_calls_match_by_model": {
+        "decision_hurdle": true,
+        "direct": true,
+        "mixture_mean": true,
+        "old_hurdle": true,
+        "persistence": true,
+        "residual": true
+      }
+    },
+    "sim_structural_atom_mass0.8_drift0_seed45_test_predictions.npz": {
+      "level": "byte-identical",
+      "array_count": 64,
+      "array_differences": {},
+      "errors": [],
+      "selected_policy_matches": true,
+      "selected_policy_changes": {},
+      "metric_changes": {},
+      "high_calls_match_by_model": {
+        "decision_hurdle": true,
+        "direct": true,
+        "mixture_mean": true,
+        "old_hurdle": true,
+        "persistence": true,
+        "residual": true
+      }
+    },
+    "sim_structural_atom_mass0.8_drift0_seed46_test_predictions.npz": {
+      "level": "byte-identical",
+      "array_count": 64,
+      "array_differences": {},
+      "errors": [],
+      "selected_policy_matches": true,
+      "selected_policy_changes": {},
+      "metric_changes": {},
+      "high_calls_match_by_model": {
+        "decision_hurdle": true,
+        "direct": true,
+        "mixture_mean": true,
+        "old_hurdle": true,
+        "persistence": true,
+        "residual": true
+      }
+    },
+    "sim_structural_atom_mass0.8_drift1_seed42_test_predictions.npz": {
+      "level": "byte-identical",
+      "array_count": 64,
+      "array_differences": {},
+      "errors": [],
+      "selected_policy_matches": true,
+      "selected_policy_changes": {},
+      "metric_changes": {},
+      "high_calls_match_by_model": {
+        "decision_hurdle": true,
+        "direct": true,
+        "mixture_mean": true,
+        "old_hurdle": true,
+        "persistence": true,
+        "residual": true
+      }
+    },
+    "sim_structural_atom_mass0.8_drift1_seed43_test_predictions.npz": {
+      "level": "byte-identical",
+      "array_count": 64,
+      "array_differences": {},
+      "errors": [],
+      "selected_policy_matches": true,
+      "selected_policy_changes": {},
+      "metric_changes": {},
+      "high_calls_match_by_model": {
+        "decision_hurdle": true,
+        "direct": true,
+        "mixture_mean": true,
+        "old_hurdle": true,
+        "persistence": true,
+        "residual": true
+      }
+    },
+    "sim_structural_atom_mass0.8_drift1_seed44_test_predictions.npz": {
+      "level": "byte-identical",
+      "array_count": 64,
+      "array_differences": {},
+      "errors": [],
+      "selected_policy_matches": true,
+      "selected_policy_changes": {},
+      "metric_changes": {},
+      "high_calls_match_by_model": {
+        "decision_hurdle": true,
+        "direct": true,
+        "mixture_mean": true,
+        "old_hurdle": true,
+        "persistence": true,
+        "residual": true
+      }
+    },
+    "sim_structural_atom_mass0.8_drift1_seed45_test_predictions.npz": {
+      "level": "byte-identical",
+      "array_count": 64,
+      "array_differences": {},
+      "errors": [],
+      "selected_policy_matches": true,
+      "selected_policy_changes": {},
+      "metric_changes": {},
+      "high_calls_match_by_model": {
+        "decision_hurdle": true,
+        "direct": true,
+        "mixture_mean": true,
+        "old_hurdle": true,
+        "persistence": true,
+        "residual": true
+      }
+    },
+    "sim_structural_atom_mass0.8_drift1_seed46_test_predictions.npz": {
+      "level": "byte-identical",
+      "array_count": 64,
+      "array_differences": {},
+      "errors": [],
+      "selected_policy_matches": true,
+      "selected_policy_changes": {},
+      "metric_changes": {},
+      "high_calls_match_by_model": {
+        "decision_hurdle": true,
+        "direct": true,
+        "mixture_mean": true,
+        "old_hurdle": true,
+        "persistence": true,
+        "residual": true
+      }
+    }
+  },
+  "limitations": [
+    "Each archive comparison uses the shipped FMTS reference and the same frozen protocol.",
+    "Platform differences can reflect system libraries, CPU, and package builds.",
+    "This run provides evidence only for the recorded environment."
+  ]
+}
