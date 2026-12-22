@@ -2,9 +2,11 @@
 
 The FMTS review revision is on `main`. The exact FMTS submission is `091d7c49fa74d28405c4cb1c9cfff4b9ab793712`, preserved by annotated tag `fmts-2026-submitted` and the submitted package.
 
+**Reading this record.** Sections are labelled by date and state. *Historical* sections describe a commit or runtime as it was and are not edited. The round 2 section below is current but covers files that are generated in the working tree and not yet committed. Pins: `experiments/requirements-fmts-review.txt` (`numpy==2.4.0`) is the historical recorded runtime. `experiments/release-requirements.txt` is active and now pins `numpy==2.4.6`, with every other pin unchanged. The exhibit model, API and website remain the frozen August 2026 bundle.
+
 ## Offline replay and exploratory analyses
 
-Install `experiments/release-requirements.txt` in a CPython 3.14 environment, then run `python scripts/reproduce.py` from the repository root. The reference environment was CPython 3.14.0 on Windows, with NumPy 2.4.0, pandas 2.3.3, SciPy 1.16.3, scikit-learn 1.8.0, XGBoost 3.4.0, and Matplotlib 3.10.8. The replay first runs `python scripts/verify_release.py --strict`. It then runs `python ml/src/atom_shift.py --output <temporary-path>` and `python ml/src/review_budget.py --output <temporary-path>` against the frozen ESA prediction arrays. It compares every JSON field, including split identifiers, counts, undefined values, and bootstrap summaries. Review budget values compare exactly. Atom sensitivity floats use a relative and absolute tolerance of `1e-12` for numerical rounding. A failed verification, analysis, or comparison produces a nonzero exit status. The replay matched both reports in the pinned Windows environment.
+Install `experiments/release-requirements.txt` in a CPython 3.14 environment, then run `python scripts/reproduce.py` from the repository root. The 21 December reference environment (historical pins) was CPython 3.14.0 on Windows, with NumPy 2.4.0, pandas 2.3.3, SciPy 1.16.3, scikit-learn 1.8.0, XGBoost 3.4.0, and Matplotlib 3.10.8. The replay first runs `python scripts/verify_release.py --strict`. It then runs `python ml/src/atom_shift.py --output <temporary-path>` and `python ml/src/review_budget.py --output <temporary-path>` against the frozen ESA prediction arrays. It compares every JSON field, including split identifiers, counts, undefined values, and bootstrap summaries. Review budget values compare exactly. Atom sensitivity floats use a relative and absolute tolerance of `1e-12` for numerical rounding. A failed verification, analysis, or comparison produces a nonzero exit status. The replay matched both reports in that environment. On 22 December 2026 it was rerun under the `numpy==2.4.6` pin and matched all three reports, including the selector (final build verification below).
 
 | Analysis | Settings and observed result |
 |---|---|
@@ -48,13 +50,161 @@ The findings use the saved revision reports and prediction arrays. Tests in `ml/
 
 ### Open items
 
-- **GitHub-hosted Linux run pending.** GitHub rejected `.github/workflows/research.yml` at `0f09786` before any job started. The unquoted install command on line 20 contained `:all: -r`, which YAML read as mapping syntax. The corrected workflow puts the command in a YAML block scalar and still needs its first GitHub-hosted run.
-- TODO: refit on a second platform, author verification, and any test that compares one ranking with another.
+- **GitHub-hosted run: passed at `934cb6b` (corrected 22 December).** GitHub rejected `.github/workflows/research.yml` at `0f09786` before any job started, because the unquoted install command on line 20 contained `:all: -r`, which YAML read as mapping syntax. The corrected workflow then ran as [run 50827746315](https://github.com/ArjunCodess/PRISM/actions/runs/50827746315) on 21 December 2026 at `934cb6bd77c043c71a61a85c528f90a3546542e4`. Every step succeeded: pinned install, `verify_release.py --strict`, `ruff check .`, `pytest ml/tests`, `reproduce.py`, and the audit render with a TeX diff. It ran the pins committed at that point (`numpy==2.4.0`). It covers verification, lint, tests and replay, not a refit, and it predates every round 2 file. The earlier text here and in the README called this run pending. That was out of date.
+- TODO, not run: a refit on Linux, author verification, and any test that compares one ranking with another.
 - The first full test run of this pass had 7 failures, all `OSError`, in tests that write temporary files. The system drive had 1.3 GB free of 586 GB. Low disk space is the likely cause, not a confirmed one. The affected files passed when rerun without code changes, and the complete rerun is the one in the table.
+
+## Round 2 evidence, 22 December 2026 (working tree, not committed)
+
+Plan: [IMPROVEMENT_PLAN_R2.md](IMPROVEMENT_PLAN_R2.md). Parts A, B and C wrote the files below. Environment for B and C: `.venv/r2`, built from the release pins (NumPy 2.4.6, pandas 2.3.3, SciPy 1.16.3, scikit-learn 1.8.0, XGBoost 3.4.0), CPython 3.14.0, Windows 10, i7-14700K with 28 logical CPUs. The selector refit and its tests needed `OPENBLAS_NUM_THREADS=1` on this host. `floor_audit.json` records `.venv/r2` with NumPy 2.4.6, pandas 2.3.3 and SciPy 1.16.3. Everything here is exploratory: all labels were examined in round 1.
+
+| Part | Command | Seeds | Output |
+|---|---|---|---|
+| A. −30 audit | `python ml/src/floor_audit.py --output experiments/floor_audit.json` | 42 (random message per event; tolerance split by event) | [floor_audit.json](../experiments/floor_audit.json) |
+| B. Selector fit, then report | `python ml/src/selector.py --config experiments/selector_config.json --stage fit`, then `--stage report --output experiments/selector.json` | Block fits 42; redraws 42–46; bootstrap 42 (2,000 resamples); shuffles 42 (200) | [selector.json](../experiments/selector.json), 20 archives in `ml/artifacts/selector` (19 fits plus `events.npz`, 231 arrays) |
+| C. Cross-platform refit | `python scripts/refit_compare.py --zenodo-zip data/raw/zenodo_4463683.zip --require-identical --report experiments/refit_windows.json` | 42–46, 1,000 paired draws | [refit_windows.json](../experiments/refit_windows.json) |
+
+The commands above write to the repository paths shown, so run them in a separate copy. `--stage report` needs only the saved arrays. The fit stage and the audit need the raw files. B and C check their raw hashes against the recorded ones, and A records them.
+
+### A. What the released fields say about −30
+
+Question: which explanations of −30 do the released fields conflict with? The implied risk is `max_risk_estimate + log10(k) + (1 − k)/ln(10)` with `k = max_risk_scaling`. It assumes a short encounter, Gaussian errors, one factor scaling the whole combined covariance, constant density over the body, and a released factor that is the unconstrained maximiser. The README lists the caveats. Counts below are atom messages whose implied risk exceeds −30 by more than the tolerance (the decision tolerance is 0.1). The JSON assigns no confidence levels and no statistical rejections, so every statement here is a count or a share.
+
+| Table | Messages (atom) | Tolerance 0 | 0.1 | 0.5 | 1.0 |
+|---|---|---|---|---|---|
+| Kelvins training, all messages | 162,634 (67,240) | 1 | 0 | 0 | 0 |
+| Kelvins training, one final message per event | 13,154 (8,349) | 0 | 0 | 0 | 0 |
+| Zenodo raw, all messages | 199,082 (82,484) | 1 | 0 | 0 | 0 |
+| Zenodo raw, one final message per event | 15,321 (10,022) | 0 | 0 | 0 | 0 |
+
+The one row at tolerance 0 is event 1428 in the training table (−29.9997). One random message per event, and the raw subset not uniquely matched to a training row, also give no atom message above the bound at tolerance 0.1.
+
+What the other readings predicted, in the training table (all messages):
+
+- **Additive floor.** Reports would bend upward near −30. Instead, 1,219 of 1,542 messages implied within 1 of −30 (79.1%) fit the hard bound better. With one message per event the counts are 47 of 66 (final) and 81 of 107 (random). No report lies below −30.
+- **Higher cutoff recoded to −30.** It would leave an empty gap above −30. The smallest non-atom report is −29.9996, and none of the 0.1-wide bins from −30 to −28 is empty.
+- **Sentinel unrelated to geometry.** Under that assumption it would be flagged about as often as a message implies a risk above −30 + 0.1: 58.5% of all finite-report messages (95,166 of 162,634), 36.4% of final messages and 62.3% of random messages per event. None is flagged. This is an assumption scenario, not a bound.
+- **Where the atom lives.** Within the scaling band of 54 or more, which holds every atom message, only 3.1% of messages (1.1% of final messages) imply a risk above −29.9. That share is nearly circular: the band is defined by the atom, 67,240 of its 69,614 messages (96.6%) are atoms, and every detection comes from the 2,374 non-atom messages, of which 2,148 (90.5%) are above −29.9. A different scenario (`residual_sensitivity`) assumes atoms have the reconstruction errors of those 2,374 messages: an atom whose computed risk lay 0.5, 1 or 5 above −30 would be flagged 81.3%, 88.9% or 99.5% of the time. The two scenarios rest on different assumptions, neither is a bound, and the error on atom messages is unobservable. The JSON's ratio fields are 0.0 because no atom is flagged.
+
+Negative and uncertain results kept:
+
+- The tolerance rule was written after the first results were seen. A split by event, fitting the tolerance on one half and counting atoms above the bound in the other, gave zero in both directions (one at tolerance 0 in one direction).
+- Reconstruction error is largest in the band that holds the atom. In the training table 64.4% of its 2,374 non-atom errors fall within 0.1 (raw table, which the manuscript quotes: 63.8% of 2,956) and 84.1% within 0.5, 35.6% are underestimated by more than 0.1, and the 0.1% quantile is −6.42. Across all non-atom training messages, 93.1% fall within 0.1 and 98.0% within 0.5.
+- The reading in which `k` scales sigma, not covariance, gives only 4.9% within 0.1 in the training table (5.2% raw).
+- The direct geometry version agrees less well: 44.5% within 0.1 and 68.1% within 0.5 in the training table (45.6% and 68.8% raw). Its atom messages exceed the bound more often (1.5% at tolerance 0.1), and it shares the covariance and span.
+- 137 non-atom training messages (114 events, 8 final messages) imply risks at or below −30. They are unexplained, and 33 have relative speed below 1,000 m/s. They stay in every count.
+- Non-atom reports exceed the released maximum on 564 training messages at tolerance 0 and on 2 at tolerance 0.1.
+- A sentinel applied only to rows already at or below the bound predicts the same data, and no released field separates it.
+- The maximum fields were probably produced beside the reported risk, and the two tables overlap. The release is a curated extract.
+
+Allowed conclusion: the released fields are consistent with a hard lower bound on the self-computed risk, with the counts above and no statistical rejection of any alternative. Not concluded: the producer's code, the true collision probability, or exclusion of a selective sentinel.
+
+### B. Blocked stress tests and a selector
+
+The structure: 20 contiguous event-ID blocks, five rotations of 4 test, 3 calibration, 4 validation (two for the guarded policy and sigmoid, two for the selector) and 9 training blocks. The five test sets are disjoint and cover all 8,293 events and 66 high-risk events. Secondary flux blocks order events by the last F10 before the cutoff, in both directions. Flux blocks are not chronological, and no calendar date was recovered. The decision rule is fixed in `selector_config.json`. Where persistence, guarded or direct is at least −6, every safeguarded policy keeps the guarded forecast, so ESA loss and recall equal the guarded policy's by construction.
+
+Pooled over the five ID test blocks (MAE; atom mass 0.825):
+
+| Policy | MAE | Atom MAE | Non-atom MAE |
+|---|---|---|---|
+| Persistence | 5.167 | 5.335 | 4.376 |
+| Guarded | 4.536 | 4.662 | 3.947 |
+| Direct, unsafeguarded | 2.748 | 1.637 | 7.970 |
+| Safeguarded direct (= constant blend = global selection in every rotation) | 2.986 | 2.015 | 7.549 |
+| Hard selector | 2.980 | 2.082 | 7.201 |
+| Plug-in selector | 3.120 | 2.548 | 5.806 |
+| Propensity blend | 3.151 | 2.440 | 6.490 |
+| Direct only if the last report is −30 (unfitted) | 4.492 | 4.647 | 3.763 |
+
+Hard selector minus safeguarded direct (the three required baselines are the same policy), with 95% intervals from 2,000 paired resamples, conditional on the fits:
+
+| Set | MAE difference | Non-atom MAE difference |
+|---|---|---|
+| ID blocks, pooled (primary) | −0.006 [−0.029,0.016] | −0.348 [−0.449,−0.251] |
+| By rotation 0 to 4 | +0.003, −0.060, −0.021, 0.000, +0.048 | |
+| Flux, low to high | −0.014 [−0.033,0.002] | −0.089 [−0.179,−0.018] |
+| Flux, high to low | −0.006 [−0.053,0.039] | −0.351 [−0.583,−0.124] |
+| Redraws 42, 44, 45 | −0.044 [−0.092,0.005], −0.013 [−0.108,0.081], −0.008 [−0.089,0.072] | |
+| Redraws 43, 46 | 0 (the selector chose always direct) | |
+| Official transfer (descriptive) | −0.021 [−0.063,0.018] | −0.290 [−0.432,−0.155] |
+
+The decision rule needs a pooled interval below zero against all three baselines. None is, so the result is **no demonstrated advantage**. The non-atom gains come with atom losses: atom MAE is +0.067 [0.049,0.084] higher than safeguarded direct's. The selector picks direct for 92.7% of pooled events, so most of its gain over the guarded policy (−1.557 [−1.676,−1.434]) comes from direct's lower MAE at this atom mass, not from the selection.
+
+Other results:
+
+- Pooled over the ID blocks, the guarded policy has worse recall (39 of 66 against 47) and ESA loss (1.135 against 0.804) than persistence, with fewer false high calls (192 against 261). The recall gap is all rotation 4: there the validation search chose hurdle threshold 0.15 and blend weight 0.25 without the persistence guard, and it calls 0 of 11 high-risk events high against 8 for persistence. In rotations 0 to 3 both call 39 of 55. The safeguard then holds every policy to that choice. The seed-42 ESA-loss ties do not survive this refit.
+- The selector table's proxy cost is (20 FN + FP)/n, an analyst weighting with no review term: 0.088 guarded, 0.077 persistence. The category-set costs elsewhere charge 0.25 per review and assume review resolves the case.
+- Flux blocks, absolute errors. Low to high: MAE persistence 6.565, guarded 6.415, safeguarded direct 4.595, hard selector 4.581; ESA loss 2.417 (persistence) and 2.496 (guarded); 12 high-risk events, 8 called by both. High to low: 4.536, 4.356, 3.057, 3.051; ESA loss 0.216 for both; 14 high-risk events, 11 called. The ID-block pooled values are 5.167, 4.536, 2.986 and 2.980. Each flux block is a different population, so the change mixes covariate shift with composition.
+- Ablations on the pooled test set. Implied-risk features: hard-selector MAE change −0.008 [−0.030,0.015], and guarded MAE worsens by +0.080 [0.053,0.110]. Uncalibrated probability: MAE 2.960, a difference of +0.020 [0.007,0.033], so calibration did not lower MAE, although atom Brier is 0.086 calibrated against 0.111 uncalibrated and 0.145 for the constant base rate. Shuffled probability: MAE 3.063 for the first draw, hard selector −0.083 [−0.118,−0.051] relative to it. Over all 200 within-block shuffles (`pooled_shuffle`), pooled MAE has mean 3.053 and range 3.017–3.085, and hard minus shuffled has mean −0.073 and range −0.105 to −0.038, with no interval. This shows only that the probability ranks events better than a random score at the same threshold. It does not show an advantage over no gate. True atom label (not deployable): MAE 2.354.
+- Flux ranges separate by construction: for low to high, training F10 spans 66–71 and the test blocks 89–182. Calibration coverage assumes exchangeability, which flux blocks break on purpose.
+- Redraws and the official transfer reuse one validation set for the sigmoid, guarded policy and selector, and they overlap.
+
+Limits: no chronological or object-pair validation, and intervals are not adjusted for multiplicity. ID blocks are arbitrary partitions. They are not chronological, and an arbitrary partition does not imply independence, because events sharing an object can fall in different blocks. The ID-order diagnostic is now in `selector.json` (`event_id_order`, computed from the saved arrays): over 8,293 events, Spearman correlation with ID rank is 0.015 for the final report and −0.009 for F10 (316 missing), lag-1 rank correlations are −0.007 and −0.016, and 63.2% of neighbouring IDs are consecutive. It describes two variables only. The plan's earlier probe, which also covered F3M, SSN, AP, mission and miss distance, used throwaway code and is not cited.
+
+### C. Pins and the cross-platform refit
+
+`numpy==2.4.6` replaced the yanked `numpy==2.4.0` in `release-requirements.txt` on 22 December 2026, with no other pin changed. A check against the PyPI JSON interface on that date found none of the 31 pinned versions yanked, and confirmed that `numpy==2.4.0` is, for a backward compatibility bug. The result was not saved to a file, and `pip install --dry-run` was not run by this pass.
+
+The new environment refitted the frozen protocol and compared every archive with the shipped file: **66 of 66 archives and 4,424 arrays byte-identical** (6 ESA, 60 simulation), with `--require-identical`. The selected policies, high calls and metrics match in every archive. All three input hashes matched. This supports determinism on one machine under NumPy 2.4.6, as the 21 December run did under 2.4.0. It is not independent replication.
+
+**Linux has not run.** `Dockerfile.research` (a digest-pinned Python 3.14.0 slim image, no data inside) and `.github/workflows/refit.yml` (manual trigger, read-only permissions) exist in the working tree, are not on `main`, and have never run. `experiments/refit_linux.json` does not exist. It will be the downloaded workflow output, never written by hand, and differences will be published as measured.
+
+### Not run in the documentation pass (historical; see the review-correction pass below)
+
+- The Linux refit, and any hosted run of the round 2 files or the `numpy==2.4.6` pin.
+- The test files for A, B and C (25, 23 and 8 test functions), the full suite, `ruff`, `verify_release.py --strict`, `reproduce.py` and the manifest refresh. The lead owns those.
+- The replay and the render under the new pin. The two round 2 figures (`docs/figures/round2-floor.png`, `round2-selector.png`, from `scripts/render_round2.py`) were viewed but not re-rendered here, and their manifest coverage was not checked.
+- A committed check that event IDs carry no order, a ranking-to-ranking test, chronological or object-pair validation, and independent author verification.
+
+## Review-correction pass, 22 December 2026 (working tree, not committed)
+
+Scope: wording and rendering only. No model was refitted and no analysis setting changed. `scripts/render_round2.py` gained macros for the event-level floor checks, the band composition, the residual scenarios, the rotation-4 decomposition, the flux-block absolute errors, the 200-repeat shuffle summary and the ID-order diagnostic, and panel (a) of the floor figure was retitled. The manuscript, supplement, README and these documents were corrected to match. The parallel selector and floor-audit passes regenerated `selector.json` and `floor_audit.json` during this pass. Interpreter: `.venv/r2` with `OPENBLAS_NUM_THREADS=1`.
+
+| Command | Exit status and result |
+|---|---|
+| `python scripts/render_round2.py` | 0. Input digest `5e760756…`. A second render to a scratch path matched the TeX and both PNGs byte for byte. |
+| `python ml/src/selector.py --config experiments/selector_config.json --stage report --output <scratch>` | 0. Byte-identical to the final `experiments/selector.json`, which includes `pooled_shuffle` and `event_id_order`. |
+| `python ml/src/floor_audit.py --output <scratch>` | 0. Byte-identical to the final `experiments/floor_audit.json`. |
+| `./scripts/compile-paper.ps1` | 0. Manuscript 11 pages, supplement 7. No overfull boxes or undefined references, and `write_build_manifest.py` refreshed `paper/build_manifest.json`. Manuscript pages 1, 4, 5, 8 and 9 and supplement page 2 were rendered and inspected; the other pages were not. |
+| `python -m pytest -p no:cacheprovider ml/tests/test_render_round2.py` | 0. 22 passed. New tests tie the abstract's dependence, exception and reconstruction statements, the band and residual scenarios, the event-level checks, the rotation-4 recall decomposition, the proxy definition, the flux-block absolute errors, the 200-repeat shuffle summary and the ID-order diagnostic to the JSON, and fail if the withdrawn wording, which described ID blocks as folds or the probability as carrying a signal, returns to the paper, README or `docs/`. |
+| `python -m pytest -p no:cacheprovider ml/tests` | 1. 407 passed, 1 failed: `test_real_repository_passes`, because `experiments/release_manifest.json` still records the hashes of `selector.json` and `floor_audit.json` from before the parallel passes regenerated them. |
+| `python scripts/verify_release.py --strict`, `python scripts/reproduce.py` | 1. Both stop on the same two altered hashes. The release manifest refresh is left to the build verifier. |
+| `python -m ruff check .` | 0. |
+| `.venv` (not `.venv/r2`, which lacks FastAPI): `python -m pytest -p no:cacheprovider apps/api/tests` | 0. 4 passed. |
+
+Not run in this pass: the release manifest refresh, a hosted run, the Linux refit, and any refit.
+
+## Final build verification, 22 December 2026 (working tree, not committed)
+
+Scope: integration checks after parts A to D finished. No analysis setting, model or result changed. Interpreter `.venv/r2` (CPython 3.14.0 on Windows 10, i7-14700K; 31 release pins installed exactly, NumPy 2.4.6, pandas 2.3.3, SciPy 1.16.3, scikit-learn 1.8.0, XGBoost 3.4.0) with `OPENBLAS_NUM_THREADS=1`, run one command at a time. `.venv` was used only for the API tests, Ruff and mypy, because `.venv/r2` lacks FastAPI and mypy. Reruns that need raw data wrote to a scratch directory outside the repository and were compared with the shipped files. Nothing in `ml/artifacts/fmts_review`, `submissions/` or the other frozen FMTS files changed (`git diff --stat 934cb6b` on them is empty).
+
+| Command | Exit status and result |
+|---|---|
+| `python ml/src/selector.py --config experiments/selector_config.json --stage report --output <scratch>` | 0. Byte-identical to `experiments/selector.json` (seed 42, 2,000 resamples, 200 shuffles). |
+| `python ml/src/floor_audit.py --output <scratch>` | 0. Byte-identical to `experiments/floor_audit.json` (seed 42 for the random message per event). About 9 s. |
+| Selector fit stage with `selector.ARRAYS` pointed at a scratch directory, then the report from those arrays | 0. 67 s. All 20 archives (231 arrays) byte-identical to `ml/artifacts/selector`; the five redraws asserted equality with the shipped round 1 arrays; the report was byte-identical to `experiments/selector.json`. Block fits seed 42, redraws 42–46. |
+| `python scripts/refit_compare.py --zenodo-zip data/raw/zenodo_4463683.zip --output-dir <scratch> --require-identical --report <scratch>` | 0. 48 s. 66 of 66 archives and 4,424 arrays byte-identical, seeds 42–46. The report equals `experiments/refit_windows.json` except for the recorded command line. The 351 MB scratch work directory was deleted afterwards. |
+| `python scripts/render_round2.py` and `python scripts/render_audits.py`, both to scratch paths | 0. TeX and all three PNGs byte-identical to the shipped files. |
+| `python scripts/verify_release.py --write-manifest --strict` | 0. Before the refresh, strict verification failed on the altered hashes of `selector.json` and `floor_audit.json`. The refresh changed only those two entries. 263 hashes matched. It reports that `refit_linux.json` is absent. |
+| `./scripts/compile-paper.ps1` (run in a child PowerShell) | 0. Manuscript 11 pages, supplement 7, no overfull boxes and no undefined references; `paper/build_manifest.json` refreshed. All 18 pages were rendered at 70 dpi and inspected. Supplement page 5 is mostly blank because its tables float to pages 6 and 7. A first attempt that redirected all output streams inside PowerShell returned 1, because the script treats latexmk's stderr as an error under that redirection; this is not a build failure. |
+| `python scripts/verify_release.py --strict` after the rebuild | 0. 263 hashes matched. |
+| `python scripts/reproduce.py` | 0. Strict verification, then exact replay of `atom_shift.json`, `review_budget.json` and `selector.json`; floor audit and refit reports are hash-checked only. |
+| Offline check: `data/raw` renamed away and sockets blocked, then `verify_release.py --strict`, `reproduce.py` and the six release and round 2 test files | 0, 0, and 191 passed with 1 skipped (a raw-data test). `floor_audit.py` stops with `FileNotFoundError` for the missing ZIP, as intended. The raw files were restored and their SHA-256 digests rechecked. |
+| `python -m pytest -p no:cacheprovider ml/tests` | 0. 408 passed. |
+| `.venv`: `python -m pytest -p no:cacheprovider apps/api/tests` | 0. 4 passed. |
+| `python -m ruff check .` (Ruff 0.15.7) | 0. `ruff format --check` on the new round 2 modules would reformat `scripts/render_round2.py`; formatting is not part of the release gate and was left alone. |
+| `mypy` 2.5.0 `--ignore-missing-imports --follow-imports=silent` on `floor_audit.py`, `selector.py`, `refit_compare.py`, `render_round2.py`, `verify_release.py`, `reproduce.py`, `write_build_manifest.py`, `render_audits.py` | 0 after one fix: `verify_release.py` needed a type annotation on a `Counter` (`levels: Counter[str]`). Before the fix it returned 1. |
+| `npm run lint`, `npm test`, `npx --no-install tsc --noEmit`, `npm run build` in `apps/web` | 0 for each. Two Vitest tests passed. |
+| `actionlint` 1.7.7 on `research.yml` and `refit.yml` (built offline from the local Go module cache) | 0. shellcheck is not installed, so the shell inside `run:` steps was not linted. |
+| `git diff --check`, plus a trailing-whitespace scan of the untracked text files | 0, none found. |
+
+Consistency corrections in this pass: the README and this record quote training-table values for the scaling band at 54 or more (64.4% of 2,374 non-atom messages within 0.1), and the manuscript quotes the raw table (63.8% of 2,956). Both are correct, so the documents now name the table and give the raw value beside the training value. The same labelling was added to the sigma-scaling (4.9% training, 5.2% raw) and geometry (68.1% and 68.8% within 0.5) figures. The selector array count was corrected to 20 archives.
+
+Limits and items not done: no hosted run of the round 2 files or the 2.4.6 pin, no Linux refit (`refit.yml` must be on `main` and triggered; `refit_linux.json` stays absent until the workflow output is downloaded), no `pip install --dry-run` against PyPI (the environment was compared with the pins instead), no fresh-clone export, no commit or push. The floor audit was rerun once, not twice, and matched the shipped JSON byte for byte. Author verification remains open.
 
 ## Raw ESA refit verification
 
-Run `python ml/src/fmts_review.py --config experiments/fmts_review.json --dataset esa` in a separate repository copy after installing `experiments/requirements-fmts-review.txt` under CPython 3.14.0 and staging the three raw inputs listed in [input provenance](../ml/artifacts/fmts_review/input_provenance.json). The config uses seeds 42–46, CPU fits, and the seed-42 fit for official transfer. The runner checks the seed-42 local event IDs against the frozen split manifest. The pinned Windows run reproduced every array in the six ESA prediction archives and matched the three raw SHA-256 digests. The full refit below extends this to the simulations. To check a refit, compare the regenerated `input_provenance.json` with the shipped digest map, then load each matching `esa_*_predictions.npz` with `numpy.load(..., allow_pickle=False)`, check that the array names agree, and use `numpy.testing.assert_array_equal` on each named array.
+Run `python ml/src/fmts_review.py --config experiments/fmts_review.json --dataset esa` in a separate repository copy after installing `experiments/requirements-fmts-review.txt` under CPython 3.14.0 and staging the three raw inputs listed in [input provenance](../ml/artifacts/fmts_review/input_provenance.json). The config uses seeds 42–46, CPU fits, and the seed-42 fit for official transfer. The runner checks the seed-42 local event IDs against the frozen split manifest. The 21 December Windows run on the historical pins reproduced every array in the six ESA prediction archives and matched the three raw SHA-256 digests. The full refit below extends this to the simulations. `scripts/refit_compare.py` now automates this comparison for all 66 archives (round 2 section above). To check a refit by hand, compare the regenerated `input_provenance.json` with the shipped digest map, then load each matching `esa_*_predictions.npz` with `numpy.load(..., allow_pickle=False)`, check that the array names agree, and use `numpy.testing.assert_array_equal` on each named array.
 
 ## Release verification of commit 0f09786, 21 December 2026 (superseded by the section above)
 
@@ -97,9 +247,9 @@ The current code was copied with the raw inputs into an ignored directory, and a
 
 ### Limits
 
-- The workflow commands passed locally on Windows, and the pins resolved to Linux wheels. GitHub rejected the workflow file at `0f09786` before starting a job, so this validation recorded no hosted Linux result.
+- The workflow commands passed locally on Windows, and the pins resolved to Linux wheels. GitHub rejected the workflow file at `0f09786` before starting a job, so this validation recorded no hosted Linux result. (Superseded: the corrected workflow passed at `934cb6b`, as the open items above state.)
 - The refit was checked on one machine. Byte equality is not claimed for other platforms or package versions.
-- `numpy==2.4.0` was yanked from PyPI for a backward compatibility bug. It is kept because it is the recorded runtime, and exact pins still install it.
+- `numpy==2.4.0` was yanked from PyPI for a backward compatibility bug. It stays in `requirements-fmts-review.txt` as the historical recorded runtime, and exact pins still install it. The active release pin is now `numpy==2.4.6`.
 - The `fmts-2026-submitted` tag exists only in the author's local repository. The commit it names is in the public history of `main`.
 - A refit reproduces the recorded numbers. It does not add independent evidence or replace author verification.
 
