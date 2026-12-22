@@ -1,7 +1,34 @@
 {
   "files": {
+    "docs/ALERT_AUDIT.md": {
+      "sha256": "734b5ad2fc4d96f5c56663ab3467a209abc2c107c329b71835d702f52c860c33"
+    },
+    "docs/BIBLIOGRAPHY_CHECK.md": {
+      "sha256": "4930fcfeaf4cb192b79a25d6f16bf2f20164b2c35c3977885eefa4d0505ea7dd"
+    },
+    "docs/ENSEMBLE_AUDIT.md": {
+      "sha256": "fc07c4bbd7022191210b11cb5a6e71118b11f3954f02514cbe7f65730ffd9fdd"
+    },
+    "docs/NOVELTY.md": {
+      "sha256": "0b350e907d27f37fc5af95d3d19003258a346bd53f9f406945a89fc5b74d8c18"
+    },
+    "docs/PLATFORM_DETERMINISM.md": {
+      "sha256": "ff31df71afa4863703b597c5ca756a15ddc6cfe2d9be364fa8e6e10c82f9b359"
+    },
+    "docs/RED_TEAM_R3.md": {
+      "sha256": "8ac60dd577e4374d547faa3415ed6c7ac4b58326dd7367339e2ec1c1d276e1fa"
+    },
+    "docs/TEMPORAL_PROXY.md": {
+      "sha256": "dece6469e8f40eb4c51c9f7f5051355323e7c08b5c8f925628bb41cbd3f7972c"
+    },
+    "experiments/alert_audit.json": {
+      "sha256": "3e7951d5c94e6873e17cc87c5288b0663b7e1f4586c0e536ff83b07e881a8681"
+    },
     "experiments/atom_shift.json": {
       "sha256": "d62442fb90b44a7be85a6ce393838425c08669d0a5be85a82140112f6f75d6f9"
+    },
+    "experiments/ensemble_audit.json": {
+      "sha256": "fe9d0229ce786da83851d732fd20dec676f1b6cdb57c6c4a8433947603a68aad"
     },
     "experiments/fit_sensitivity.json": {
       "sha256": "1ae2464ea40f02ab8529591b9582127096034728d4d3858e5e621ac4e5e42afc"
@@ -12,8 +39,14 @@
     "experiments/fmts_review.json": {
       "sha256": "791b35b9e693ceebf1d2e0f3c5578be7e78eacf065e83d67e7f72d9627d131e7"
     },
+    "experiments/platform_probe.json": {
+      "sha256": "7928e09a0fc157defc0c4c71c6887d68e3817f29febf6b04b7212df24bff9619"
+    },
     "experiments/refit_linux.json": {
       "sha256": "402b9a21d52baa5ffb529bb3efb31b69687fc3de81de697d69cf6d254e3d85c5"
+    },
+    "experiments/refit_linux_wsl.json": {
+      "sha256": "4040c94a2e73c751ae20614391f8fd6328d6d9fe74c0ab908909d6e62b4e7012"
     },
     "experiments/refit_windows.json": {
       "sha256": "42e19b863aa45ffbe6c8725019b1f3d9496526c6e87c0c1887c623b89254737f"
@@ -32,6 +65,18 @@
     },
     "experiments/selector_config.json": {
       "sha256": "e19c5e8c44ea8b9e9fbc6154d254965d8842eb92eceaef734697caa0a387610c"
+    },
+    "experiments/temporal_proxy.json": {
+      "sha256": "75e462a7954f2786bf2d626777c7ddfe567f03261d55b018c067a847dc5cd223"
+    },
+    "ml/artifacts/alert_audit/operating_points.tsv": {
+      "sha256": "25a0bc041b1a497d0551f8a703c97fb09ef602bf5b2ffa8b09673ff04efb7cf8"
+    },
+    "ml/artifacts/alert_audit/thresholds.tsv": {
+      "sha256": "d1e2529ddef576d740b729b0979134004886b1cbec59e057f6d00224f90cc819"
+    },
+    "ml/artifacts/ensemble/esa_seed42.npz": {
+      "sha256": "5f319d107b9469617395eff2068c7cdee8b2ee8777a2689067a7b44c82e138b9"
     },
     "ml/artifacts/fmts_review/archive_audit.json": {
       "sha256": "196aa9a1017095f4c722d47c6a01169b09a33882f3c3d09128dc6e865ba22f8e"
@@ -523,6 +568,6 @@
       "sha256": "cf00f7a8f72ac8ffabc9dd848c1e68e4e5e2c1373075721ebea2e4c68ad4cec6"
     }
   },
-  "hash_policy": "sha256; text files (.bib .json .md .py .tex .toml .txt .yaml .yml) are hashed after CRLF to LF normalisation, all other files byte for byte",
+  "hash_policy": "sha256; text files (.bib .json .md .py .tex .toml .tsv .txt .yaml .yml) are hashed after CRLF to LF normalisation, all other files byte for byte",
   "schema": 1
 }
