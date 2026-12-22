@@ -1,4 +1,4 @@
-"""The build manifest must describe a clean, current build of both paper documents."""
+"""The build manifest must describe a clean, current build of every paper document."""
 
 import json
 import os
@@ -24,6 +24,8 @@ def repo(tmp_path):
     files = {
         "paper/main.tex": "\\input{audit_results}\\includegraphics[a]{../docs/figures/f.png}",
         "paper/supplement.tex": "\\input{audit_results.tex}",
+        "paper/workshop4.tex": "\\input{audit_results}\\bibliography{references}",
+        "paper/references.bib": "@misc{x}",
         "paper/audit_results.tex": "%",
         "paper/fmts_review_numbers.tex": "%",
         "paper/fmts_review_table.tex": "%",
@@ -47,6 +49,8 @@ def test_clean_build_is_recorded(repo):
     assert manifest["artifacts"]["main.pdf"]["pages"] == 12
     assert "audit_results.tex" in manifest["artifacts"]
     assert set(manifest["figures"]) == {"docs/figures/f.png"}
+    assert manifest["artifacts"]["workshop4.pdf"]["pages"] == 12
+    assert "references.bib" in manifest["artifacts"]
 
 
 @pytest.mark.parametrize(
@@ -65,7 +69,16 @@ def test_warnings_are_refused(repo, line, capsys):
     assert not (repo / "paper/build_manifest.json").exists()
 
 
-@pytest.mark.parametrize("rel", ["paper/main.tex", "paper/audit_results.tex", "docs/figures/f.png"])
+@pytest.mark.parametrize(
+    "rel",
+    [
+        "paper/main.tex",
+        "paper/audit_results.tex",
+        "paper/workshop4.tex",
+        "paper/references.bib",
+        "docs/figures/f.png",
+    ],
+)
 def test_pdf_older_than_its_inputs_is_refused(repo, rel):
     os.utime(repo / rel, (5000, 5000))
     assert wb.main(["--root", str(repo)]) == 1

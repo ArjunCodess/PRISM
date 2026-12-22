@@ -61,6 +61,20 @@ if (Test-Path (Join-Path $paper "supplement.tex")) {
     Write-Host "Wrote $(Join-Path $paper 'supplement.pdf')"
 }
 
+# Four-page workshop version: same bibliography, so pdflatex + bibtex + two passes.
+if (Test-Path (Join-Path $paper "workshop4.tex")) {
+    Write-Host "pdflatex workshop4"
+    & pdflatex -interaction=nonstopmode -halt-on-error workshop4.tex
+    if ($LASTEXITCODE -ne 0) { throw "workshop4 pdflatex failed" }
+    & bibtex workshop4
+    if ($LASTEXITCODE -ne 0) { throw "workshop4 bibtex failed. See paper/workshop4.blg." }
+    & pdflatex -interaction=nonstopmode -halt-on-error workshop4.tex
+    if ($LASTEXITCODE -ne 0) { throw "workshop4 pdflatex failed" }
+    & pdflatex -interaction=nonstopmode -halt-on-error workshop4.tex
+    if ($LASTEXITCODE -ne 0) { throw "workshop4 pdflatex failed" }
+    Write-Host "Wrote $(Join-Path $paper 'workshop4.pdf')"
+}
+
 # Record source, figure and PDF hashes. This step fails on layout or reference warnings.
 $root = Split-Path $PSScriptRoot -Parent
 $python = Join-Path $root ".venv/Scripts/python.exe"

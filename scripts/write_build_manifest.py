@@ -1,6 +1,6 @@
 """Record hashes, page counts and compiler warnings after a successful paper build.
 
-scripts/compile-paper.ps1 runs this once both PDFs compile. It refuses to write, and exits
+scripts/compile-paper.ps1 runs this once every PDF compiles. It refuses to write, and exits
 nonzero, when a log contains layout or reference warnings, or when a PDF is older than a file
 it was built from. The previous manifest then no longer matches, so verify_release.py fails too.
 """
