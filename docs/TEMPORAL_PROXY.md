@@ -1,6 +1,6 @@
 # Temporal proxy validation
 
-Status: exploratory, written 22 December 2026. All labels were examined in earlier rounds. Evidence: [temporal_proxy.json](../experiments/temporal_proxy.json) (sha256 `75e462a7954f2786bf2d626777c7ddfe567f03261d55b018c067a847dc5cd223`), from `scripts/temporal_proxy.py`.
+Status: exploratory, written 22 December 2026. All labels were examined in earlier rounds. Evidence: [temporal_proxy.json](../experiments/temporal_proxy.json) (sha256 `73dcd5add0216de6e97d6812c2b14ce946f6df09460963c17fc86daadf717993`), from `scripts/temporal_proxy.py`.
 
 ## Question and answer
 
