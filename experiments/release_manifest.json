@@ -31,7 +31,7 @@
       "sha256": "eb3c81c8f1f417ab67197c924231189494891782eee9f69b4bf31f47341746dd"
     },
     "docs/XPLAT_DETERMINISM.md": {
-      "sha256": "caf70fded26fa914b49596ad46ae521e6eba011d49377dd8b9abd2496f2ec7cc"
+      "sha256": "9628f7e88d9bbfd49d7bc5bd67211fab18cd736ccc0aee7482e03edd7c02540e"
     },
     "experiments/alert_audit.json": {
       "sha256": "3e7951d5c94e6873e17cc87c5288b0663b7e1f4586c0e536ff83b07e881a8681"
@@ -83,6 +83,9 @@
     },
     "experiments/temporal_proxy.json": {
       "sha256": "73dcd5add0216de6e97d6812c2b14ce946f6df09460963c17fc86daadf717993"
+    },
+    "experiments/xplat_linux_ci.json": {
+      "sha256": "3137ab8e75050373a218be393825c114855e113cc47915d86e10e4396dfbdc0b"
     },
     "experiments/xplat_windows.json": {
       "sha256": "8924f6ef41cd07033019969ee2a248107ea3e7de047d01523d341be3d56e02f9"
