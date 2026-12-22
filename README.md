@@ -8,18 +8,20 @@ The current manuscript is [paper/main.tex](paper/main.tex), with the rebuilt [ma
 |---|---|---|
 | FMTS submission | Historical, unchanged | `submissions/fmts_2026` |
 | Exhibit model, API and website | Historical, frozen August 2026 | `ml/artifacts/*.json`, `apps/`, [model card](docs/model-card.md) |
-| Remedy revision | Current, saved October 2026 and refitted identically on 21 December 2026 | [ml/artifacts/fmts_review](ml/artifacts/fmts_review) |
+| Remedy revision | Current, saved October 2026 and refitted identically on 21 December 2026 (historical NumPy 2.4.0) and again on 22 December 2026 (NumPy 2.4.6, Windows) | [ml/artifacts/fmts_review](ml/artifacts/fmts_review), [Windows refit](experiments/refit_windows.json) |
 | Workload and prevalence audits | Current, exploratory, 21 December 2026 | [review budget](experiments/review_budget.json), [atom sensitivity](experiments/atom_shift.json) |
+| Round 2 audits: −30 bound and blocked selector | Current, exploratory, 22 December 2026, generated and not yet committed or hosted-checked | [floor audit](experiments/floor_audit.json), [selector](experiments/selector.json) |
 
 ## Findings
 
 "Guarded" means the validation-selected guarded hurdle, named `decision_hurdle` in the files. The refitted prior hurdle is `old_hurdle`. Its scores differ from the frozen exhibit hurdle's (local MAE 2.188 against 2.109) because it is a refit.
 
-**What improved.** On the original 1,659-event local test, the guarded hurdle reduces non-floor MAE from 4.073 to 3.309 and ties persistence at ESA loss 0.167. On 2,167 official events, non-floor MAE falls from 4.287 to 3.192, a paired difference of −1.095 with 95% interval [−1.550,−0.640], and ESA loss ties at 0.694. Outcome-category conformal sets raise direct regression's official high-risk coverage from 24.0% to 93.3%. They use the category of each candidate outcome, not the unseen true category.
+**What improved.** With the historical seed-42 fit, on the original 1,659-event local test, the guarded hurdle reduces non-floor MAE from 4.073 to 3.309 and ties persistence at ESA loss 0.167. On 2,167 official events, non-floor MAE falls from 4.287 to 3.192, a paired difference of −1.095 with 95% paired bootstrap interval [−1.550,−0.640], and ESA loss ties at 0.694. These ties belong to the seed-42 fit. The round 2 blocked refit does not keep them. Outcome-category conformal sets raise direct regression's official high-risk coverage from 24.0% to 93.3%. They use the category of each candidate outcome, not the unseen true category.
 
 **What did not.**
 
 - ESA loss never improves. The official tie equals the published last-known-risk baseline, and the winning challenge entry scored 0.556. In redraws 44 and 45 the guarded hurdle adds one false high call and is slightly worse than persistence (0.574 against 0.569, and 1.886 against 1.869).
+- Refitted on the round 2 event-ID blocks, the guarded policy is worse than persistence on pooled high-risk recall (39 of 66 against 47) and ESA loss (1.135 against 0.804). The whole recall gap is rotation 4, where the search dropped the persistence guard (0 of 11 against 8). In the other four rotations both find 39 of 55.
 - ESA loss did not select the policy. On validation the selected candidate ties persistence on ESA loss and decision cost in all five redraws, so non-floor MAE decided.
 - Raw high-risk forecasts are not shown to improve. The official paired difference is +0.267 [−0.295,0.781].
 - With category sets, the guarded hurdle reviews 30.0% of official events, accepts nine falsely reassuring forecasts, and has proxy cost 0.158. The same sets around persistence review 26.8%, also accept nine, and cost 0.150. Around direct regression they cost 0.134.
@@ -28,31 +30,52 @@ The current manuscript is [paper/main.tex](paper/main.tex), with the rebuilt [ma
 
 **Exploratory audits.** At the official 10% review budget (216 events), the combined rank surfaces 20 of 35 guarded misses and leaves 15. Persistence alone surfaces 21, direct alone surfaces 18, and random review of guarded low calls would surface 3.80 in expectation. Holding conditional errors fixed, the guarded forecast has lower official MAE than direct below a −30 atom mass of 68.0% (paired bootstrap 95% interval 64.6–70.8%), and direct has lower MAE above it. At the observed 77.2% mass, guarded minus direct MAE is +0.841. Official labels had already been examined, the redraws overlap, and the crossover depends on the fixed-error assumption. No test compares one ranking with another.
 
+**Round 2: the −30 value (exploratory, 22 December 2026).** The check compares each reported risk with a value implied by two released fields, the maximum risk and its scaling factor, assuming one factor scales the whole combined covariance (algebra and assumptions in [floor_audit.json](experiments/floor_audit.json)). On the 95,394 non-atom training messages the implied value is within 0.5 of the report for 98.0%, median error −0.002. The 67,240 atom messages come from 8,843 events (82,484 from 10,612 in the raw table), so they are dependent. None implies a risk above −30 by more than the 0.1 tolerance, and one exceeds −30 at tolerance 0 (−29.9997). The Zenodo raw table gives the same pattern (0 of 82,484; one at tolerance 0), and so do one final message per event and one random message per event. So the fields are **compatible with a hard lower bound on the self-computed risk**. The counts are descriptive: the audit assigns no confidence levels and no statistical rejections. The other readings fit worse. An additive floor would bend reports upward near −30, but 79.1% of messages implied within 1 of −30 fit the hard bound better (1,219 of 1,542; 47 of 66 with one final message per event and 81 of 107 with one random message). A higher cutoff recoded to −30 would leave a gap above it, but the smallest non-atom report is −29.9996. If a sentinel ignored geometry, it would be flagged about as often as a message implies a risk above −30 + 0.1: 58.5% of all training messages, 36.4% of final messages and 62.3% of random messages per event. None is flagged. That is an assumption scenario, not a bound. Compatibility does not identify the producer's rule, and the true collision probability remains unknown.
+
+What weakens this:
+
+- The 0.1 tolerance came from the same table (99.9% point of the non-atom error in the scaling band that holds every atom, 0.0195, rounded up to the grid of 0, 0.1, 0.5 and 1.0). The rule for choosing it was written after the first results were seen. A split by event, with the tolerance fitted on one half and atoms counted in the other, gave zero flagged atoms in both directions.
+- Reconstruction is worst exactly where the atom sits. In the training table's band with scaling factor 54 or more (all 67,240 atom messages, plus 2,374 non-atom), 64.4% of non-atom errors are within 0.1 and 84.1% within 0.5, and the 0.1% quantile is −6.42. The manuscript quotes the raw table, where the same band holds 2,956 non-atom messages and 63.8% are within 0.1. A sentinel that ignored everything but the band would be flagged for only 3.1% of its messages (1.1% of final messages), but that share is nearly circular: the band is defined by the atom, 96.6% of its 69,614 messages are atoms, and every detection comes from its 2,374 other messages (2,148 of them, 90.5%, imply a risk above −29.9). A different scenario assumes that atoms have the reconstruction errors of those 2,374 messages. An atom whose computed risk lay 0.5, 1 or 5 above −30 would then be flagged 81.3%, 88.9% or 99.5% of the time. The two scenarios rest on different assumptions, and neither is a bound: the error on atom messages is unobservable. Atom messages imply risks far below −30 (median −237.6), so the data cannot say how far below the bound they sit.
+- A sentinel applied only to rows already at or below the bound predicts the same data. No released field separates the two.
+- 137 non-atom training messages (114 events; 171 in 139 events in the raw table) imply a risk at or below −30. They are unexplained and kept in.
+- A direct geometry version, which avoids the maximum fields, agrees less well (68.1% within 0.5 in the training table, 68.8% raw), and the maximum fields were probably produced beside the reported risk, so the agreement is internal consistency, not independent validation.
+- The two tables overlap and are not independent replications.
+
+**Round 2: a conditional selector (exploratory).** A predicted atom probability chooses between the direct forecast and the guarded one. Event IDs have no documented order, so the ID blocks are arbitrary partitions of the release. They are not chronological, and an arbitrary partition does not make blocks independent: events that share an object can fall in different blocks. In ID order the final report and F10 have Spearman correlations of 0.015 and −0.009 with ID rank, and lag-1 rank correlations of −0.007 and −0.016 (`event_id_order` in the report). These describe two variables only. The F10 flux blocks shift a covariate but are not chronological. Over five disjoint ID blocks covering all 8,293 events (66 high-risk), the hard selector's pooled MAE is 2.980 and safeguarded direct's is 2.986. The paired difference is −0.006 [−0.029,0.016]. The constant blend and global selection picked safeguarded direct in every rotation, so the three required baselines are one policy. By the pre-fixed rule the result is **no demonstrated advantage**, including over using no gate (the constant blend fitted to safeguarded direct). Flux blocks give −0.014 [−0.033,0.002] (low to high) and −0.006 [−0.053,0.039] (high to low), against the same baseline. Absolute errors are higher for every policy on the high-flux test block: hard selector 4.581 and persistence 6.565, against 2.980 and 5.167 pooled over the ID blocks, with ESA loss 2.417 for persistence and 2.496 for guarded. The two flux test blocks hold only 12 and 14 high-risk events, of which persistence and guarded each call 8 and 11. Official transfer, descriptive, gives −0.021 [−0.063,0.018].
+
+- The selector sends 92.7% of pooled events to direct, so its gain over the guarded policy (MAE 4.536) mostly reflects that direct has lower MAE at this atom mass. Its non-atom MAE is 7.20, against 3.95 for guarded.
+- Safeguarded policies keep guarded's high calls by construction, so their ESA loss and recall equal the guarded policy's. That is a design rule, not a result.
+- Pooled over the ID blocks, the guarded policy has worse recall (39 of 66 against 47) and ESA loss (1.135 against 0.804) than persistence. The recall gap is all rotation 4, where the validation-selected policy dropped persistence's high calls (0 of 11 against 8), unlike every other split. Its no-review proxy cost (20 FN + FP)/n, an analyst weighting unlike the review-inclusive costs above, is 0.088 against 0.077.
+- Adding implied-risk features did not help (hard-selector MAE change −0.008 [−0.030,0.015]). With the true atom label the hard selector's MAE would fall by 0.63, but that cannot be deployed. Calibration did not lower MAE: uncalibrated probabilities gave 2.960, though calibrated Brier is lower (0.086 against 0.111). A copy of the probability shuffled within each test block gives a higher MAE in all 200 repeats (mean 3.053, range 3.017–3.085). That shows the probability ranks events better than a random score at the same threshold, not that gating beats no gate.
+- Two cheap selectors, one on whether the last report is −30 and one on the scaling factor, were added to the plan. They fitted "always direct" in nearly every split, so they equal safeguarded direct. The unfitted rule "direct only if the last report is −30" is worse (MAE 4.492).
+
 **Simulations.** Sixty controlled runs test known recording mechanisms and drift. The structural-atom and missing-update runs use identical data under two interpretations. The guarded hurdle fails in some settings, including stationary clipping at mass 0.2, where its mean MAE is 4.825 against 1.375 for direct regression.
 
 ## What is new and what is standard
 
-Boosted trees, two-part and mixture models, Tobit regression, sigmoid calibration, split and category-conditional conformal sets, paired bootstrap intervals, hypergeometric tails and prevalence reweighting are all established methods. PRISM introduces no estimator, metric or theorem.
+Boosted trees, two-part and mixture models, Tobit regression, sigmoid calibration, split and category-conditional conformal sets, paired bootstrap intervals, hypergeometric tails, prevalence reweighting, exact binomial limits, and choosing between two predictors with a classifier are all established methods. The relation between a maximum collision probability and covariance scaling is also earlier work (Alfano 2005, cited in the audit file; only its metadata was checked, not the full text). PRISM introduces no estimator, metric or theorem.
 
 The additions are specific to this benchmark:
 
-- an audit of the released archive's −30 value, whose generation rule stays unresolved
+- an audit of the released archive's −30 value. It compares four explanations with released fields, reports counts of atom messages above the bound under stated tolerances, and gives the arithmetic a geometry-independent sentinel would imply. It assigns no statistical rejections and leaves the generation rule unidentified
 - a comparison of known remedies that keeps the failures
 - a fixed-workload audit of the guarded policy's misses
 - a prevalence audit of where the MAE ordering reverses
+- a blocked stress test of a predicted-atom selector, reported as no demonstrated advantage
+- a comparator that grades each refitted archive as byte-identical, array-equal or different
 - saved per-event evidence with hash checks and an offline replay
 
 No systematic search for earlier uses of the two audits was made, so no priority is claimed.
 
 ## Limits
 
-There is one empirical archive. ESA's public release has no calendar timestamps or object-pair IDs, so chronological and pair-grouped validation are not possible. No second empirical domain or pretrained temporal foundation model is tested. The intended paper positioning is aerospace.
+There is one empirical archive. ESA's public release has no calendar timestamps or object-pair IDs, so chronological and pair-grouped validation are not possible. The selector's ID blocks are arbitrary partitions, neither a time split nor independent samples, and its flux blocks are a covariate shift. Every local and official label was examined before the round 2 analyses, and their decision rules were fixed before the selector ran but not before the earlier model choices. The ID-order diagnostic is computed by `ml/src/selector.py` from the saved arrays (`event_id_order` in [selector.json](experiments/selector.json)). The plan's earlier probe, from throwaway code, is not cited. No second empirical domain or pretrained temporal foundation model is tested. The intended paper positioning is aerospace.
 
 ## Documentation
 
 - [Validation record](docs/FMTS_VALIDATION.md): commands, seeds, exit statuses, artifacts, intervals and known gaps
 - [Response matrix](docs/FMTS_REVIEW_RESPONSE_MATRIX.md): reviewer concerns, old and revised claims, and claim-to-evidence links
-- [Improvement plan](docs/IMPROVEMENT_PLAN.md): status of the audits and release gate
+- [Improvement plan](docs/IMPROVEMENT_PLAN.md): status of both rounds, with the [round 2 plan](docs/IMPROVEMENT_PLAN_R2.md)
 - [Figure index](docs/figures/README.md): which figures are current and which are historical
 - [Data guide](docs/data-guide.md) and [provenance](data/PROVENANCE.md)
 - [Model card](docs/model-card.md), [deployment guide](docs/deploy.md) and [product requirements](prd.md): the historical exhibit
@@ -65,7 +88,11 @@ There is one empirical archive. ESA's public release has no calendar timestamps 
 | `python scripts/verify_release.py --strict` | Check every recorded evidence, figure and PDF hash |
 | `python ml/src/review_budget.py` | Write the workload audit (exact counts, no random draws) |
 | `python ml/src/atom_shift.py` | Write the prevalence audit (seed 42, 1,000 resamples per split) |
+| `python ml/src/floor_audit.py --output experiments/floor_audit.json` | Write the −30 audit (needs the raw Zenodo ZIP and `train_data.zip` in `data/raw`; seed 42 for the random-message sample) |
+| `python ml/src/selector.py --config experiments/selector_config.json --stage report --output experiments/selector.json` | Recompute the selector report from the saved arrays in `ml/artifacts/selector` (seed 42, 2,000 resamples, 200 shuffles). `--stage fit` first needs the raw files |
+| `python scripts/refit_compare.py --zenodo-zip data/raw/zenodo_4463683.zip --report <path>` | Refit and compare all 66 archives (add `--require-identical` for the Windows check) |
 | `python scripts/render_audits.py` | Render [paper/audit_results.tex](paper/audit_results.tex) and [the audit figure](docs/figures/review-sensitivity.png) from saved reports |
+| `python scripts/render_round2.py` | Draw the two round 2 figures and `paper/round2_results.tex` from the saved reports (no random draws). `paper/build_manifest.json` hashes its TeX and both figures, and the research workflow re-renders it and compares the TeX |
 | `./scripts/compile-paper.ps1` | Build both PDFs, then refresh `paper/build_manifest.json` through `write_build_manifest.py` |
 | `python -m pytest -p no:cacheprovider` | Run all Python tests |
 
@@ -80,11 +107,11 @@ python scripts/reproduce.py
 
 Once dependencies are installed, the replay runs offline. It verifies the release hashes first, then regenerates both analyses from saved predictions in a temporary directory and compares them with the shipped JSON. The prediction arrays, reports, and figures stay untouched. Rendering is a separate step that reads saved reports and draws no random numbers.
 
-GitHub rejected the workflow at commit `0f09786` before any job started. The corrected workflow still needs its first GitHub-hosted Linux run. See the [validation record](docs/FMTS_VALIDATION.md).
+GitHub rejected the workflow at commit `0f09786` before any job started. After the fix, [hosted run 50827746315](https://github.com/ArjunCodess/PRISM/actions/runs/50827746315) passed every step at `934cb6b` on 21 December 2026: pinned install, release verification, lint, tests, replay, and the TeX comparison. That run used the pins of that commit (`numpy==2.4.0`), covers the committed code only, and is not a refit. The round 2 files and the `numpy==2.4.6` pin have no hosted run yet. See the [validation record](docs/FMTS_VALIDATION.md).
 
 ## Raw-data refit
 
-Use a separate copy of the repository because the refit and output commands write to paths within that copy. Use CPython 3.14.0 and [the recorded refit pins](experiments/requirements-fmts-review.txt). Place `train_data.zip`, `test_data.csv`, and `zenodo_4463683.zip` in `data/raw` and check their SHA-256 hashes against [input provenance](ml/artifacts/fmts_review/input_provenance.json). [Data provenance](data/PROVENANCE.md) describes acquisition. `python ml/src/download.py` acquires the original Kelvins files, and `python scripts/audit_fmts_sources.py` audits metadata and can download the Zenodo archive if missing. Both acquisition steps require internet access.
+Use a separate copy of the repository because the refit and output commands write to paths within that copy. Use CPython 3.14.0 and one of two pin sets. [The recorded refit pins](experiments/requirements-fmts-review.txt) are historical (`numpy==2.4.0`, which PyPI has since yanked for a backward compatibility bug). [The release pins](experiments/release-requirements.txt) are active and use `numpy==2.4.6` with every other version unchanged. Place `train_data.zip`, `test_data.csv`, and `zenodo_4463683.zip` in `data/raw` and check their SHA-256 hashes against [input provenance](ml/artifacts/fmts_review/input_provenance.json). [Data provenance](data/PROVENANCE.md) describes acquisition. `python ml/src/download.py` acquires the original Kelvins files, and `python scripts/audit_fmts_sources.py` audits metadata and can download the Zenodo archive if missing. Both acquisition steps require internet access.
 
 ```powershell
 python -m pip install -r experiments/requirements-fmts-review.txt
@@ -95,6 +122,15 @@ python scripts/summarize_fmts_revision.py
 ```
 
 The config uses CPU models and seeds 42–46. The runner checks that seed 42 reproduces the frozen split IDs and uses its fit for official transfer. On 21 December 2026 a full refit on the recorded Windows runtime reproduced all 66 shipped prediction archives (6 ESA, 60 simulation) byte for byte and matched all three raw input hashes. That shows determinism on one machine, not independent replication.
+
+On 22 December 2026 `scripts/refit_compare.py` repeated the comparison in a new environment built from the release pins (NumPy 2.4.6, CPython 3.14.0, Windows, i7-14700K): 66 of 66 archives and 4,424 arrays were byte-identical, so the selected policies, high calls and metrics matched (report: [refit_windows.json](experiments/refit_windows.json)). It extracts the inputs from the Zenodo ZIP after checking all three hashes and refuses output inside `ml/artifacts` or `submissions`. **A Linux refit has not run.** [refit.yml](.github/workflows/refit.yml) is manual-trigger only, and the file is not yet on `main`. If Linux differs, the measured differences will be published.
+
+```powershell
+python -m pip install --only-binary :all: -r experiments/release-requirements.txt
+python scripts/refit_compare.py --zenodo-zip data/raw/zenodo_4463683.zip --require-identical --report experiments/refit_windows.json
+```
+
+The selector refit and its tests needed `OPENBLAS_NUM_THREADS=1` on the reference host (`$env:OPENBLAS_NUM_THREADS = "1"`). The saved selector arrays were refitted under NumPy 2.4.6 and the report recomputes from them without refitting.
 
 ## Historical exhibit
 
