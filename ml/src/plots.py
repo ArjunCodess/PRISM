@@ -193,8 +193,7 @@ def generate_plots(metrics_path: Path, output_dir: Path) -> list[Path]:
 
     contrast = metrics.get("shapContrast", {})
     correct_groups = {
-        item["group"]: item["meanAbsShap"]
-        for item in contrast.get("correct", {}).get("groups", [])
+        item["group"]: item["meanAbsShap"] for item in contrast.get("correct", {}).get("groups", [])
     }
     incorrect_groups = {
         item["group"]: item["meanAbsShap"]
@@ -212,9 +211,7 @@ def generate_plots(metrics_path: Path, output_dir: Path) -> list[Path]:
             color="#476171",
             label="|error| ≤ 0.5",
         )
-        incorrect_colors = [
-            CYAN if "complete the tracking" in name else AMBER for name in names
-        ]
+        incorrect_colors = [CYAN if "complete the tracking" in name else AMBER for name in names]
         ax.barh(
             [y + 0.18 for y in y_pos],
             [incorrect_groups.get(name, 0.0) for name in names],

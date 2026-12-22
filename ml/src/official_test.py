@@ -62,9 +62,7 @@ def score_official_test(root: Path, artifacts: Path) -> dict[str, object]:
     official_inputs = load_official_test(raw_dir)
     identity = official_test_identity_report(train_raw, official_inputs)
     labels = load_official_test_labels(raw_dir)
-    events = build_event_histories(
-        validate_cdm_frame(official_inputs), require_later_target=False
-    )
+    events = build_event_histories(validate_cdm_frame(official_inputs), require_later_target=False)
     features = attach_official_test_labels(build_feature_table(events), labels)
     if features.empty:
         raise RuntimeError("official-test labels did not match cutoff-safe inputs")

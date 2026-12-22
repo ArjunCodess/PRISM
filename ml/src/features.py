@@ -121,11 +121,7 @@ def event_features(
         features["log_combined_sigma_det"] = np.nan
     t_span = float(snapshot["t_span"]) if pd.notna(snapshot.get("t_span")) else np.nan
     c_span = float(snapshot["c_span"]) if pd.notna(snapshot.get("c_span")) else np.nan
-    hbr = (
-        0.5 * (t_span + c_span)
-        if np.isfinite(t_span) and np.isfinite(c_span)
-        else np.nan
-    )
+    hbr = 0.5 * (t_span + c_span) if np.isfinite(t_span) and np.isfinite(c_span) else np.nan
     features["hbr_proxy"] = float(hbr) if np.isfinite(hbr) else np.nan
     features["miss_over_hbr"] = (
         _safe_div(float(snapshot["miss_distance"]), float(hbr) + 1e-6)

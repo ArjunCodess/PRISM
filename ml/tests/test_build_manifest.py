@@ -99,9 +99,7 @@ def test_tracked_manifest_records_every_paper_input():
 
 def test_nested_tex_inputs_and_figures_are_recorded(repo):
     audit = repo / "paper/audit_results.tex"
-    audit.write_text(
-        "% \\input{missing}\n\\input{nested}\\includegraphics{../docs/figures/r2.png}"
-    )
+    audit.write_text("% \\input{missing}\n\\input{nested}\\includegraphics{../docs/figures/r2.png}")
     nested = repo / "paper/nested.tex"
     nested.write_text("% generated")
     figure = repo / "docs/figures/r2.png"

@@ -115,11 +115,7 @@ def feature_catalog(columns: list[str]) -> dict[str, object]:
     snapshot = [name for name in present if name in set(snapshot_columns())]
     history = [name for name in present if name in set(history_columns())]
     covariance = [name for name in present if name in set(covariance_trend_columns())]
-    other = [
-        name
-        for name in present
-        if name not in set(snapshot) | set(history) | set(covariance)
-    ]
+    other = [name for name in present if name not in set(snapshot) | set(history) | set(covariance)]
     groups = {
         "snapshot": snapshot,
         "history": history,
@@ -253,9 +249,7 @@ def matched_cohort_horizons(
     }
 
 
-def mission_grouped_split(
-    features: pd.DataFrame, seed: int = RANDOM_STATE
-) -> dict[str, object]:
+def mission_grouped_split(features: pd.DataFrame, seed: int = RANDOM_STATE) -> dict[str, object]:
     if "mission_id" not in features.columns:
         raise ValueError("mission_id is required for a mission-grouped split")
     unique = features.drop_duplicates("event_id")
@@ -288,10 +282,7 @@ def mission_grouped_split(
         "highRiskCaveat": (
             None
             if interpretable
-            else (
-                "High-risk n is too small for statistical interpretation "
-                f"(n={n_high})."
-            )
+            else (f"High-risk n is too small for statistical interpretation (n={n_high}).")
         ),
         "xgboost": _system_slice(y, pred, floor),
         "persistence": _system_slice(y, persist, floor),
@@ -589,9 +580,7 @@ def h4_partial_effects(test: pd.DataFrame) -> dict[str, object]:
     x_std = (x - x.mean()) / x.std(ddof=0).replace(0.0, 1.0)
     model = LinearRegression()
     model.fit(x_std, y)
-    coef = {
-        name: float(value) for name, value in zip(names, model.coef_, strict=True)
-    }
+    coef = {name: float(value) for name, value in zip(names, model.coef_, strict=True)}
     spearman_ci = {}
     for name in names + ["dilution_gap"]:
         spearman_ci[name] = _spearman_ci(
@@ -733,7 +722,7 @@ def dataset_flow_counts(
 
 def what_does_not_work_table(metrics: dict[str, object]) -> list[dict[str, object]]:
     systems = (metrics.get("honestMetrics") or {}).get("systems") or {}
-    official = ((metrics.get("officialTest") or {}).get("esa") or {})
+    official = (metrics.get("officialTest") or {}).get("esa") or {}
     rows = []
     mapping = {
         "persistence": "Persistence",
@@ -762,9 +751,7 @@ def what_does_not_work_table(metrics: dict[str, object]) -> list[dict[str, objec
                     else bool(non["mae"] < persist_non)
                 ),
                 "improvesOfficialL": (
-                    None
-                    if not esa
-                    else bool(float(esa.get("esaLoss", 1e9)) < 0.694 - 1e-9)
+                    None if not esa else bool(float(esa.get("esaLoss", 1e9)) < 0.694 - 1e-9)
                 ),
             }
         )

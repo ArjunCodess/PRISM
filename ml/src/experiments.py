@@ -165,9 +165,7 @@ def shap_outcome_contrast(
             "nExplained": int(len(indices)),
             "meanAbsError": float(np.mean(abs_err[mask])),
             "groups": [
-                {"group": name, "meanAbsShap": value}
-                for name, value in ranked
-                if value > 0
+                {"group": name, "meanAbsShap": value} for name, value in ranked if value > 0
             ],
         }
 
@@ -191,9 +189,9 @@ def cluster_test_failures(
     n_messages = test["n_messages"].to_numpy(dtype=float)
     miss = test["miss_distance"].to_numpy(dtype=float)
     hours = test["hours_before_cutoff"].to_numpy(dtype=float)
-    sigma = test["t_sigma_r"].fillna(0).to_numpy(dtype=float) + test[
-        "c_sigma_r"
-    ].fillna(0).to_numpy(dtype=float)
+    sigma = test["t_sigma_r"].fillna(0).to_numpy(dtype=float) + test["c_sigma_r"].fillna(
+        0
+    ).to_numpy(dtype=float)
     high = y >= HIGH_RISK_THRESHOLD
     pred_high = pred >= HIGH_RISK_THRESHOLD
     modes = []
@@ -271,9 +269,7 @@ def abstention_study(
     proba: np.ndarray,
 ) -> dict[str, object]:
     operating = selective_metrics(y_true, y_pred, persist, abstained, proba=proba)
-    curve = coverage_curve(
-        y_true, y_pred, persist, ensemble_matrix, current_risk, miss_distance
-    )
+    curve = coverage_curve(y_true, y_pred, persist, ensemble_matrix, current_risk, miss_distance)
     return {
         "rule": (
             "Abstain if the 90% bootstrap band crosses log10(Pc) ≥ −6, "
@@ -341,9 +337,7 @@ def _quartile_slices(
             "persistMae": float(np.mean(persist_err[mask])) if mask.any() else float("nan"),
         }
         if model_err is not None:
-            payload["xgboostMae"] = (
-                float(np.mean(model_err[mask])) if mask.any() else float("nan")
-            )
+            payload["xgboostMae"] = float(np.mean(model_err[mask])) if mask.any() else float("nan")
         rows.append(payload)
     return rows
 
@@ -370,9 +364,7 @@ def dilution_probe(
         if persist_test is not None
         else abs_move
     )
-    model_err = (
-        np.abs(y_test - np.asarray(xgb_test, dtype=float)) if xgb_test is not None else None
-    )
+    model_err = np.abs(y_test - np.asarray(xgb_test, dtype=float)) if xgb_test is not None else None
 
     candidates = {
         "dilution_gap": test["dilution_gap"],
@@ -481,9 +473,7 @@ def dilution_probe(
         "h4GapPredictsMoreMovement": _sig_positive(gap_abs),
         "h4GapAssociationExists": _sig(gap_abs),
         "h4GapSign": (
-            "negative"
-            if isinstance(gap_rho, (int, float)) and float(gap_rho) < 0
-            else "positive"
+            "negative" if isinstance(gap_rho, (int, float)) and float(gap_rho) < 0 else "positive"
         ),
         "negativeControl": {
             "name": "F10",
@@ -541,9 +531,7 @@ def repeated_grouped_splits(
     for system in ("xgboost", "residual"):
         summary[system] = {
             "maeAdvantage": _mean_sd([float(row[system]["maeAdvantage"]) for row in rows]),
-            "floorExcludedMae": _mean_sd(
-                [float(row[system]["floorExcludedMae"]) for row in rows]
-            ),
+            "floorExcludedMae": _mean_sd([float(row[system]["floorExcludedMae"]) for row in rows]),
             "residualMae": _mean_sd([float(row[system]["residualMae"]) for row in rows]),
             "mae": _mean_sd([float(row[system]["mae"]) for row in rows]),
         }
@@ -640,9 +628,7 @@ def threshold_sweep(
         for name, pred in predictions.items():
             pred_arr = np.asarray(pred, dtype=float)
             esa = esa_loss(y_true, clip_for_esa(pred_arr, threshold), threshold)
-            analogue = false_reassurance_analogue(
-                y_true, pred_arr, threshold, abstained=abstained
-            )
+            analogue = false_reassurance_analogue(y_true, pred_arr, threshold, abstained=abstained)
             systems[name] = {
                 "esaLoss": esa["esa_loss"],
                 "mseHr": esa["mse_hr"],

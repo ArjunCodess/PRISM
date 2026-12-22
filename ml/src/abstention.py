@@ -16,16 +16,12 @@ REASON_DISAGREEMENT = "ensemble_disagreement"
 REASON_CONFORMAL = "conformal_crosses_threshold"
 
 REASON_TEXT = {
-    REASON_CROSSES: (
-        "the 90% bootstrap band crosses the ESA challenge class log10(Pc) ≥ −6"
-    ),
+    REASON_CROSSES: ("the 90% bootstrap band crosses the ESA challenge class log10(Pc) ≥ −6"),
     REASON_MISSING: "current reported risk or miss distance is missing",
     REASON_DISAGREEMENT: (
         f"bootstrap models disagree by more than {ABSTENTION_DISAGREEMENT} log-risk units"
     ),
-    REASON_CONFORMAL: (
-        "the 90% conformal band crosses the ESA challenge class log10(Pc) ≥ −6"
-    ),
+    REASON_CONFORMAL: ("the 90% conformal band crosses the ESA challenge class log10(Pc) ≥ −6"),
 }
 
 
@@ -144,9 +140,7 @@ def selective_metrics(
         "falseReassurance": false_reassurance,
         "falseReassuranceDefinition": FALSE_REASSURANCE_DEFINITION,
         "falseReassuranceRate": float(false_reassurance / n_high) if n_high else 0.0,
-        "accepted": (
-            regression_metrics(y_true[accepted], y_pred[accepted]) if n_accepted else {}
-        ),
+        "accepted": (regression_metrics(y_true[accepted], y_pred[accepted]) if n_accepted else {}),
         "abstained": (
             regression_metrics(y_true[abstained], y_pred[abstained]) if n_abstained else {}
         ),
@@ -168,9 +162,7 @@ def coverage_curve(
     thresholds: np.ndarray | None = None,
 ) -> list[dict[str, float | int]]:
     if thresholds is None:
-        thresholds = np.concatenate(
-            ([0.05], np.linspace(0.25, 3.0, 12), [ABSTENTION_DISAGREEMENT])
-        )
+        thresholds = np.concatenate(([0.05], np.linspace(0.25, 3.0, 12), [ABSTENTION_DISAGREEMENT]))
         thresholds = np.unique(np.round(thresholds, 4))
     rows: list[dict[str, float | int]] = []
     for threshold in thresholds:

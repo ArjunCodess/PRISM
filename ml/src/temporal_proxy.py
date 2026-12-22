@@ -113,9 +113,7 @@ def random_split(event_ids, seed, fractions=None):
     n_train = int(round(ids.size * fractions["train"]))
     n_validation = int(round(ids.size * fractions["validation"]))
     bounds = (0, n_train, n_train + n_validation, ids.size)
-    parts = {
-        name: np.sort(shuffled[bounds[i] : bounds[i + 1]]) for i, name in enumerate(PARTS)
-    }
+    parts = {name: np.sort(shuffled[bounds[i] : bounds[i + 1]]) for i, name in enumerate(PARTS)}
     check_partition(ids, parts)
     return parts
 
@@ -526,8 +524,7 @@ def build_report(raw_dir=RAW_DIR, base_config=BASE_CONFIG, log=print):
         "python": sys.version,
         "platform": platform.platform(),
         "packages": {
-            name: version(name)
-            for name in ("numpy", "pandas", "scipy", "scikit-learn", "xgboost")
+            name: version(name) for name in ("numpy", "pandas", "scipy", "scikit-learn", "xgboost")
         },
     }
     report["command"] = "python scripts/temporal_proxy.py"

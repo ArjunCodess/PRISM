@@ -9,6 +9,7 @@ from sklearn.model_selection import GroupShuffleSplit
 
 REDRAW_SEEDS = (42, 43, 44, 45, 46)
 
+
 @dataclass(frozen=True)
 class SplitManifest:
     train_ids: list[int]

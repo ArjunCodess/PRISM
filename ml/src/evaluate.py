@@ -232,9 +232,7 @@ def honest_metrics_bundle(
     }
 
 
-def clip_for_esa(
-    y_pred: np.ndarray, threshold: float = HIGH_RISK_THRESHOLD
-) -> np.ndarray:
+def clip_for_esa(y_pred: np.ndarray, threshold: float = HIGH_RISK_THRESHOLD) -> np.ndarray:
     clipped = np.asarray(y_pred, dtype=float).copy()
     clip_value = threshold - 0.001
     clipped[clipped < threshold] = clip_value

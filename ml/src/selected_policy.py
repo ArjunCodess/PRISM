@@ -150,9 +150,7 @@ def ship_selected_policy(
     floor_test, _ = predict_floor_hurdle(bundle, test)
     floor_all, proba_all = predict_floor_hurdle(bundle, features)
 
-    quantiles = fit_absolute_conformal(
-        calibration["y"].to_numpy(), floor_cal, alphas=(0.5, 0.1)
-    )
+    quantiles = fit_absolute_conformal(calibration["y"].to_numpy(), floor_cal, alphas=(0.5, 0.1))
     q50 = float(quantiles[0.5])
     q90 = float(quantiles[0.1])
     conf50_test = conformal_bounds(floor_test, q50)
@@ -236,9 +234,11 @@ def ship_selected_policy(
         **policy_payload,
         "replacesExhibit": True,
         "validation": {"missingOnly": missing_sel, "conformal": conf_sel, "chosen": live_sel_val},
-        "test": {"missingOnly": selective_metrics(test_y, floor_test, persist_test, missing_test),
-                 "conformal": selective_metrics(test_y, floor_test, persist_test, conf_test),
-                 "chosen": live_sel_test},
+        "test": {
+            "missingOnly": selective_metrics(test_y, floor_test, persist_test, missing_test),
+            "conformal": selective_metrics(test_y, floor_test, persist_test, conf_test),
+            "chosen": live_sel_test,
+        },
         "exhibitConformal": {
             "50": interval_report(test_y, conf50_test[0], conf50_test[1]),
             "90": interval_report(test_y, conf90_test[0], conf90_test[1]),

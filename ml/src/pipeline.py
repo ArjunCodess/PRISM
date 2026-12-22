@@ -704,9 +704,7 @@ def run_pipeline(source: str = "real", n_events: int = 420) -> dict[str, object]
         {
             "nHighRiskEligible": n_high_eligible,
             "nHighRiskTest": n_high_test,
-            "thresholdNote": (
-                "ESA challenge class log10(Pc) ≥ −6, not an operational threshold"
-            ),
+            "thresholdNote": ("ESA challenge class log10(Pc) ≥ −6, not an operational threshold"),
         }
     )
     horizon_primary = {
@@ -761,8 +759,7 @@ def run_pipeline(source: str = "real", n_events: int = 420) -> dict[str, object]
         "uncertainty": {
             "method": "spread across 10 bootstrap xgboost models",
             "interpretation": (
-                "Bootstrap disagreement is ensemble spread, not calibrated "
-                "predictive uncertainty."
+                "Bootstrap disagreement is ensemble spread, not calibrated predictive uncertainty."
             ),
             "interval50Coverage": float(
                 np.mean(
