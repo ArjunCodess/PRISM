@@ -3,11 +3,17 @@
     "experiments/atom_shift.json": {
       "sha256": "d62442fb90b44a7be85a6ce393838425c08669d0a5be85a82140112f6f75d6f9"
     },
+    "experiments/fit_sensitivity.json": {
+      "sha256": "1ae2464ea40f02ab8529591b9582127096034728d4d3858e5e621ac4e5e42afc"
+    },
     "experiments/floor_audit.json": {
       "sha256": "62ae86904148c8a023e7852131cfbbe47b196150d82c3ab3eea27a9d7714a8a0"
     },
     "experiments/fmts_review.json": {
       "sha256": "791b35b9e693ceebf1d2e0f3c5578be7e78eacf065e83d67e7f72d9627d131e7"
+    },
+    "experiments/refit_linux.json": {
+      "sha256": "402b9a21d52baa5ffb529bb3efb31b69687fc3de81de697d69cf6d254e3d85c5"
     },
     "experiments/refit_windows.json": {
       "sha256": "42e19b863aa45ffbe6c8725019b1f3d9496526c6e87c0c1887c623b89254737f"
