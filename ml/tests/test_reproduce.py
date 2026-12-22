@@ -9,7 +9,9 @@ import pytest
 ROOT = Path(__file__).resolve().parents[2]
 
 
-@pytest.mark.parametrize("scenario", ["match", "verify_failure", "mismatch", "analysis_failure"])
+@pytest.mark.parametrize(
+    "scenario", ["match", "verify_failure", "mismatch", "analysis_failure", "selector_mismatch"]
+)
 def test_replay_cli(tmp_path, scenario):
     for directory in ("scripts", "ml/src", "experiments"):
         (tmp_path / directory).mkdir(parents=True)
@@ -22,7 +24,7 @@ def test_replay_cli(tmp_path, scenario):
         encoding="utf-8",
     )
     shipped = {}
-    for name in ("atom_shift", "review_budget"):
+    for name in ("atom_shift", "review_budget", "selector"):
         report = tmp_path / f"experiments/{name}.json"
         shipped[report] = b'{"value": 1.0, "other": null}\r\n'
         report.write_bytes(shipped[report])
@@ -31,11 +33,19 @@ def test_replay_cli(tmp_path, scenario):
             value += 1e-13
             if scenario == "mismatch":
                 value = 2.0
+        if name == "selector" and scenario == "selector_mismatch":
+            value += 1e-10
         status = 2 if name == "atom_shift" and scenario == "analysis_failure" else 0
         payload = json.dumps({"other": None, "value": value})
+        options = (
+            ["--config", "experiments/selector_config.json", "--stage", "report"]
+            if name == "selector"
+            else []
+        )
         (tmp_path / f"ml/src/{name}.py").write_text(
             "import sys\nfrom pathlib import Path\n"
-            "flag, output = sys.argv[1:]\nassert flag == '--output'\n"
+            f"assert sys.argv[1:-2] == {options!r}\n"
+            "flag, output = sys.argv[-2:]\nassert flag == '--output'\n"
             "assert Path(output).resolve().parent != Path('experiments').resolve()\n"
             f"Path(output).write_text({payload!r}, encoding='utf-8')\n"
             f"raise SystemExit({status})\n",
@@ -51,9 +61,16 @@ def test_replay_cli(tmp_path, scenario):
     assert ("replay matched: experiments/review_budget.json" in result.stdout) == (
         scenario != "verify_failure"
     )
-    assert ("replay matched: experiments/atom_shift.json" in result.stdout) == (scenario == "match")
+    assert ("replay matched: experiments/atom_shift.json" in result.stdout) == (
+        scenario in ("match", "selector_mismatch")
+    )
+    assert ("replay matched: experiments/selector.json" in result.stdout) == (
+        scenario not in ("verify_failure", "selector_mismatch")
+    )
     if scenario == "mismatch":
         assert "experiments/atom_shift.json differs at $.value" in result.stderr
     if scenario == "analysis_failure":
         assert "atom_shift exited with status 2" in result.stderr
+    if scenario == "selector_mismatch":
+        assert "experiments/selector.json differs at $.value" in result.stderr
     assert all(report.read_bytes() == content for report, content in shipped.items())

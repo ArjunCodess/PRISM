@@ -1,4 +1,4 @@
-"""Verify the release and replay both ESA analyses from the saved predictions."""
+"""Verify the release and replay the ESA analyses and selector from saved predictions."""
 
 from __future__ import annotations
 
@@ -11,6 +11,12 @@ from tempfile import TemporaryDirectory
 from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
+REPLAYS = (
+    ("atom_shift", 1e-12, ()),
+    ("review_budget", 0.0, ()),
+    # The selector rounds its report to ten decimal places before serialization.
+    ("selector", 0.0, ("--config", "experiments/selector_config.json", "--stage", "report")),
+)
 
 
 def first_difference(
@@ -51,11 +57,11 @@ def main() -> int:
 
     failed = False
     with TemporaryDirectory(prefix="prism-replay-") as directory:
-        for name, tolerance in (("atom_shift", 1e-12), ("review_budget", 0.0)):
+        for name, tolerance, options in REPLAYS:
             report = f"experiments/{name}.json"
             output = Path(directory) / f"{name}.json"
             replay = subprocess.run(
-                [sys.executable, "-B", f"ml/src/{name}.py", "--output", str(output)],
+                [sys.executable, "-B", f"ml/src/{name}.py", *options, "--output", str(output)],
                 cwd=ROOT,
                 check=False,
             )
@@ -76,6 +82,11 @@ def main() -> int:
                 failed = True
             else:
                 print(f"replay matched: {report}", flush=True)
+    if not failed:
+        print(
+            "Floor audit hash and refit reports checked offline. Reruns require raw inputs.",
+            flush=True,
+        )
     return int(failed)
 
 
