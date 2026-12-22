@@ -1,28 +1,43 @@
+% Single bibliography for paper/main.tex and paper/workshop4.tex.
+% Every entry below is VERIFIED or corrected per docs/BIBLIOGRAPHY_CHECK.md (22 December 2026).
+% Corrections applied from that check:
+%   esaKelvins  author field now lists the six DataCite creators (was a corporate author).
+%   olson2026   was stauch2026; nine authors in Crossref order, issue 2 added.
+%   hejduk2019  was hejduk2016; authors, year and venue from NASA NTRS 20220004118.
+%   lambert     DOI 10.2307/1269547 (the previous 10.1080/... DOI does not resolve).
+%   alfano2005  the journal article the text relies on; the AAS 03-548 conference record
+%               (alfano2003) was removed because it was verified only through a secondary source.
+% Works suggested by docs/RED_TEAM_R3.md but not checked are NOT in this file; they are listed
+% as TODO-VERIFY in docs/NOVELTY.md and are not cited.
+
 @article{uriot2021,
   author  = {Uriot, Thomas and Izzo, Dario and Sim{\~o}es, Lu{\'i}s F. and Abay, Rasit and Einecke, Nils and Rebhan, Sven and Martinez-Heras, Jose and Letizia, Francesca and Siminski, Jan and Merz, Klaus},
   title   = {Spacecraft collision avoidance challenge: Design and results of a machine learning competition},
   journal = {Astrodynamics},
   volume  = {6},
+  number  = {2},
   pages   = {121--140},
   year    = {2022},
-  doi     = {10.1007/s42064-021-0101-5},
-  note    = {arXiv:2008.03069}
+  doi     = {10.1007/s42064-021-0101-5}
 }
 
 @misc{esaKelvins,
-  author       = {{ESA Advanced Concepts Team} and {Space Debris Office}},
+  author       = {Uriot, Thomas and Izzo, Dario and Martinez-Heras, Jose and Letizia, Francesca and Siminski, Jan and Merz, Klaus},
   title        = {Collision Avoidance Challenge dataset},
   year         = {2021},
-  howpublished = {Zenodo},
+  howpublished = {Zenodo, CC BY 4.0},
   doi          = {10.5281/zenodo.4463683}
 }
 
-@inproceedings{alfano2003,
-  author    = {Alfano, Salvatore},
-  title     = {Relating Position Uncertainty to Maximum Conjunction Probability},
-  booktitle = {AAS/AIAA Astrodynamics Specialist Conference},
-  year      = {2003},
-  note      = {{AAS} 03-548}
+@article{alfano2005,
+  author  = {Alfano, S.},
+  title   = {Relating position uncertainty to maximum conjunction probability},
+  journal = {The Journal of the Astronautical Sciences},
+  volume  = {53},
+  number  = {2},
+  pages   = {193--205},
+  year    = {2005},
+  doi     = {10.1007/BF03546350}
 }
 
 @inproceedings{duncan2014,
@@ -32,21 +47,113 @@
   year      = {2014}
 }
 
-@article{stauch2026,
-  author  = {Stauch, Jason and Olson, Timothy and Reid, Clarice and Grey, Conner and Kesler, Dylan C. and Marchand, Belinda G.},
+@article{olson2026,
+  author  = {Olson, Timothy and Reid, Clarice and Stauch, Jason and Grey, Conner and Murphy, Jordan and Barton, Adam and Minguijon-Pallas, Pablo and Kesler, Dylan and Marchand, Belinda},
   title   = {Contextual Predictive Model for Early Identification of High-Covariance Conjunctions},
   journal = {The Journal of the Astronautical Sciences},
   volume  = {73},
+  number  = {2},
   pages   = {19},
   year    = {2026},
   doi     = {10.1007/s40295-025-00549-9}
 }
 
-@inproceedings{hejduk2016,
-  author    = {Hejduk, Matthew D. and Johnson, Lauren C.},
-  title     = {Satellite Conjunction Assessment Risk Analysis for Dilution Region Events: Issues and Operational Approaches},
+@inproceedings{hejduk2019,
+  author    = {Hejduk, M. D. and Snow, D. E. and Newman, L. K.},
+  title     = {Satellite Conjunction Assessment Risk Analysis for ``Dilution Region'' Events: Issues and Operational Approaches},
   booktitle = {Space Traffic Management Conference},
-  year      = {2016}
+  address   = {Austin, TX},
+  year      = {2019}
+}
+
+@manual{ccsdsCdm,
+  author       = {{Consultative Committee for Space Data Systems}},
+  title        = {Conjunction Data Message ({CCSDS} 508.0-B-1), {Blue Book}, Issue 1},
+  year         = {2013}
+}
+
+@techreport{esaSerr2024,
+  author      = {{ESA Space Debris Office}},
+  title       = {{ESA}'s Annual Space Environment Report},
+  year        = {2024},
+  institution = {European Space Agency},
+  number      = {GEN-DB-LOG-00288-OPS-SD, Issue 8.0}
+}
+
+@article{boley2021,
+  author  = {Boley, Aaron C. and Byers, Michael},
+  title   = {Satellite mega-constellations create risks in {Low Earth Orbit}, the atmosphere and on {Earth}},
+  journal = {Scientific Reports},
+  volume  = {11},
+  pages   = {10642},
+  year    = {2021},
+  doi     = {10.1038/s41598-021-89909-7}
+}
+
+@article{currie1968,
+  author  = {Currie, L. A.},
+  title   = {Limits for qualitative detection and quantitative determination. {Application} to radiochemistry},
+  journal = {Analytical Chemistry},
+  volume  = {40},
+  number  = {3},
+  pages   = {586--593},
+  year    = {1968},
+  doi     = {10.1021/ac60259a007}
+}
+
+@article{tobin1958,
+  author  = {Tobin, J.},
+  title   = {Estimation of relationships for limited dependent variables},
+  journal = {Econometrica},
+  volume  = {26},
+  number  = {1},
+  pages   = {24--36},
+  year    = {1958},
+  doi     = {10.2307/1907382}
+}
+
+@article{cragg1971,
+  author  = {Cragg, J. G.},
+  title   = {Some statistical models for limited dependent variables with application to the demand for durable goods},
+  journal = {Econometrica},
+  volume  = {39},
+  number  = {5},
+  pages   = {829--844},
+  year    = {1971},
+  doi     = {10.2307/1909582}
+}
+
+@article{lambert1992,
+  author  = {Lambert, D.},
+  title   = {Zero-inflated {Poisson} regression, with an application to defects in manufacturing},
+  journal = {Technometrics},
+  volume  = {34},
+  number  = {1},
+  pages   = {1--14},
+  year    = {1992},
+  doi     = {10.2307/1269547}
+}
+
+@inproceedings{torgo2009,
+  author    = {Torgo, L. and Ribeiro, R.},
+  title     = {Precision and recall for regression},
+  booktitle = {Discovery Science (DS 2009)},
+  series    = {Lecture Notes in Computer Science},
+  volume    = {5808},
+  pages     = {332--346},
+  year      = {2009},
+  doi       = {10.1007/978-3-642-04747-3_26}
+}
+
+@article{elmachtoub2022,
+  author  = {Elmachtoub, A. N. and Grigas, P.},
+  title   = {Smart ``Predict, then Optimize''},
+  journal = {Management Science},
+  volume  = {68},
+  number  = {1},
+  pages   = {9--26},
+  year    = {2022},
+  doi     = {10.1287/mnsc.2020.3922}
 }
 
 @article{lei2018,
@@ -60,26 +167,24 @@
   doi     = {10.1080/01621459.2017.1307116}
 }
 
-@article{boley2021,
-  author  = {Boley, Aaron C. and Byers, Michael},
-  title   = {Satellite mega-constellations create risks in {Low Earth Orbit}, the atmosphere and on {Earth}},
-  journal = {Scientific Reports},
-  volume  = {11},
-  pages   = {10642},
+@inproceedings{bostrom2021,
+  author    = {Bostr{\"o}m, H. and Johansson, U. and L{\"o}fstr{\"o}m, T.},
+  title     = {Mondrian conformal predictive distributions},
+  booktitle = {Proceedings of the Tenth Symposium on Conformal and Probabilistic Prediction and Applications},
+  series    = {Proceedings of Machine Learning Research},
+  volume    = {152},
+  pages     = {24--38},
+  year      = {2021},
+  url       = {https://proceedings.mlr.press/v152/bostrom21a.html}
+}
+
+@article{barber2021,
+  author  = {Foygel Barber, R. and Cand{\`e}s, E. J. and Ramdas, A. and Tibshirani, R. J.},
+  title   = {The limits of distribution-free conditional predictive inference},
+  journal = {Information and Inference: A Journal of the IMA},
+  volume  = {10},
+  number  = {2},
+  pages   = {455--482},
   year    = {2021},
-  doi     = {10.1038/s41598-021-89909-7}
-}
-
-@techreport{esaSerr2024,
-  author      = {{ESA Space Debris Office}},
-  title       = {{ESA}'s Annual Space Environment Report},
-  year        = {2024},
-  institution = {European Space Agency},
-  number      = {GEN-DB-LOG-00288-OPS-SD}
-}
-
-@manual{ccsdsCdm,
-  author  = {{Consultative Committee for Space Data Systems}},
-  title   = {Conjunction Data Message ({CCSDS} 508.0-B-1)},
-  year    = {2013}
+  doi     = {10.1093/imaiai/iaaa017}
 }

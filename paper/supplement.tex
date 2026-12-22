@@ -6,15 +6,13 @@
 \input{audit_results}
 \input{round2_results}
 \setlength{\emergencystretch}{1em}
-\title{PRISM revision artifact guide}
+\title{Supplementary material: analyses, provenance, and artifact guide}
 \author{Arjun Vijay Prakash}
 \date{22 December 2026}
 \renewcommand{\thetable}{S\arabic{table}}
 \begin{document}
 \maketitle
-The original submission remains under submissions/fmts\_2026 and at commit 091d7c4, tagged fmts-2026-submitted.
-
-Methods, related work, archive semantics, and negative results are in the main paper. Review responses and the claim audit are in docs/FMTS\_REVIEW\_RESPONSE\_MATRIX.md; reproduction commands and verification results are in docs/FMTS\_VALIDATION.md. The configuration is experiments/fmts\_review.json.
+\begin{sloppypar}Methods, related work, archive semantics, and negative results are in the main paper. This supplement holds the full tables, the provenance that the main text leaves out (run identifiers, commit hashes, environments), and short descriptions of the seed-ensemble, platform, alert-layer, and temporal-proxy analyses, each of which has its own record in docs/. The claim-by-claim audit is in docs/FMTS\_REVIEW\_RESPONSE\_MATRIX.md; reproduction commands and verification results are in docs/FMTS\_VALIDATION.md. The configuration is experiments/fmts\_review.json. An earlier manuscript version and its frozen predictions are archived under submissions/fmts\_2026 and at commit 091d7c4.\end{sloppypar}
 
 The floor audit, selector test, and Windows refit comparison are in experiments/floor\_audit.json, selector.json, and refit\_windows.json. Selector settings are in selector\_config.json and its saved arrays in ml/artifacts/selector.
 
@@ -22,7 +20,7 @@ The directory ml/artifacts/fmts\_review contains five ESA redraw reports, offici
 
 Known clipping, structural atoms, and missing-update conventions are simulated assumptions, not asserted ESA semantics. Structural-atom and missing-update simulations are observationally identical by construction. Calendar ordering is tested in simulation, not inferred from randomized ESA IDs. No second empirical domain, foundation-model efficacy, latent collision probability, or manoeuvre benefit is claimed.
 
-\section*{Saved revision results}
+\section*{Saved results}
 Tables~\ref{tab:models} to~\ref{tab:sims} are rendered from the saved JSON reports by scripts/render\_audits.py. They add no fits, resamples, or tests. They complete the main text, which quotes selected values. Residual regression is omitted from the redraw and simulation tables only for space; its results are in the same files.
 
 Table~\ref{tab:models} gives point metrics with paired intervals. Stratum intervals resample within the stratum with seed 42. Table~\ref{tab:coverage} compares marginal and category sets and shows the review burden for every model under the same rule. Table~\ref{tab:redraws} reports the five overlapping redraws, whose intervals use the redraw's own seed. ``Ties'' counts the candidates, out of 70, whose validation challenge loss equals that of the selected policy; persistence is always among them. Table~\ref{tab:redrawsets} shows how category sets depend on a handful of high-risk calibration events. In every redraw the corrected rank equals the number of those events, so the radius is the largest calibration error.
@@ -160,7 +158,7 @@ In Tables~\ref{tab:selector} and~\ref{tab:selectorruns}, the constant blend, glo
 \section*{Linux refit of the frozen protocol}
 GitHub Actions run 51012691381 (workflow ``Linux refit'', manual dispatch, commit c0438af, 22 December 2026) built the digest-pinned research image and ran \texttt{scripts/refit\_compare.py} in it on the Zenodo archive, without \texttt{--require-identical}. The report records the command, and docs/FMTS\_VALIDATION.md quotes it. experiments/refit\_linux.json is the unmodified uploaded report (SHA-256 beginning 402b9a21). It uses seeds 42--46 and 1,000 paired draws, as the Windows report does. The job succeeded because the comparison ran to the end and wrote its report. The comparison grades each archive, and it graded all \RoundLinuxArchives{} as different, none as byte-identical or array-equal. Run 51012690577 (workflow ``research'', same commit) is a separate check. It verified the recorded hashes, linted, ran the tests, and replayed the workload, prevalence, and selector reports from the saved arrays, which were fitted on Windows. It passed. It refits nothing, so it neither supports nor contradicts the Linux result. The selector fit, the floor audit, and the exhibit model were not run on Linux.
 
-Both refits used inputs with identical SHA-256 hashes, CPython 3.14.0, and the same versions of NumPy, SciPy, scikit-learn, XGBoost, and every other package except the Linux-only nvidia-nccl-cu13 and pip. The fit source and configuration are identical after line-ending normalization, because the Windows checkout used CRLF. The CPU (Intel i7-14700K with 28 logical CPUs against AMD EPYC 9V74 with 4), the operating system, and those two packages differ together. There is one Linux run and nothing varies them one at a time, so the report supports no causal attribution, and whether Linux reproduces itself is untested.
+Both refits used inputs with identical SHA-256 hashes, CPython 3.14.0, and the same versions of NumPy, SciPy, scikit-learn, XGBoost, and every other package except the Linux-only nvidia-nccl-cu13 and pip. The fit source and configuration are identical after line-ending normalization, because the Windows checkout used CRLF. The CPU (Intel i7-14700K with 28 logical CPUs against AMD EPYC 9V74 with 4), the operating system, and those two packages differ together. There is one hosted Linux run and nothing in it varies them one at a time, so that report supports no causal attribution, and whether the hosted Linux run reproduces itself is untested. A later probe, described below, narrows the cause.
 
 Table~\ref{tab:linuxcounts} counts the comparison, recomputed by scripts/render\_round2.py from the per-archive records. Array names, shapes, and dtypes agree everywhere, and event identifiers, targets, and persistence forecasts are identical, so the differences are in fitted outputs. The validation search selected another policy in \RoundLinuxPolicy{} archives (\RoundLinuxEsaPolicy{} of \RoundLinuxEsaArchives{} ESA and \RoundLinuxSimPolicy{} of \RoundLinuxSimArchives{} simulation). A model's high-call set is the events it forecasts at or above $-6$. Checked per model, the sets agree in \RoundLinuxHighAgree{} of \RoundLinuxHighChecks{} cases, and all models of an archive agree in only \RoundLinuxHighAll{} archives.
 
@@ -205,5 +203,47 @@ The analysis varies two settings of one library on one machine. It names no caus
 \RoundSensRunTable
 \end{table}
 
-The author reports no funding and no conflicts. Codex assisted in research, coding, execution, artifacts, and writing. Claude Code assisted with rendering, testing, and describing the workload and prevalence audits, with the consistency pass that added Tables~\ref{tab:models} to~\ref{tab:sims}, with rendering, testing, and describing the floor audit and selector test, and with describing the Linux refit comparison and the fit-sensitivity analysis. Author approval, independent verification, and earlier AI-use history remain pending.
+\section*{Seed ensembles}
+docs/ENSEMBLE\_AUDIT.md and experiments/ensemble\_audit.json describe this exploratory analysis, designed after the official outcomes of the fit-sensitivity analysis were known. It calls the frozen fitting code once for each of the 20 seeds of the fit-sensitivity analysis, stores the calibrated floor probability and the conditional prediction of every seed, averages them over a subset of seeds, and applies the hurdle policy, either the recorded seed-42 policy or one reselected on validation labels with the frozen search. Subsets have 1, 5, 10 (200 random subsets each, generator seed 20260101), and 20 seeds, plus disjoint blocks of five and ten. The single-seed row reproduces the fit-sensitivity counts exactly. On the official events the reselected variant gives, for better, tied, and worse challenge loss: 2/7/11 for single seeds, 0/110/90 for five seeds, 0/101/99 for ten seeds, and 0/1/0 for all 20; the disjoint five-seed blocks give 0/1/3 and the ten-seed blocks 0/1/1. Outcomes are discrete: among five-seed subsets the only two are a tie (178 high calls) and $+0.000892$ (179). Every ensemble of five or more seeds selects threshold 0.95, full weight, and the guard. On the local test every ensemble ties. Random subsets overlap, so their counts are not independent, and everything is specific to the Windows stack. Commands: \texttt{scripts/ensemble\_audit.py fit} and \texttt{scripts/ensemble\_audit.py replay}.
+
+\section*{Platform determinism probe}
+docs/PLATFORM\_DETERMINISM.md and experiments/platform\_probe.json describe the probe. It compares the hosted Linux report, a Linux refit under WSL2 (Ubuntu 24.04) on the Windows machine's own Intel i7-14700K, and controlled refits of one ESA and one simulation run on both systems. Established on this hardware: inputs, targets, and persistence are identical; Windows XGBoost 3.4.0 histogram fits depend on the effective thread count, and the dependence disappears with row subsampling off; on Linux the ESA fit is identical at 1, 2, 4, and 8 threads and repeats exactly; input dtype, a one-ULP perturbation of 0.1\% of the float32 training inputs, and the OpenBLAS thread count do not change the Windows fit; and the ESA feature matrices hash differently on the two systems. Inferred and not verified: the row sampler splits rows into one chunk per thread and assumes one random draw per row, and the two C++ standard libraries may consume a different number of draws per Bernoulli sample. The MSVC and libstdc++ sources and the XGBoost 3.4.0 tag were not read. Which feature columns differ, and whether Linux and Windows agree with row subsampling off, are unknown. The opt-in tolerance mode of scripts/verify\_release.py (\texttt{--tolerance-refit}) compares a refit with the shipped archives under stated tolerances; on the WSL refit it exits 1, with 0 of 66 archives within $10^{-6}$ or 0.05 and decision policies graded 46 match, 6 near tie, and 13 flip. The hosted refit's archives were not uploaded, so it cannot be graded this way. The probe changed no model or setting. Making a cross-platform refit byte-reproducible would require changing the frozen protocol, which was not done.
+
+\section*{Alert-layer audit}
+docs/ALERT\_AUDIT.md and experiments/alert\_audit.json describe this audit of 34 alert rules and four review rules on the saved selector forecasts. In each ID rotation the rules are fitted on the selector and calibration blocks, whose labels the base models never saw, and scored on the test block. The decision rule, fixed in the configuration before any rule was scored, claims a gain only if the 95\% paired bootstrap interval (2,000 resamples stratified by rotation, seed 42) for decision cost per event minus persistence's lies below zero; the primary rule is a calibrated logistic with the cost threshold $1/21$. One change followed the first run: alerted events were first filled with the guarded forecast, which made the baseline's challenge loss 1.087 instead of persistence's 0.804, so the fill was changed to persistence. Alert sets, costs, and the verdict do not depend on the fill. With 66 high-risk test events, recall moves in steps of 1.5 points. The official-set rows reuse the redraw's guard-validation set and have no intervals. Secondary contrasts are not adjusted for multiplicity.
+
+\section*{Temporal proxy}
+docs/TEMPORAL\_PROXY.md and experiments/temporal\_proxy.json describe 15 runs on a 60/20/20 event split: five random references (seeds 42--46), forward and reverse event-ID cuts, both directions of an F3M cut, lead-time designs fitted on pre-cutoff rows at four (primary, fixed in the configuration before fitting), three, and five days, and the matching same-task controls. The lead-time rows are built only from messages at or before the two-day cutoff, and a test changes every field after the cutoff and checks that the fitted rows do not move. Intervals use 1,000 paired resamples of test events (seed 42) and condition on each fit. The event-ID and F3M orderings are not chronological, and the lead-time clock is real only within an event, so leakage across events in calendar time is not controlled.
+
+\section*{Analyses run on these labels}
+Table~\ref{inv:analyses} lists every analysis reported in the main text, grouped roughly in the order it was added. Each was specified after the outcomes it reuses had been examined, so none is confirmatory. Secondary contrasts are not adjusted for multiplicity, and the number of contrasts across analyses was not tallied.
+
+\begin{table}[htbp]
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\caption{Analyses on the ESA labels. Every one was specified after labels it uses had been examined. Pre-set decision rules are stated in the main text where they exist (Sections on the selector and the alert layers) and in the cited records.}
+\label{inv:analyses}
+\begin{tabular}{lll}\hline
+Analysis & Record & Role\\\hline
+Remedy grid and category sets, seed-42 split & ml/artifacts/fmts\_review & recorded fit, illustrative\\
+Five overlapping redraws (seeds 42--46) & ml/artifacts/fmts\_review & sensitivity\\
+Official transfer & ml/artifacts/fmts\_review & descriptive\\
+Simulation (60 runs) & ml/artifacts/fmts\_review & mechanism illustration\\
+Workload and prevalence audits & review\_budget.json, atom\_shift.json & exploratory\\
+Floor audit & floor\_audit.json & exploratory, descriptive\\
+Selector test on ID and flux blocks & selector.json & secondary negative result\\
+Windows and Linux refits & refit\_windows.json, refit\_linux.json & reproducibility check\\
+XGBoost seed and thread sensitivity & fit\_sensitivity.json & exploratory\\
+Seed ensembles & ensemble\_audit.json & exploratory\\
+Platform determinism probe & platform\_probe.json & diagnosis\\
+Alert-layer audit & alert\_audit.json & exploratory\\
+Temporal proxy & temporal\_proxy.json & exploratory\\\hline
+\end{tabular}
+\end{table}
+
+\section*{Provenance}
+\begin{sloppypar}PRISM code is MIT licensed at \url{https://github.com/ArjunCodess/PRISM}. The benchmark analyses were merged into the public main branch on 2 October 2026 (commit 19f3a4f). The workload and prevalence audits, release checks, and offline replay followed on 21 December 2026 (commit 0f09786). The floor audit, selector test, refit comparison, and Tables~S8--S12 were added on 22 December 2026. The seed-ensemble, platform, alert-layer, and temporal-proxy records were added on 22 December 2026 on top of commit 4910f23 and were not committed when this supplement was built. Rerunning the floor audit and the selector report on 22 December 2026 reproduced both files byte for byte. The Windows refits reproduced every archive first under the original NumPy pin and then under NumPy \RoundRefitNumpy{}. Simulation uses MIT-licensed code.\end{sloppypar}
+
+
+The author reports no funding and no conflicts. Codex assisted in research, coding, execution, artifacts, and writing. Claude Code assisted with rendering, testing, and describing the workload and prevalence audits, with the consistency pass that added Tables~\ref{tab:models} to~\ref{tab:sims}, with rendering, testing, and describing the floor audit and selector test, with describing the Linux refit comparison and the fit-sensitivity analysis, and with the seed-ensemble, platform, alert-layer, and temporal-proxy records and the restructuring of the main text, the four-page version, and this supplement in which they are described. Author approval, independent verification, and earlier AI-use history remain pending.
 \end{document}
