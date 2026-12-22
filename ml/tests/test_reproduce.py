@@ -10,7 +10,16 @@ ROOT = Path(__file__).resolve().parents[2]
 
 
 @pytest.mark.parametrize(
-    "scenario", ["match", "verify_failure", "mismatch", "analysis_failure", "selector_mismatch"]
+    "scenario",
+    [
+        "match",
+        "verify_failure",
+        "mismatch",
+        "analysis_failure",
+        "selector_mismatch",
+        "alert_failure",
+        "ensemble_mismatch",
+    ],
 )
 def test_replay_cli(tmp_path, scenario):
     for directory in ("scripts", "ml/src", "experiments"):
@@ -52,17 +61,44 @@ def test_replay_cli(tmp_path, scenario):
             encoding="utf-8",
         )
 
+    ensemble_report = tmp_path / "experiments/ensemble_audit.json"
+    shipped[ensemble_report] = b'{"ensemble": 1}\n'
+    ensemble_report.write_bytes(shipped[ensemble_report])
+    replayed = b'{"ensemble": 2}\n' if scenario == "ensemble_mismatch" else b'{"ensemble": 1}\n'
+    (tmp_path / "scripts/alert_audit.py").write_text(
+        f"import sys\nassert sys.argv[1:] == ['--check']\n"
+        f"raise SystemExit({3 if scenario == 'alert_failure' else 0})\n",
+        encoding="utf-8",
+    )
+    (tmp_path / "scripts/ensemble_audit.py").write_text(
+        "import sys\nfrom pathlib import Path\n"
+        "assert sys.argv[1:-1] == ['replay', '--report']\n"
+        "assert Path(sys.argv[-1]).resolve().parent != Path('experiments').resolve()\n"
+        f"Path(sys.argv[-1]).write_bytes({replayed!r})\n",
+        encoding="utf-8",
+    )
+
     result = subprocess.run(
         [sys.executable, str(script)], cwd=tmp_path / "scripts", capture_output=True, text=True
     )
 
     assert result.returncode == (0 if scenario == "match" else 1)
+    assert ("replay matched: experiments/ensemble_audit.json" in result.stdout) == (
+        scenario not in ("verify_failure", "ensemble_mismatch")
+    )
+    assert ("replay matched: experiments/alert_audit.json" in result.stdout) == (
+        scenario not in ("verify_failure", "alert_failure")
+    )
+    if scenario == "alert_failure":
+        assert "alert audit check exited with status 3" in result.stderr
+    if scenario == "ensemble_mismatch":
+        assert "experiments/ensemble_audit.json differs from its replay" in result.stderr
     assert result.stdout.splitlines()[0] == "verified first"
     assert ("replay matched: experiments/review_budget.json" in result.stdout) == (
         scenario != "verify_failure"
     )
     assert ("replay matched: experiments/atom_shift.json" in result.stdout) == (
-        scenario in ("match", "selector_mismatch")
+        scenario in ("match", "selector_mismatch", "alert_failure", "ensemble_mismatch")
     )
     assert ("replay matched: experiments/selector.json" in result.stdout) == (
         scenario not in ("verify_failure", "selector_mismatch")

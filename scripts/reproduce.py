@@ -1,4 +1,10 @@
-"""Verify the release and replay the ESA analyses and selector from saved predictions."""
+"""Verify the release and replay the ESA analyses, selector and round 3 audits offline.
+
+The round 3 alert and ensemble audits are replayed from their saved arrays
+(``ml/artifacts/selector`` and ``ml/artifacts/ensemble``) and must reproduce the shipped
+files byte for byte. Both were checked on the pinned Windows stack; whether they also
+reproduce byte for byte on Linux is first tested by the hosted research workflow.
+"""
 
 from __future__ import annotations
 
@@ -17,6 +23,11 @@ REPLAYS = (
     # The selector rounds its report to ten decimal places before serialization.
     ("selector", 0.0, ("--config", "experiments/selector_config.json", "--stage", "report")),
 )
+# Round 3 audits. ``alert_audit.py --check`` rebuilds its report and tables in memory and fails
+# on any byte difference; the ensemble replay writes a report that is compared byte for byte.
+ALERT_CHECK = ("scripts/alert_audit.py", "--check")
+ENSEMBLE_REPLAY = ("scripts/ensemble_audit.py", "replay", "--report")
+ENSEMBLE_REPORT = "experiments/ensemble_audit.json"
 
 
 def first_difference(
@@ -82,6 +93,29 @@ def main() -> int:
                 failed = True
             else:
                 print(f"replay matched: {report}", flush=True)
+
+        alert = subprocess.run([sys.executable, "-B", *ALERT_CHECK], cwd=ROOT, check=False)
+        if alert.returncode:
+            print(f"FAIL: alert audit check exited with status {alert.returncode}", file=sys.stderr)
+            failed = True
+        else:
+            print("replay matched: experiments/alert_audit.json and its tables", flush=True)
+
+        output = Path(directory) / "ensemble_audit.json"
+        ensemble = subprocess.run(
+            [sys.executable, "-B", *ENSEMBLE_REPLAY, str(output)],
+            cwd=ROOT,
+            check=False,
+            stdout=subprocess.DEVNULL,
+        )
+        if ensemble.returncode:
+            print(f"FAIL: ensemble replay exited with {ensemble.returncode}", file=sys.stderr)
+            failed = True
+        elif not output.is_file() or output.read_bytes() != (ROOT / ENSEMBLE_REPORT).read_bytes():
+            print(f"FAIL: {ENSEMBLE_REPORT} differs from its replay", file=sys.stderr)
+            failed = True
+        else:
+            print(f"replay matched: {ENSEMBLE_REPORT}", flush=True)
     if not failed:
         print(
             "Floor audit hash and refit reports checked offline. Reruns require raw inputs.",
