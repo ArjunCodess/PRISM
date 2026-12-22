@@ -1,11 +1,16 @@
 """Render the floor audit, selector and refit reports as LaTeX macros, tables and two figures.
 
-Reads experiments/floor_audit.json, experiments/selector.json and experiments/refit_windows.json.
+Reads experiments/floor_audit.json, selector.json, refit_windows.json, refit_linux.json and
+fit_sensitivity.json.
 Nothing is refitted, resampled or drawn at random here, so equal inputs give equal outputs. The
 digest covers only the parts that are rendered, so refreshed run metadata does not change it.
+The Linux counts are recomputed from the per-archive records and checked against the report's
+totals. They describe the frozen FMTS refit only, not the selector fit or the offline replay.
+The sensitivity counts are recomputed from the per-run records in the same way.
 """
 
 import argparse
+from collections import Counter
 from pathlib import Path
 
 import matplotlib
@@ -16,6 +21,8 @@ from render_audits import GRID, INK, MUTED, ROOT, STYLE, digest, load, number, p
 FLOOR = ROOT / "experiments/floor_audit.json"
 SELECTOR = ROOT / "experiments/selector.json"
 REFIT = ROOT / "experiments/refit_windows.json"
+LINUX = ROOT / "experiments/refit_linux.json"
+SENSITIVITY = ROOT / "experiments/fit_sensitivity.json"
 TEX = ROOT / "paper/round2_results.tex"
 FLOOR_FIGURE = ROOT / "docs/figures/round2-floor.png"
 SELECTOR_FIGURE = ROOT / "docs/figures/round2-selector.png"
@@ -54,6 +61,13 @@ ABLATIONS = {
 FLUX = {"low_to_high": "F10 low to high", "high_to_low": "F10 high to low"}
 METRICS = ("mae", "atom_mae", "non_atom_mae")
 BLUE, ORANGE = "#257de0", "#f47230"
+DATASETS = {"esa": "ESA", "sim": "Simulation"}
+OFFICIAL = "esa_seed42_official_predictions.npz"
+HURDLE = "/models/decision_hurdle"
+SEED_GROUPS = {"seeds_42_51": "Seeds 42--51", "seeds_1042_1051": "Seeds 1042--1051"}
+THREADS = "threads_seed42"
+# Seeds the text discusses beside the reviewer-probed ones: the other fit below persistence.
+SELECTED_SEEDS = (47, 1042, 1043, 1044)
 
 
 def pick(source, names):
@@ -196,6 +210,165 @@ def refit_inputs(report):
     return {**pick(report, names), "numpy": report["packages"]["numpy"]}
 
 
+def refit_counts(archives):
+    """Counts recomputed from the per-archive records, not copied from the report's totals."""
+    records = list(archives.values())
+    checks = [ok for record in records for ok in record["high_calls_match_by_model"].values()]
+    return {
+        "archives": len(records),
+        "levels": dict(Counter(record["level"] for record in records)),
+        "arrays": sum(record["array_count"] for record in records),
+        "different_arrays": sum(len(record["array_differences"]) for record in records),
+        "policy_changed": sum(not record["selected_policy_matches"] for record in records),
+        "high_checks": len(checks),
+        "high_agree": sum(checks),
+        "high_all": sum(all(record["high_calls_match_by_model"].values()) for record in records),
+    }
+
+
+def change(record, path):
+    """Shipped and Linux value of one metric that moved. A KeyError means it did not move."""
+    entry = record["metric_changes"][path]
+    return entry["reference"], entry["refit"]
+
+
+def esa_row(name, record):
+    seed, split = name.removeprefix("esa_seed").removesuffix("_predictions.npz").split("_")
+    calls = record["high_calls_match_by_model"]
+    return {
+        "seed": int(seed),
+        "official": split == "official",
+        "arrays": record["array_count"],
+        "different_arrays": len(record["array_differences"]),
+        "policy_same": record["selected_policy_matches"],
+        "high_agree": sum(calls.values()),
+        "models": len(calls),
+        "nonfloor": change(record, f"{HURDLE}/nonfloor_mae"),
+    }
+
+
+def linux_inputs(report):
+    """Counts and the few ESA quantities the text quotes, all from the Linux comparison."""
+    archives = report["archives"]
+    groups = {
+        key: {name: record for name, record in archives.items() if name.startswith(f"{key}_")}
+        for key in DATASETS
+    }
+    if sum(map(len, groups.values())) != len(archives):
+        raise ValueError("an archive belongs to neither dataset")
+    counts = {"all": refit_counts(archives)} | {k: refit_counts(g) for k, g in groups.items()}
+    total = counts["all"]
+    reported = (report["compared_archives"], report["compared_arrays"], report["levels"])
+    if (total["archives"], total["arrays"], total["levels"]) != reported:
+        raise ValueError("the report's totals do not follow from its archives")
+    official = archives[OFFICIAL]
+    rows = sorted(
+        (esa_row(name, record) for name, record in groups["esa"].items()),
+        key=lambda row: (row["seed"], row["official"]),
+    )
+    return {
+        "counts": counts,
+        "esa": rows,
+        "official": {
+            "nonfloor": change(official, f"{HURDLE}/nonfloor_mae"),
+            "loss": change(official, f"{HURDLE}/esa_loss"),
+            "false": change(official, f"{HURDLE}/fp"),
+            "direct_hits": change(official, "/models/direct/tp"),
+            "tail": change(official, "/intervals/direct/coverage/high/mondrian/coverage"),
+            "marginal": change(official, "/intervals/direct/coverage/high/marginal/coverage"),
+        },
+    }
+
+
+def loss_relation(run, split="official"):
+    """Challenge loss of the guarded hurdle against persistence. None means no true high call."""
+    row = run["splits"][split]
+    loss, base = row["decision_hurdle"]["esa_loss"], row["persistence"]["esa_loss"]
+    if loss is None or loss > base:
+        return "worse"
+    return "better" if loss < base else "tie"
+
+
+def sensitivity_group(runs, baseline):
+    """Counts for one group of fits, recomputed from the per-run records."""
+    official = Counter(loss_relation(run) for run in runs)
+    losses = [run["splits"]["official"]["decision_hurdle"]["esa_loss"] for run in runs]
+    diff = {
+        (split, key): [
+            run["splits"][split]["decision_hurdle_minus_persistence"][key] for run in runs
+        ]
+        for split in ("test", "official")
+        for key in ("mae", "nonfloor_mae")
+    }
+    return {
+        "runs": len(runs),
+        "policy_differs": sum(
+            run["selected_policy"] != baseline["selected_policy"] for run in runs
+        ),
+        "flipped": sum(
+            run["official_decision_hurdle_high_call_flips_vs_baseline"] > 0 for run in runs
+        ),
+        "test": dict(Counter(loss_relation(run, "test") for run in runs)),
+        "official": {name: official.get(name, 0) for name in ("tie", "worse", "better")},
+        "loss_range": (min(losses), max(losses)),
+        "mae_lower": {s: sum(v < 0 for v in diff[s, "mae"]) for s in ("test", "official")},
+        "nonfloor_lower": {
+            s: sum(v < 0 for v in diff[s, "nonfloor_mae"]) for s in ("test", "official")
+        },
+        "nonfloor_worse_seeds": {
+            s: [run["xgboost_seed"] for run, v in zip(runs, diff[s, "nonfloor_mae"]) if v >= 0]
+            for s in ("test", "official")
+        },
+    }
+
+
+def sensitivity_row(label, run):
+    official = run["splits"]["official"]
+    policy, change = run["selected_policy"], official["decision_hurdle_minus_persistence"]
+    return {
+        "label": label,
+        "threshold": policy["hurdle_threshold"],
+        "blend": policy["blend_weight"],
+        "flipped": run["official_decision_hurdle_high_call_flips_vs_baseline"],
+        "false": official["decision_hurdle"]["fp"],
+        "loss": official["decision_hurdle"]["esa_loss"],
+        "mae": change["mae"],
+        "nonfloor": change["nonfloor_mae"],
+    }
+
+
+def sensitivity_inputs(report):
+    """Counts of the XGBoost seed and thread sensitivity, recomputed from the per-run records."""
+    runs = report["runs"]
+    (baseline,) = [run for run in runs if run["is_baseline"]]
+    seeds = {name: [r for r in runs if r["group"] == name] for name in SEED_GROUPS}
+    threads = [run for run in runs if run["group"] == THREADS]
+    if len(runs) != sum(map(len, seeds.values())) + len(threads):
+        raise ValueError("a run belongs to no group")
+    if any(run["n_jobs"] != 4 for group in seeds.values() for run in group):
+        raise ValueError("the seed groups must keep the baseline thread count")
+    groups = {name: sensitivity_group(group, baseline) for name, group in seeds.items()}
+    groups[THREADS] = sensitivity_group(threads, baseline)
+    for name, group in seeds.items():
+        reported = report["summary"][name]["official"]
+        counts = groups[name]["official"]
+        if (
+            reported["runs_equal_to_persistence_loss"],
+            reported["runs_above_persistence_loss"],
+            reported["runs_below_persistence_loss"],
+        ) != (counts["tie"], counts["worse"], counts["better"]):
+            raise ValueError("the report's summary does not follow from its runs")
+    pooled = sensitivity_group([run for group in seeds.values() for run in group], baseline)
+    by_seed = {run["xgboost_seed"]: run for group in seeds.values() for run in group}
+    selected = [sensitivity_row(f"Seed {seed}", by_seed[seed]) for seed in SELECTED_SEEDS]
+    selected.append(sensitivity_row("Seed 42, 4 threads (recorded)", baseline))
+    selected += [
+        sensitivity_row(f"Seed 42, {run['n_jobs']} thread{'s' * (run['n_jobs'] > 1)}", run)
+        for run in threads
+    ]
+    return {"pooled": pooled, "groups": groups, "selected": selected}
+
+
 def signed(value, digits=3):
     text = f"{value:+.{digits}f}"
     return text[1:] if float(text) == 0 else text
@@ -259,13 +432,19 @@ def floor_macros(floor):
         "TopUpper": number(top["extreme_quantiles"]["0.999"]),
         **{
             f"Closer{name}": f"{raw['closer'][key]['count']:,}"
-            for name, key in (("", "all_messages"), ("Final", "final_message_per_event"),
-                              ("Random", "random_message_per_event"))
+            for name, key in (
+                ("", "all_messages"),
+                ("Final", "final_message_per_event"),
+                ("Random", "random_message_per_event"),
+            )
         },
         **{
             f"Closer{name}Of": f"{raw['closer'][key]['of']:,}"
-            for name, key in (("", "all_messages"), ("Final", "final_message_per_event"),
-                              ("Random", "random_message_per_event"))
+            for name, key in (
+                ("", "all_messages"),
+                ("Final", "final_message_per_event"),
+                ("Random", "random_message_per_event"),
+            )
         },
         "JustAbove": raw["just_above"]["of"],
         "JustAboveAtoms": raw["just_above"]["count"],
@@ -392,13 +571,66 @@ def selector_macros(selector):
     return values
 
 
-def macros(floor, selector, refit):
+def linux_macros(linux):
+    counts, official = linux["counts"], linux["official"]
+    total, esa, sim = counts["all"], counts["esa"], counts["sim"]
+    redraw = next(row for row in linux["esa"] if row["seed"] == 44)
+    return {
+        "LinuxArchives": total["archives"],
+        "LinuxArrays": f"{total['arrays']:,}",
+        "LinuxArraysDiffer": f"{total['different_arrays']:,}",
+        "LinuxPolicy": total["policy_changed"],
+        "LinuxHighAgree": total["high_agree"],
+        "LinuxHighChecks": total["high_checks"],
+        "LinuxHighAll": total["high_all"],
+        "LinuxEsaArchives": esa["archives"],
+        "LinuxEsaPolicy": esa["policy_changed"],
+        "LinuxSimArchives": sim["archives"],
+        "LinuxSimPolicy": sim["policy_changed"],
+        "LinuxShippedNonfloor": number(official["nonfloor"][0]),
+        "LinuxNonfloor": number(official["nonfloor"][1]),
+        "LinuxShippedLoss": number(official["loss"][0]),
+        "LinuxLoss": number(official["loss"][1]),
+        "LinuxShippedFalse": official["false"][0],
+        "LinuxFalse": official["false"][1],
+        "LinuxShippedTail": percent(official["tail"][0]),
+        "LinuxTail": percent(official["tail"][1]),
+        "LinuxShippedMarginal": percent(official["marginal"][0]),
+        "LinuxMarginal": percent(official["marginal"][1]),
+        "LinuxRedrawShipped": number(redraw["nonfloor"][0]),
+        "LinuxRedrawNonfloor": number(redraw["nonfloor"][1]),
+    }
+
+
+def sensitivity_macros(sensitivity):
+    pooled = sensitivity["pooled"]
+    low, high = pooled["loss_range"]
+    (worst,) = pooled["nonfloor_worse_seeds"]["official"]
+    row = next(r for r in sensitivity["selected"] if r["label"] == f"Seed {worst}")
+    return {
+        "SensFits": pooled["runs"],
+        "SensTie": pooled["official"]["tie"],
+        "SensWorse": pooled["official"]["worse"],
+        "SensBetter": pooled["official"]["better"],
+        "SensTestTie": pooled["test"]["tie"],
+        "SensMaeLower": pooled["mae_lower"]["official"],
+        "SensPolicy": pooled["policy_differs"],
+        "SensLossLow": number(low),
+        "SensLossHigh": number(high),
+        "SensWorstSeed": worst,
+        "SensWorstNonfloor": signed(row["nonfloor"]),
+    }
+
+
+def macros(floor, selector, refit, linux, sensitivity):
     values = {
         **floor_macros(floor),
         **selector_macros(selector),
         "RefitArchives": refit["levels"]["byte-identical"],
         "RefitArrays": f"{refit['compared_arrays']:,}",
         "RefitNumpy": refit["numpy"],
+        **linux_macros(linux),
+        **sensitivity_macros(sensitivity),
     }
     return [rf"\newcommand{{\Round{name}}}{{{value}}}" for name, value in values.items()]
 
@@ -556,16 +788,112 @@ def ablation_table(selector):
     return [*lines, r"\hline\end{tabular}}"]
 
 
-def render_tex(floor, selector, refit):
+def linux_count_table(linux):
+    lines = [
+        r"\newcommand{\RoundLinuxCountTable}{%",
+        r"\begin{tabular}{lrrrrrr}\hline",
+        r" & & & & & \multicolumn{2}{c}{Same high-call set}\\",
+        r"Set & Archives & Arrays & Arrays differing & Policy changed & Model checks"
+        r" & Archives, all models\\\hline",
+    ]
+    for key, label in {"all": "All", **DATASETS}.items():
+        row = linux["counts"][key]
+        cells = [
+            label,
+            str(row["archives"]),
+            f"{row['arrays']:,}",
+            f"{row['different_arrays']:,}",
+            str(row["policy_changed"]),
+            f"{row['high_agree']}/{row['high_checks']}",
+            str(row["high_all"]),
+        ]
+        lines.append(" & ".join(cells) + r"\\")
+    return [*lines, r"\hline\end{tabular}}"]
+
+
+def linux_esa_table(linux):
+    lines = [
+        r"\newcommand{\RoundLinuxEsaTable}{%",
+        r"\begin{tabular}{llrcrrr}\hline",
+        r" & & & & & \multicolumn{2}{c}{Guarded non-floor MAE}\\",
+        r"Seed & Split & Arrays differing & Same policy & Same high calls"
+        r" & Shipped & Linux\\\hline",
+    ]
+    for row in linux["esa"]:
+        cells = [
+            str(row["seed"]),
+            "official" if row["official"] else "local test",
+            f"{row['different_arrays']}/{row['arrays']}",
+            "yes" if row["policy_same"] else "no",
+            f"{row['high_agree']}/{row['models']}",
+            *(number(value) for value in row["nonfloor"]),
+        ]
+        lines.append(" & ".join(cells) + r"\\")
+    return [*lines, r"\hline\end{tabular}}"]
+
+
+def sensitivity_group_table(sensitivity):
+    lines = [
+        r"\newcommand{\RoundSensGroupTable}{%",
+        r"\begin{tabular}{lrrrrrrrr}\hline",
+        r" & & & \multicolumn{3}{c}{Official loss against persistence} &"
+        r" & \multicolumn{2}{c}{Lower than persistence}\\",
+        r"Fits & Runs & Policy differs & Tie & Worse & Better & Range & MAE & Non-floor\\\hline",
+    ]
+    names = {**SEED_GROUPS, THREADS: "Seed 42, 1 and 2 threads"}
+    for key, label in names.items():
+        group = sensitivity["groups"][key]
+        low, high = group["loss_range"]
+        cells = [
+            label,
+            str(group["runs"]),
+            str(group["policy_differs"]),
+            *(str(group["official"][name]) for name in ("tie", "worse", "better")),
+            f"{number(low)}--{number(high)}",
+            f"{group['mae_lower']['official']}/{group['runs']}",
+            f"{group['nonfloor_lower']['official']}/{group['runs']}",
+        ]
+        lines.append(" & ".join(cells) + r"\\")
+    return [*lines, r"\hline\end{tabular}}"]
+
+
+def sensitivity_run_table(sensitivity):
+    lines = [
+        r"\newcommand{\RoundSensRunTable}{%",
+        r"\begin{tabular}{lrrrrrrr}\hline",
+        r" & \multicolumn{2}{c}{Selected} & & & & \multicolumn{2}{c}{Minus persistence}\\",
+        r"Fit & Threshold & Blend & High calls flipped & False high calls & Loss & MAE"
+        r" & Non-floor\\\hline",
+    ]
+    for row in sensitivity["selected"]:
+        cells = [
+            row["label"],
+            f"{row['threshold']:g}",
+            f"{row['blend']:g}",
+            str(row["flipped"]),
+            str(row["false"]),
+            number(row["loss"]),
+            signed(row["mae"]),
+            signed(row["nonfloor"]),
+        ]
+        lines.append(" & ".join(cells) + r"\\")
+    return [*lines, r"\hline\end{tabular}}"]
+
+
+def render_tex(floor, selector, refit, linux, sensitivity):
     lines = [
         "% Generated by scripts/render_round2.py; do not hand-edit.",
-        f"% Input digest: {digest(floor, selector, refit)}",
-        *macros(floor, selector, refit),
+        f"% Input digest: {digest(floor, selector, refit, linux, sensitivity)}",
+        *macros(floor, selector, refit, linux, sensitivity),
         *floor_table(floor),
         *error_table(floor),
         *policy_table(selector),
         *run_table(selector),
         *ablation_table(selector),
+        *linux_count_table(linux),
+        *linux_esa_table(linux),
+        *sensitivity_group_table(sensitivity),
+        *sensitivity_run_table(sensitivity),
     ]
     return "\n".join(lines) + "\n"
 
@@ -747,13 +1075,21 @@ def main(argv=None):
     parser.add_argument("--floor", type=Path, default=FLOOR)
     parser.add_argument("--selector", type=Path, default=SELECTOR)
     parser.add_argument("--refit", type=Path, default=REFIT)
+    parser.add_argument("--linux", type=Path, default=LINUX)
+    parser.add_argument("--sensitivity", type=Path, default=SENSITIVITY)
     parser.add_argument("--tex", type=Path, default=TEX)
     parser.add_argument("--floor-figure", type=Path, default=FLOOR_FIGURE)
     parser.add_argument("--selector-figure", type=Path, default=SELECTOR_FIGURE)
     args = parser.parse_args(argv)
     floor = floor_inputs(load(args.floor))
     selector = selector_inputs(load(args.selector))
-    text = render_tex(floor, selector, refit_inputs(load(args.refit)))
+    text = render_tex(
+        floor,
+        selector,
+        refit_inputs(load(args.refit)),
+        linux_inputs(load(args.linux)),
+        sensitivity_inputs(load(args.sensitivity)),
+    )
     args.tex.write_text(text, encoding="utf-8", newline="\n")
     save_figure(args.floor_figure, floor, draw_step, draw_error, (1.25, 1))
     save_figure(args.selector_figure, selector, draw_contrasts, draw_tradeoff, (1, 1.15))
