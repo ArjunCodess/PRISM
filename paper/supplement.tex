@@ -111,7 +111,7 @@ python scripts/refit_compare.py --zenodo-zip data/raw/zenodo_4463683.zip \
     --require-identical --report experiments/refit_windows.json
 python scripts/render_round2.py
 \end{verbatim}
-The floor audit, the fit stage, and the refit need the raw data. The other two commands use saved files. Block fits, resampling, shuffling, and the random message per event use seed 42; the redraws use seeds 42--46. The recorded runs used CPython 3.14.0 and NumPy \RoundRefitNumpy{} on Windows, with OPENBLAS\_NUM\_THREADS=1 for both selector stages. TODO, not run: the Linux refit.
+The floor audit, the fit stage, and the refit need the raw data. The other two commands use saved files. Block fits, resampling, shuffling, and the random message per event use seed 42; the redraws use seeds 42--46. The recorded runs used CPython 3.14.0 and NumPy \RoundRefitNumpy{} on Windows, with OPENBLAS\_NUM\_THREADS=1 for both selector stages. The Linux refit is described below.
 
 Table~\ref{tab:floor} counts messages on either side of $-30$. ``Raw, not matched'' drops raw rows that match one training row uniquely on four message features. It can still hold training rows, and some of its events are incomplete. The last two columns are the share of all messages with implied risk above $-29.9$, first in the whole set and then in the scaling band that holds the atom. They describe how often a sentinel would be flagged if it ignored geometry, or ignored everything except that band. They are assumption scenarios, not bounds and not confidence limits. The band share is nearly circular: the band is defined by the atom, \RoundBandAtomShare{}\% of its messages are atoms, and every detection in it comes from the other messages. The main text adds a scenario under a different assumption, in which atoms have the reconstruction errors of the band's non-atom messages. Table~\ref{tab:floorerror} gives reconstruction error by scaling band for three estimates. The finite-body term assumes that log density varies linearly over the combined body. The geometry estimate does not use the maximum-risk fields and has the largest errors.
 
@@ -157,5 +157,53 @@ In Tables~\ref{tab:selector} and~\ref{tab:selectorruns}, the constant blend, glo
 \RoundAblationTable
 \end{table}
 
-The author reports no funding and no conflicts. Codex assisted in research, coding, execution, artifacts, and writing. Claude Code assisted with rendering, testing, and describing the workload and prevalence audits, with the consistency pass that added Tables~\ref{tab:models} to~\ref{tab:sims}, and with rendering, testing, and describing the floor audit and selector test. Author approval, independent verification, and earlier AI-use history remain pending.
+\section*{Linux refit of the frozen protocol}
+GitHub Actions run 51012691381 (workflow ``Linux refit'', manual dispatch, commit c0438af, 22 December 2026) built the digest-pinned research image and ran \texttt{scripts/refit\_compare.py} in it on the Zenodo archive, without \texttt{--require-identical}. The report records the command, and docs/FMTS\_VALIDATION.md quotes it. experiments/refit\_linux.json is the unmodified uploaded report (SHA-256 beginning 402b9a21). It uses seeds 42--46 and 1,000 paired draws, as the Windows report does. The job succeeded because the comparison ran to the end and wrote its report. The comparison grades each archive, and it graded all \RoundLinuxArchives{} as different, none as byte-identical or array-equal. Run 51012690577 (workflow ``research'', same commit) is a separate check. It verified the recorded hashes, linted, ran the tests, and replayed the workload, prevalence, and selector reports from the saved arrays, which were fitted on Windows. It passed. It refits nothing, so it neither supports nor contradicts the Linux result. The selector fit, the floor audit, and the exhibit model were not run on Linux.
+
+Both refits used inputs with identical SHA-256 hashes, CPython 3.14.0, and the same versions of NumPy, SciPy, scikit-learn, XGBoost, and every other package except the Linux-only nvidia-nccl-cu13 and pip. The fit source and configuration are identical after line-ending normalization, because the Windows checkout used CRLF. The CPU (Intel i7-14700K with 28 logical CPUs against AMD EPYC 9V74 with 4), the operating system, and those two packages differ together. There is one Linux run and nothing varies them one at a time, so the report supports no causal attribution, and whether Linux reproduces itself is untested.
+
+Table~\ref{tab:linuxcounts} counts the comparison, recomputed by scripts/render\_round2.py from the per-archive records. Array names, shapes, and dtypes agree everywhere, and event identifiers, targets, and persistence forecasts are identical, so the differences are in fitted outputs. The validation search selected another policy in \RoundLinuxPolicy{} archives (\RoundLinuxEsaPolicy{} of \RoundLinuxEsaArchives{} ESA and \RoundLinuxSimPolicy{} of \RoundLinuxSimArchives{} simulation). A model's high-call set is the events it forecasts at or above $-6$. Checked per model, the sets agree in \RoundLinuxHighAgree{} of \RoundLinuxHighChecks{} cases, and all models of an archive agree in only \RoundLinuxHighAll{} archives.
+
+For ESA (Table~\ref{tab:linuxesa}), the guarded hurdle on the official events has non-floor MAE \RoundLinuxNonfloor{} against \RoundLinuxShippedNonfloor{} shipped. Its false high calls rise from \RoundLinuxShippedFalse{} to \RoundLinuxFalse{} with the same true high calls, so its challenge loss rises from \RoundLinuxShippedLoss{} to \RoundLinuxLoss{}. Persistence stays at \RoundLinuxShippedLoss{}, so the shipped tie is gone. Direct regression's one true high call is lost, and its coverage of official high-risk events changes from \RoundLinuxShippedMarginal{}\% to \RoundLinuxMarginal{}\% with marginal sets and from \RoundLinuxShippedTail{}\% to \RoundLinuxTail{}\% with category sets. In redraw 44 the Linux search selected another policy, and the guarded hurdle's non-floor MAE is \RoundLinuxRedrawNonfloor{} against \RoundLinuxRedrawShipped{}. In no Linux ESA archive is the guarded hurdle's challenge loss below persistence's. Statements about which policy a redraw selected, and about exact ties, describe the shipped archives. Each Linux archive is one fit, not independent evidence, and rankings were not compared across platforms beyond these quantities.
+
+\begin{table}[p]
+\centering\scriptsize
+\setlength{\tabcolsep}{3.5pt}\renewcommand{\arraystretch}{1.1}
+\caption{Linux refit against the shipped archives, by dataset. Policy changed counts archives whose validation-selected policy differs. Model checks compare each model's high-call set (forecast at or above $-6$) with the shipped one.}
+\label{tab:linuxcounts}
+\RoundLinuxCountTable
+\end{table}
+
+\begin{table}[p]
+\centering\scriptsize
+\setlength{\tabcolsep}{3.5pt}\renewcommand{\arraystretch}{1.1}
+\caption{The six ESA archives. Arrays differing are out of those compared, and same high calls counts models whose high-call set matches. Non-floor MAE is the guarded hurdle's.}
+\label{tab:linuxesa}
+\RoundLinuxEsaTable
+\end{table}
+
+\section*{XGBoost seed and thread sensitivity}
+This secondary analysis is exploratory and was run after the official labels had been examined. It keeps the frozen seed-42 split (checked against split\_manifest.json), the labels, features, hyperparameters, candidate grid, and sigmoid-calibration seed, and selects the policy on the validation split only. Official events are reported, never used for selection. Only \texttt{random\_state} and \texttt{n\_jobs} of the three XGBoost regressors and the one classifier change; the report counts the overridden models in every run. The fits are seeds 42--51 and 1042--1051 at four threads, plus seed 42 at one and two threads, 22 runs in all. The report flags seeds 1042--1044 as reviewer-probed, and every seed is kept. The recorded fit (seed 42, four threads) reproduces the shipped test and official arrays exactly. The environment is the Windows machine used for the other runs (CPython 3.14.0, XGBoost 3.4.0, NumPy 2.4.6, OPENBLAS\_NUM\_THREADS=1). The command is \texttt{scripts/fit\_sensitivity.py --report experiments/fit\_sensitivity.json}, run with that variable set, and the report records the interpreter and source hashes.
+
+Table~\ref{tab:sensgroups} counts the guarded hurdle against persistence on the official events, and Table~\ref{tab:sensruns} lists the fits the text discusses. Across the \RoundSensFits{} seeds the loss ties in \RoundSensTie{}, is worse in \RoundSensWorse{}, and is better in \RoundSensBetter{} (seeds 47 and 1044), and \RoundSensPolicy{} fits select a different policy from the recorded one. On the local test it ties in all \RoundSensTestTie{}. Overall MAE is lower than persistence's in all \RoundSensMaeLower{}. Non-floor MAE is lower in all but seed \RoundSensWorstSeed{}, which selected threshold 0.3 and blend 0.75 and is higher by $\RoundSensWorstNonfloor$ (the local test is also higher). At seed 42 one thread ties and two threads do not, with one more false high call. The Linux refit's official loss (\RoundLinuxLoss{}) lies inside the \RoundSensLossLow{}--\RoundSensLossHigh{} range of these Windows fits, but the Linux archives did not come from this analysis, so that says nothing about what differed on Linux.
+
+The analysis varies two settings of one library on one machine. It names no cause for any difference, and the thread result is two runs with no repeat. The \RoundSensFits{} seeds share one dataset and split and are not independent samples, so the counts are not probabilities. The tie with persistence is the exact equality of two clipped scores, so one more false call breaks it. The tests in ml/tests/test\_fit\_sensitivity.py check the script, the design, and the recorded fit against the shipped report, and ml/tests/test\_render\_round2.py recomputes every count here from the per-run records.
+
+\begin{table}[htbp]
+\centering\scriptsize
+\setlength{\tabcolsep}{3.5pt}\renewcommand{\arraystretch}{1.1}
+\caption{Guarded hurdle against persistence on the official events, by group of fits. Policy differs counts fits whose selected policy differs from the recorded one. The thread row excludes the recorded four-thread fit. Range is the guarded loss.}
+\label{tab:sensgroups}
+\RoundSensGroupTable
+\end{table}
+
+\begin{table}[htbp]
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\caption{Selected fits on the official events. High calls flipped counts events whose guarded high call differs from the recorded fit. Differences are guarded minus persistence, whose loss is 0.694.}
+\label{tab:sensruns}
+\RoundSensRunTable
+\end{table}
+
+The author reports no funding and no conflicts. Codex assisted in research, coding, execution, artifacts, and writing. Claude Code assisted with rendering, testing, and describing the workload and prevalence audits, with the consistency pass that added Tables~\ref{tab:models} to~\ref{tab:sims}, with rendering, testing, and describing the floor audit and selector test, and with describing the Linux refit comparison and the fit-sensitivity analysis. Author approval, independent verification, and earlier AI-use history remain pending.
 \end{document}
