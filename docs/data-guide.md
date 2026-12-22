@@ -90,11 +90,15 @@ Do not extract or edit the original ZIP in `data/raw/`; keeping it unchanged pre
 | Paired summaries: `scripts/summarize_fmts_revision.py` | Saved predictions and reports | Paired strata, simulation aggregate, manuscript numbers |
 | Workload audit: `ml/src/review_budget.py` | Six ESA prediction archives | `experiments/review_budget.json` |
 | Prevalence audit: `ml/src/atom_shift.py` | The same six archives | `experiments/atom_shift.json` |
+| −30 audit: `ml/src/floor_audit.py` | The raw Zenodo ZIP and `train_data.zip` in `data/raw` | `experiments/floor_audit.json` |
+| Selector, fit stage: `ml/src/selector.py --stage fit` | The three raw files and the saved ESA arrays | `ml/artifacts/selector/*.npz` |
+| Selector, report stage: `ml/src/selector.py --stage report` | The saved selector arrays only | `experiments/selector.json` |
+| Cross-platform refit: `scripts/refit_compare.py` | The Zenodo ZIP, or the three raw files | A comparison report only. Work goes to a temporary directory, and output inside `ml/artifacts` or `submissions` is refused |
 | Offline replay: `scripts/reproduce.py` | Saved evidence only | Nothing in the repository |
 
 The cohort keeps events with at least two messages, one at least two days before closest approach, and a final message less than one day before it. That gives 8,293 events and 233 numeric features. `mission_id` is excluded. The official file has 2,167 events, of which 1,673 end at −30 and 150 are high risk.
 
-The two audits need only the saved arrays, so they run without the raw downloads. The refit needs all three raw files and writes over tracked evidence, so run it in a separate copy.
+The workload and prevalence audits and the selector report stage need only saved arrays, so they run without the raw downloads. The −30 audit and the selector fit stage need the raw files. The refit needs all three raw files and writes over tracked evidence, so run it in a separate copy.
 
 ## Where the exhibit code lives
 

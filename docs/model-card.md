@@ -38,7 +38,7 @@ This card describes the frozen August 2026 exhibit model served by the API. It i
 
 **Human control.** Forecasts are advisory. Review required means a person must look. The model never commands a manoeuvre.
 
-**License.** PRISM code is MIT licensed. The evaluated ESA Zenodo release specifies CC BY 4.0. The target is later reported `log10(Pc)`, not a collision outcome. −30 is a recorded archive atom whose computation/export rule remains unresolved; see section 2 of `paper/main.tex`. The figures cited by this card are listed as historical in the [figure index](figures/README.md).
+**License.** PRISM code is MIT licensed. The evaluated ESA Zenodo release specifies CC BY 4.0. The target is later reported `log10(Pc)`, not a collision outcome. −30 is a recorded archive atom whose computation/export rule is undocumented. A later exploratory audit found the released fields compatible with a hard lower bound on the self-computed risk, without identifying the rule (see the [validation record](FMTS_VALIDATION.md) and `paper/main.tex`, section 2). This card describes the frozen August 2026 exhibit, not the revision or that audit. The figures cited by this card are listed as historical in the [figure index](figures/README.md).
 
 See [metrics.json](../ml/artifacts/metrics.json) for the frozen numbers, including historical ablation, forecast horizons, abstention coverage, failure clusters, and SHAP contrast.
 
