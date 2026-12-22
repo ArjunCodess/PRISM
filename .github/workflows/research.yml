@@ -36,11 +36,15 @@ jobs:
             --tex "$RUNNER_TEMP/audit_results.tex" \
             --figure "$RUNNER_TEMP/review-sensitivity.png"
           diff -u paper/audit_results.tex "$RUNNER_TEMP/audit_results.tex"
-      # Same policy for the round 2 figures: only the TeX is compared.
+      # Same policy for the round 2 figures: only the TeX is compared. The Linux refit
+      # report (downloaded from refit.yml, never regenerated here) and the Windows
+      # fit-sensitivity report are tracked inputs; strict verification above hashes both.
       - name: Render round 2 outputs and compare the TeX
         shell: bash
         run: |
           python scripts/render_round2.py \
+            --linux experiments/refit_linux.json \
+            --sensitivity experiments/fit_sensitivity.json \
             --tex "$RUNNER_TEMP/round2_results.tex" \
             --floor-figure "$RUNNER_TEMP/round2-floor.png" \
             --selector-figure "$RUNNER_TEMP/round2-selector.png"
