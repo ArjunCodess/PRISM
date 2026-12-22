@@ -9,6 +9,7 @@
 *.yml text eol=lf
 *.yaml text eol=lf
 *.toml text eol=lf
+*.tsv text eol=lf
 *.ps1 text eol=lf
 
 # Binary evidence is hashed byte for byte and must never be converted.

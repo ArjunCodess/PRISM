@@ -54,7 +54,8 @@ Thumbs.db
 .idea/
 .vscode/
 
-# latex aux (keep paper/main.pdf)
+# latex aux. The PDFs are tracked and hashed by paper/build_manifest.json. The logs stay
+# untracked: write_build_manifest.py reads them locally and records their warnings.
 paper/*.aux
 paper/*.bbl
 paper/*.blg
@@ -65,4 +66,11 @@ paper/*.fls
 paper/*.fdb_latexmk
 paper/*.synctex.gz
 paper/*.synctex(busy)
+paper/*.lof
+paper/*.lot
+paper/*.bcf
+paper/*.run.xml
+paper/*.nav
+paper/*.snm
+paper/*.xdv
 
