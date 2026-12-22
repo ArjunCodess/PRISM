@@ -14,8 +14,8 @@ jobs:
     env:
       OPENBLAS_NUM_THREADS: "1"
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.14"
       - name: Install pinned research dependencies
@@ -25,6 +25,8 @@ jobs:
         run: python scripts/reproduce.py
       - name: Lint all sources outside the preserved submissions
         run: python -m ruff check .
+      - name: Check formatting outside the preserved submissions
+        run: python -m ruff format --check .
       - name: Research tests
         run: python -m pytest -p no:cacheprovider ml/tests
       # The figure is drawn but not compared: its bytes depend on the platform. The tests

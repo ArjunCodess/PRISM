@@ -13,7 +13,7 @@ jobs:
     env:
       ZENODO_URL: https://zenodo.org/api/records/4463683/files/Collision%20Avoidance%20Challenge%20-%20Dataset.zip/content
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Build the digest-pinned research image
         run: docker build --pull --file Dockerfile.research --tag prism-refit .
       - name: Read the recorded Zenodo checksum
@@ -21,7 +21,7 @@ jobs:
         run: |
           checksum=$(jq -er '."zenodo_4463683.zip"' ml/artifacts/fmts_review/input_provenance.json)
           echo "sha256=$checksum" >> "$GITHUB_OUTPUT"
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         with:
           path: ${{ runner.temp }}/prism-input/zenodo_4463683.zip
           key: prism-zenodo-4463683-${{ steps.provenance.outputs.sha256 }}
@@ -66,7 +66,7 @@ jobs:
             prism-refit --zenodo-zip /input/zenodo_4463683.zip --report /output/refit_linux.json
       - name: Upload the comparison, including divergent results
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: linux-refit-comparison
           path: ${{ runner.temp }}/prism-report/refit_linux.json
