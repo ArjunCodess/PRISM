@@ -67,6 +67,7 @@ ROUND3_REPORTS = (
     "experiments/platform_probe.json",
     "experiments/rt3_analyses.json",
     "experiments/temporal_proxy.json",
+    "experiments/xplat_linux_ci.json",
     "experiments/xplat_windows.json",
 )
 ROUND3_ARTIFACTS = (
