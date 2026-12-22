@@ -13,9 +13,9 @@ import re
 import sys
 from pathlib import Path
 
-from verify_release import ROOT, canonical_digest, paper_inputs
+from verify_release import PAPER_SOURCES, ROOT, canonical_digest, paper_inputs
 
-DOCUMENTS = ("main", "supplement")
+DOCUMENTS = tuple(Path(source).stem for source in PAPER_SOURCES)
 # Generated snippets embedded in main.tex by scripts/summarize_fmts_revision.py.
 SNIPPETS = ("paper/fmts_review_numbers.tex", "paper/fmts_review_table.tex")
 WARNING = re.compile(
@@ -58,8 +58,7 @@ def build_manifest(root: Path) -> dict:
         raise BuildError("layout or reference warnings:\n  " + "\n  ".join(lines))
 
     inputs, figures = paper_inputs(root)
-    sources = [paper / f"{name}.tex" for name in DOCUMENTS]
-    sources += [root / rel for rel in sorted(inputs | figures)]
+    sources = [root / rel for rel in sorted(set(PAPER_SOURCES) | inputs | figures)]
     for name in DOCUMENTS:
         built = (paper / f"{name}.pdf").stat().st_mtime_ns
         stale = [p.name for p in sources if p.stat().st_mtime_ns > built]
@@ -91,7 +90,7 @@ def main(argv: list[str] | None = None) -> int:
     root = parser.parse_args(argv).root.resolve()
     try:
         manifest = build_manifest(root)
-    except (BuildError, OSError) as exc:
+    except (BuildError, OSError, ValueError) as exc:
         print(f"build manifest not written: {exc}", file=sys.stderr)
         return 1
     path = root / "paper/build_manifest.json"

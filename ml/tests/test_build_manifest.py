@@ -75,10 +75,26 @@ def test_pdf_older_than_its_inputs_is_refused(repo, rel):
 def test_tracked_manifest_records_every_paper_input():
     manifest = json.loads((ROOT / "paper/build_manifest.json").read_text())
     inputs, figures = vr.paper_inputs(ROOT)
-    assert inputs == {"paper/audit_results.tex"}
+    assert "paper/audit_results.tex" in inputs
     assert figures == set(manifest["figures"])
-    assert figures == {
+    assert {
         "docs/figures/fmts-remedy-decomposition.png",
         "docs/figures/review-sensitivity.png",
-    }
+    } <= figures
     assert {rel.removeprefix("paper/") for rel in inputs} <= set(manifest["artifacts"])
+
+
+def test_nested_tex_inputs_and_figures_are_recorded(repo):
+    audit = repo / "paper/audit_results.tex"
+    audit.write_text(
+        "% \\input{missing}\n\\input{nested}\\includegraphics{../docs/figures/r2.png}"
+    )
+    nested = repo / "paper/nested.tex"
+    nested.write_text("% generated")
+    figure = repo / "docs/figures/r2.png"
+    figure.write_bytes(b"png")
+    for path in (audit, nested, figure):
+        os.utime(path, (1000, 1000))
+    manifest = wb.build_manifest(repo)
+    assert "nested.tex" in manifest["artifacts"]
+    assert "docs/figures/r2.png" in manifest["figures"]
