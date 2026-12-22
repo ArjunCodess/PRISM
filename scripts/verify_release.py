@@ -32,6 +32,7 @@ SELECTOR_DIR = "ml/artifacts/selector"
 SELECTOR_CONFIG = "experiments/selector_config.json"
 WINDOWS_REFIT = "experiments/refit_windows.json"
 LINUX_REFIT = "experiments/refit_linux.json"
+FIT_SENSITIVITY = "experiments/fit_sensitivity.json"
 FLOOR_AUDIT = "experiments/floor_audit.json"
 SCHEMA = 1
 TEXT_SUFFIXES = {".json", ".tex", ".bib", ".py", ".md", ".txt", ".yml", ".yaml", ".toml"}
@@ -49,6 +50,8 @@ REQUIRED_EVIDENCE = (
     "experiments/release-requirements.txt",
     SELECTOR_CONFIG,
     WINDOWS_REFIT,
+    LINUX_REFIT,
+    FIT_SENSITIVITY,
     *ANALYSIS_REPORTS,
 )
 REFIT_SOURCES = {
@@ -61,7 +64,6 @@ COVERED_GLOBS = (
     f"{EVIDENCE_DIR}/*.npz",
     f"{EVIDENCE_DIR}/*.json",
     f"{SELECTOR_DIR}/*.npz",
-    LINUX_REFIT,
     *REQUIRED_EVIDENCE,
 )
 
@@ -184,8 +186,6 @@ def check_release_manifest(root: Path, errors: list[str], warnings: list[str]) -
         required.update(selector_archives(root))
     except (OSError, ValueError, KeyError, TypeError) as exc:
         errors.append(f"{SELECTOR_CONFIG}: cannot determine required archives: {exc}")
-    if (root / LINUX_REFIT).exists():
-        required.add(LINUX_REFIT)
     for rel in sorted(required - files.keys()):
         errors.append(f"required evidence is absent from release manifest: {rel}")
     for rel in sorted(set(covered_files(root)) - required - files.keys()):
@@ -362,8 +362,7 @@ def verify(root: Path = ROOT) -> tuple[list[str], list[str], int]:
     n = check_release_manifest(root, errors, warnings)
     n += check_internal_manifests(root, errors)
     check_refit_report(root, WINDOWS_REFIT, errors)
-    if (root / LINUX_REFIT).exists():
-        check_refit_report(root, LINUX_REFIT, errors)
+    check_refit_report(root, LINUX_REFIT, errors)
     return errors, warnings, n
 
 
@@ -392,8 +391,6 @@ def main(argv: list[str] | None = None) -> int:
     if errors:
         print(f"release verification failed: {len(errors)} problem(s)", file=sys.stderr)
         return 1
-    if not (root / LINUX_REFIT).is_file():
-        print(f"Linux refit evidence unavailable: {LINUX_REFIT} is absent")
     print(f"release verification passed: {checked} hashes matched, offline")
     return 0
 

@@ -42,6 +42,7 @@ def repo(tmp_path: Path) -> Path:
     put(tmp_path, "experiments/release-requirements.txt", b"numpy==2.4.6\n")
     for rel in vr.ANALYSIS_REPORTS:
         put(tmp_path, rel, b'{"analysis": true}\r\n')
+    put(tmp_path, vr.FIT_SENSITIVITY, b'{"fit_sensitivity": true}\r\n')
     put(tmp_path, "paper/fmts_review_table.tex", b"a & b\\\\\r\n")
     put(
         tmp_path,
@@ -107,6 +108,10 @@ def repo(tmp_path: Path) -> Path:
         },
     }
     put(tmp_path, vr.WINDOWS_REFIT, json.dumps(refit).encode())
+    linux = json.loads(json.dumps(refit))
+    linux.update(platform="Linux-6.8-x86_64", require_identical=False, levels={"different": 1})
+    linux["archives"][Path(PREDICTIONS).name]["level"] = "different"
+    put(tmp_path, vr.LINUX_REFIT, json.dumps(linux).encode())
     vr.write_manifest(tmp_path)
     return tmp_path
 
@@ -336,16 +341,80 @@ def test_selector_archive_is_hashed_as_binary(repo: Path):
     assert "altered: ml/artifacts/selector/events.npz" in failures(repo)
 
 
-def test_linux_refit_requires_coverage_and_accepts_numerical_differences(repo: Path):
-    report = json.loads((repo / vr.WINDOWS_REFIT).read_bytes())
-    report.update(platform="Linux-x86_64", require_identical=False, levels={"different": 1})
-    report["archives"][Path(PREDICTIONS).name]["level"] = "different"
-    put(repo, vr.LINUX_REFIT, json.dumps(report).encode())
-    assert any(vr.LINUX_REFIT in error for error in failures(repo))
-    vr.write_manifest(repo)
+def test_linux_refit_is_required_and_accepts_verified_divergence(repo: Path):
+    report = json.loads((repo / vr.LINUX_REFIT).read_bytes())
+    assert report["levels"] == {"different": 1} and not report["require_identical"]
+    assert vr.LINUX_REFIT in vr.REQUIRED_EVIDENCE
     assert failures(repo) == []
+    assert vr.main(["--root", str(repo), "--strict"]) == 0
+
+
+def test_linux_refit_deletion_is_detected_even_after_manifest_rewrite(repo: Path, capsys):
     (repo / vr.LINUX_REFIT).unlink()
     assert any(vr.LINUX_REFIT in error for error in failures(repo))
+    with pytest.raises(vr.ReleaseError, match=vr.LINUX_REFIT):
+        vr.write_manifest(repo)
+    assert vr.main(["--root", str(repo), "--write-manifest", "--strict"]) == 1
+    assert vr.main(["--root", str(repo), "--strict"]) == 1
+    assert vr.LINUX_REFIT in capsys.readouterr().err
+
+
+def test_fit_sensitivity_is_required_evidence_alongside_linux_refit(repo: Path):
+    assert vr.FIT_SENSITIVITY in vr.REQUIRED_EVIDENCE
+    assert vr.LINUX_REFIT in vr.REQUIRED_EVIDENCE
+    assert vr.FIT_SENSITIVITY in json.loads((repo / vr.MANIFEST).read_bytes())["files"]
+    assert vr.main(["--root", str(repo), "--strict"]) == 0
+
+
+def test_fit_sensitivity_deletion_is_detected_even_after_manifest_rewrite(repo: Path, capsys):
+    (repo / vr.FIT_SENSITIVITY).unlink()
+    assert any(vr.FIT_SENSITIVITY in error for error in failures(repo))
+    with pytest.raises(vr.ReleaseError, match=vr.FIT_SENSITIVITY):
+        vr.write_manifest(repo)
+    assert vr.main(["--root", str(repo), "--write-manifest", "--strict"]) == 1
+    assert vr.main(["--root", str(repo), "--strict"]) == 1
+    assert vr.FIT_SENSITIVITY in capsys.readouterr().err
+
+
+def test_fit_sensitivity_cannot_be_dropped_from_the_manifest(repo: Path):
+    path = repo / vr.MANIFEST
+    manifest = json.loads(path.read_bytes())
+    del manifest["files"][vr.FIT_SENSITIVITY]
+    path.write_text(json.dumps(manifest))
+    errors = failures(repo)
+    assert f"required evidence is absent from release manifest: {vr.FIT_SENSITIVITY}" in errors
+    assert vr.main(["--root", str(repo), "--strict"]) == 1
+
+
+def test_fit_sensitivity_alteration_is_detected(repo: Path):
+    path = repo / vr.FIT_SENSITIVITY
+    path.write_bytes(path.read_bytes().replace(b"true", b"fals"))
+    assert any(f"altered: {vr.FIT_SENSITIVITY}" in error for error in failures(repo))
+
+
+def test_linux_refit_cannot_be_dropped_from_the_manifest(repo: Path):
+    path = repo / vr.MANIFEST
+    manifest = json.loads(path.read_bytes())
+    del manifest["files"][vr.LINUX_REFIT]
+    path.write_text(json.dumps(manifest))
+    errors = failures(repo)
+    assert f"required evidence is absent from release manifest: {vr.LINUX_REFIT}" in errors
+
+
+def test_linux_refit_must_be_a_linux_comparison(repo: Path):
+    report = json.loads((repo / vr.LINUX_REFIT).read_bytes())
+    report["platform"] = "Windows-10"
+    put(repo, vr.LINUX_REFIT, json.dumps(report).encode())
+    vr.write_manifest(repo)
+    assert f"{vr.LINUX_REFIT}: expected a Linux comparison" in failures(repo)
+
+
+def test_linux_refit_divergence_cannot_hide_inconsistent_totals(repo: Path):
+    report = json.loads((repo / vr.LINUX_REFIT).read_bytes())
+    report["levels"] = {"byte-identical": 1}
+    put(repo, vr.LINUX_REFIT, json.dumps(report).encode())
+    vr.write_manifest(repo)
+    assert any("totals disagree" in error for error in failures(repo))
 
 
 @pytest.mark.parametrize("rel", [vr.WINDOWS_REFIT, vr.LINUX_REFIT])
