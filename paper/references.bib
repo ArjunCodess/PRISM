@@ -7,8 +7,12 @@
 %   lambert     DOI 10.2307/1269547 (the previous 10.1080/... DOI does not resolve).
 %   alfano2005  the journal article the text relies on; the AAS 03-548 conference record
 %               (alfano2003) was removed because it was verified only through a secondary source.
-% Works suggested by docs/RED_TEAM_R3.md but not checked are NOT in this file; they are listed
-% as TODO-VERIFY in docs/NOVELTY.md and are not cited.
+% Entries after the marker below were merged on 23 December 2026 from paper/refs_r3.bib, which
+% records how each was verified (docs/LITERATURE_R3.md). Their verification notes are kept there,
+% not here, so that plainnat does not print them. The jackknife+ paper is barber2021jackknife;
+% barber2021 remains the conditional-inference paper. Vovk 2012 does not use the word Mondrian.
+% refs_r3.bib entries not merged: vovk2013 (journal version, not cited) and tuylek2026
+% (preprint whose contents were not read).
 
 @article{uriot2021,
   author  = {Uriot, Thomas and Izzo, Dario and Sim{\~o}es, Lu{\'i}s F. and Abay, Rasit and Einecke, Nils and Rebhan, Sven and Martinez-Heras, Jose and Letizia, Francesca and Siminski, Jan and Merz, Klaus},
@@ -187,4 +191,195 @@
   pages   = {455--482},
   year    = {2021},
   doi     = {10.1093/imaiai/iaaa017}
+}
+
+% ---- merged from paper/refs_r3.bib (round-3 literature check, 22 December 2026)
+
+@misc{acciarini2020,
+  author        = {Acciarini, Giacomo and Pinto, Francesco and Metz, Sascha and Boufelja, Sarah and Kaczmarek, Sylvester and Merz, Klaus and Martinez-Heras, Jos{\'e} A. and Letizia, Francesca and Bridges, Christopher and Baydin, At{\i}l{\i}m G{\"u}ne{\c{s}}},
+  title         = {Spacecraft Collision Risk Assessment with Probabilistic Programming},
+  year          = {2020},
+  eprint        = {2012.10260},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  howpublished  = {Third Workshop on Machine Learning and the Physical Sciences (NeurIPS 2020), Vancouver, Canada},
+  url           = {https://arxiv.org/abs/2012.10260}
+}
+
+@misc{pinto2020,
+  author        = {Pinto, Francesco and Acciarini, Giacomo and Metz, Sascha and Boufelja, Sarah and Kaczmarek, Sylvester and Merz, Klaus and Martinez-Heras, Jos{\'e} A. and Letizia, Francesca and Bridges, Christopher and Baydin, At{\i}l{\i}m G{\"u}ne{\c{s}}},
+  title         = {Towards Automated Satellite Conjunction Management with Bayesian Deep Learning},
+  year          = {2020},
+  eprint        = {2012.12450},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  howpublished  = {AI for Earth Sciences Workshop at NeurIPS 2020, Vancouver, Canada},
+  url           = {https://arxiv.org/abs/2012.12450}
+}
+
+@inproceedings{abay2021,
+  author    = {Abay, Rasit and Caldas, Francisco and Filipe, Mariana and Guimar{\~a}es, Marta},
+  title     = {Benchmarking Machine Learning Models for Collision Risk Prediction in Low Earth Orbit},
+  booktitle = {Proceedings of the 8th European Conference on Space Debris (virtual)},
+  editor    = {Flohrer, T. and Lemmens, S. and Schmitz, F.},
+  address   = {Darmstadt, Germany},
+  month     = may,
+  year      = {2021},
+  publisher = {ESA Space Debris Office},
+  url       = {https://conference.sdo.esoc.esa.int/proceedings/sdc8/paper/123/SDC8-paper123.pdf}
+}
+
+@misc{caldas2021,
+  author        = {Caldas, Francisco and Soares, Cl{\'a}udia and Nunes, Cl{\'a}udia and Guimar{\~a}es, Marta and Filipe, Mariana and Ventura, Rodrigo},
+  title         = {Conjunction Data Messages behave as a Poisson Process},
+  year          = {2021},
+  eprint        = {2105.08509},
+  archivePrefix = {arXiv},
+  howpublished  = {AI for Spacecraft Longevity (IJCAI 2021 workshop, AI4Spacecraft)},
+  url           = {https://arxiv.org/abs/2105.08509}
+}
+
+@article{caldas2024,
+  author  = {Caldas, Francisco and Soares, Cl{\'a}udia},
+  title   = {Machine learning in orbit estimation: A survey},
+  journal = {Acta Astronautica},
+  volume  = {220},
+  pages   = {97--107},
+  year    = {2024},
+  doi     = {10.1016/j.actaastro.2024.03.072}
+}
+
+@inproceedings{merz2021,
+  author    = {Merz, Klaus and Siminski, Jan and Bastida Virgili, Benjamin and Braun, Vitali and Flegel, Sven and Flohrer, Tim and Funke, Quirin and Horstmann, Andre and Lemmens, Stijn and Letizia, Francesca and Mclean, Frazer and Sanvido, Silvia and Schaus, Volker},
+  title     = {{ESA}'s Collision Avoidance Service: Current Status and Special Cases},
+  booktitle = {Proceedings of the 8th European Conference on Space Debris (virtual)},
+  editor    = {Flohrer, T. and Lemmens, S. and Schmitz, F.},
+  address   = {Darmstadt, Germany},
+  month     = may,
+  year      = {2021},
+  publisher = {ESA Space Debris Office},
+  url       = {https://conference.sdo.esoc.esa.int/proceedings/sdc8/paper/296/SDC8-paper296.pdf}
+}
+
+@inproceedings{newman2016,
+  author    = {Newman, Lauri K. and Hejduk, Matthew D. and Johnson, Lauren C.},
+  title     = {Operational Implementation of a {Pc} Uncertainty Construct for Conjunction Assessment Risk Analysis},
+  booktitle = {Advanced Maui Optical and Space Surveillance Technologies Conference (AMOS)},
+  address   = {Maui, HI},
+  month     = sep,
+  year      = {2016},
+  url       = {https://ntrs.nasa.gov/citations/20160011334}
+}
+
+@inproceedings{vovk2012,
+  author    = {Vovk, Vladimir},
+  title     = {Conditional Validity of Inductive Conformal Predictors},
+  booktitle = {Proceedings of the Asian Conference on Machine Learning},
+  editor    = {Hoi, Steven C. H. and Buntine, Wray},
+  series    = {Proceedings of Machine Learning Research},
+  volume    = {25},
+  pages     = {475--490},
+  address   = {Singapore},
+  year      = {2012},
+  publisher = {PMLR},
+  url       = {https://proceedings.mlr.press/v25/vovk12.html}
+}
+
+@book{vovk2005,
+  author    = {Vovk, Vladimir and Gammerman, Alex and Shafer, Glenn},
+  title     = {Algorithmic Learning in a Random World},
+  publisher = {Springer},
+  address   = {New York},
+  year      = {2005},
+  doi       = {10.1007/b106715},
+  isbn      = {978-0-387-00152-4}
+}
+
+@inproceedings{tibshirani2019,
+  author    = {Tibshirani, Ryan J. and Foygel Barber, Rina and Cand{\`e}s, Emmanuel J. and Ramdas, Aaditya},
+  title     = {Conformal Prediction Under Covariate Shift},
+  booktitle = {Advances in Neural Information Processing Systems},
+  volume    = {32},
+  pages     = {2530--2540},
+  year      = {2019},
+  eprint    = {1904.06019},
+  archivePrefix = {arXiv},
+  url       = {https://papers.nips.cc/paper_files/paper/2019/hash/8fb21ee7a2207526da55a679f0332de2-Abstract.html}
+}
+
+@article{barber2021jackknife,
+  author  = {Barber, Rina Foygel and Cand{\`e}s, Emmanuel J. and Ramdas, Aaditya and Tibshirani, Ryan J.},
+  title   = {Predictive inference with the jackknife+},
+  journal = {The Annals of Statistics},
+  volume  = {49},
+  number  = {1},
+  pages   = {486--507},
+  year    = {2021},
+  doi     = {10.1214/20-AOS1965},
+  eprint  = {1905.02928},
+  archivePrefix = {arXiv}
+}
+
+@inproceedings{madras2018,
+  author    = {Madras, David and Pitassi, Toniann and Zemel, Richard},
+  title     = {Predict Responsibly: Improving Fairness and Accuracy by Learning to Defer},
+  booktitle = {Advances in Neural Information Processing Systems},
+  volume    = {31},
+  pages     = {6147--6157},
+  year      = {2018},
+  eprint    = {1711.06664},
+  archivePrefix = {arXiv},
+  url       = {https://proceedings.neurips.cc/paper/2018/hash/09d37c08f7b129e96277388757530c72-Abstract.html}
+}
+
+@inproceedings{mozannar2020,
+  author    = {Mozannar, Hussein and Sontag, David},
+  title     = {Consistent Estimators for Learning to Defer to an Expert},
+  booktitle = {Proceedings of the 37th International Conference on Machine Learning},
+  series    = {Proceedings of Machine Learning Research},
+  volume    = {119},
+  pages     = {7076--7087},
+  year      = {2020},
+  publisher = {PMLR},
+  eprint    = {2006.01862},
+  archivePrefix = {arXiv},
+  url       = {https://proceedings.mlr.press/v119/mozannar20b.html}
+}
+
+@inproceedings{yang2021,
+  author    = {Yang, Yuzhe and Zha, Kaiwen and Chen, Ying-Cong and Wang, Hao and Katabi, Dina},
+  title     = {Delving into Deep Imbalanced Regression},
+  booktitle = {Proceedings of the 38th International Conference on Machine Learning},
+  series    = {Proceedings of Machine Learning Research},
+  volume    = {139},
+  pages     = {11842--11851},
+  year      = {2021},
+  publisher = {PMLR},
+  eprint    = {2102.09554},
+  archivePrefix = {arXiv},
+  url       = {https://proceedings.mlr.press/v139/yang21m.html}
+}
+
+@article{amemiya1984,
+  author  = {Amemiya, Takeshi},
+  title   = {Tobit models: A survey},
+  journal = {Journal of Econometrics},
+  volume  = {24},
+  number  = {1--2},
+  pages   = {3--61},
+  year    = {1984},
+  doi     = {10.1016/0304-4076(84)90074-5}
+}
+
+@article{barnwal2022,
+  author  = {Barnwal, Avinash and Cho, Hyunsu and Hocking, Toby},
+  title   = {Survival Regression with Accelerated Failure Time Model in {XGBoost}},
+  journal = {Journal of Computational and Graphical Statistics},
+  volume  = {31},
+  number  = {4},
+  pages   = {1292--1302},
+  year    = {2022},
+  doi     = {10.1080/10618600.2022.2067548},
+  eprint  = {2006.04920},
+  archivePrefix = {arXiv}
 }
