@@ -4,24 +4,24 @@
   "exit_status": 0,
   "artifacts": {
     "main.tex": {
-      "sha256": "d8fac7efb056db7a04d9aa7cbb11682b45ac598366325a2aa46811a5589b8990"
+      "sha256": "015a7e48c541fd985b26786ad07e570ce529aa6f7ad6fb59d05c5bfbc144f68d"
     },
     "main.pdf": {
-      "sha256": "a389d5a2c93821d9c2088fb9a1fa5fc375d8fd0896af87f4b92d2ca4dfa11057",
-      "pages": 14
+      "sha256": "c0e72e96f6e8e65b0518692f143aedd336870b95cb78663a0d4c098b2a3a41a3",
+      "pages": 18
     },
     "supplement.tex": {
-      "sha256": "38119819b3c57489ceb30bdfeca3d7bc35c0b09d2a3f1dc88596815adfe1cb39"
+      "sha256": "a6b856f82bc28a0f70d236aebbba0dfa92db1f6c3aa4a494e2601712abe00d6c"
     },
     "supplement.pdf": {
-      "sha256": "755cc010448a950aa6c6120607e9f477b0e4ced517fe22e7b71768bcb3e1ed8a",
-      "pages": 10
+      "sha256": "c863fdf3296b1cb5167dbb3fe20588da011a93932696c4e9d56e3dce9d903a2e",
+      "pages": 11
     },
     "workshop4.tex": {
-      "sha256": "473e688f6943e76b3912d51bf076bbfe81d6685928e022de9b6ee6d55c8cb099"
+      "sha256": "5312eddde70886d7f274c7242f933f44ba955c1b839af61be5dc9b7f1a51d126"
     },
     "workshop4.pdf": {
-      "sha256": "4321f81d27f17bcce92205cdac4af2735953f916b5338ded59ac46bf74c38840",
+      "sha256": "c22b8182a1c1e21d64c01841ea9f08a8eadf00b4872b61b65a3def6622d80b6e",
       "pages": 4
     },
     "audit_results.tex": {
@@ -34,7 +34,7 @@
       "sha256": "1ef4b6c119c24c700ebfa8e3d2a39f3a74c4d200442b379f14c0fa955eb73c5b"
     },
     "references.bib": {
-      "sha256": "734662b702deb84a2156565673056003753d5ac0e6b1d10e78162e20f044df73"
+      "sha256": "32c23f41f620644d5214cc7a2e1a0aac6d3736cf4bc9134bac4f7721f32c5980"
     },
     "round2_results.tex": {
       "sha256": "3c7034552248f954dce1da735173e3c2788caaf6c8139ba6c5f6a456510b6f46"
