@@ -700,8 +700,32 @@ def released():
     return fa.build_report()
 
 
+def release_pins():
+    path = fa.ROOT / "experiments/release-requirements.txt"
+    lines = path.read_text(encoding="utf-8").splitlines()
+    pairs = (line.split("==") for line in lines if "==" in line and not line.startswith("#"))
+    return {name.strip().lower(): version.strip() for name, version in pairs}
+
+
+def test_saved_report_records_the_active_release_pins():
+    # The saved report was generated under experiments/release-requirements.txt (.venv/r2).
+    # Its version stamp must name those pins, not the historical FMTS runtime.
+    saved = json.loads(fa.OUTPUT.read_text(encoding="utf-8"))
+    pins = release_pins()
+    assert saved["versions"] == {name: pins[name] for name in saved["versions"]}
+
+
 @pytest.mark.skipif(not DATA_PRESENT, reason="raw archives are not downloaded")
 def test_released_report_reproduces_byte_for_byte_and_matches_the_saved_file(released):
     text = fa.render(released) + "\n"
     assert fa.render(fa.build_report()) + "\n" == text
-    assert fa.OUTPUT.read_text(encoding="utf-8") == text
+    saved = fa.OUTPUT.read_text(encoding="utf-8")
+    if released["versions"] == json.loads(saved)["versions"]:
+        # Pinned runtime (CI, .venv/r2): the whole file, version stamp included.
+        assert saved == text
+    else:
+        # Another runtime (e.g. the historical numpy==2.4.0 .venv) can only differ in the
+        # version stamp. Every other byte must still match; the stamp itself is checked
+        # against the release pins above, and the full comparison runs in the pinned env.
+        stamped = {**released, "versions": json.loads(saved)["versions"]}
+        assert saved == fa.render(stamped) + "\n"
