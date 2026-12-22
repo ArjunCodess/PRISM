@@ -22,22 +22,47 @@ import hashlib
 import json
 import re
 import sys
+from collections import Counter
 from pathlib import Path, PurePosixPath
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = "experiments/release_manifest.json"
 EVIDENCE_DIR = "ml/artifacts/fmts_review"
+SELECTOR_DIR = "ml/artifacts/selector"
+SELECTOR_CONFIG = "experiments/selector_config.json"
+WINDOWS_REFIT = "experiments/refit_windows.json"
+LINUX_REFIT = "experiments/refit_linux.json"
+FLOOR_AUDIT = "experiments/floor_audit.json"
 SCHEMA = 1
 TEXT_SUFFIXES = {".json", ".tex", ".bib", ".py", ".md", ".txt", ".yml", ".yaml", ".toml"}
 PAPER_SOURCES = ("paper/main.tex", "paper/supplement.tex")
-ANALYSIS_REPORTS = ("experiments/atom_shift.json", "experiments/review_budget.json")
+PAPER_PDFS = tuple(source.removesuffix(".tex") + ".pdf" for source in PAPER_SOURCES)
+ANALYSIS_REPORTS = (
+    "experiments/atom_shift.json",
+    "experiments/review_budget.json",
+    FLOOR_AUDIT,
+    "experiments/selector.json",
+)
+REQUIRED_EVIDENCE = (
+    "experiments/fmts_review.json",
+    "experiments/requirements-fmts-review.txt",
+    "experiments/release-requirements.txt",
+    SELECTOR_CONFIG,
+    WINDOWS_REFIT,
+    *ANALYSIS_REPORTS,
+)
+REFIT_SOURCES = {
+    "config_sha256": "experiments/fmts_review.json",
+    "source_sha256": "ml/src/fmts_review.py",
+    "remedies_sha256": "ml/src/fmts_remedies.py",
+}
 # Files hashed by the release manifest, as globs relative to the repository root.
 COVERED_GLOBS = (
     f"{EVIDENCE_DIR}/*.npz",
     f"{EVIDENCE_DIR}/*.json",
-    "experiments/fmts_review.json",
-    "experiments/requirements-fmts-review.txt",
-    *ANALYSIS_REPORTS,
+    f"{SELECTOR_DIR}/*.npz",
+    LINUX_REFIT,
+    *REQUIRED_EVIDENCE,
 )
 
 
@@ -88,8 +113,14 @@ def covered_files(root: Path) -> list[str]:
 
 def build_manifest(root: Path) -> dict:
     files = {rel: {"sha256": canonical_digest(root / rel)} for rel in covered_files(root)}
-    if not any(rel.endswith(".npz") for rel in files):
-        raise ReleaseError("no prediction arrays found to cover")
+    missing = set(REQUIRED_EVIDENCE) - files.keys()
+    if missing:
+        raise ReleaseError(f"missing release evidence: {', '.join(sorted(missing))}")
+    missing = selector_archives(root) - files.keys()
+    if missing:
+        raise ReleaseError(f"missing selector archives: {', '.join(sorted(missing))}")
+    if not any(rel.startswith(f"{EVIDENCE_DIR}/") and rel.endswith(".npz") for rel in files):
+        raise ReleaseError("no FMTS prediction arrays found to cover")
     return {
         "schema": SCHEMA,
         "hash_policy": (
@@ -117,6 +148,16 @@ def load_json(path: Path, errors: list[str]):
     return None
 
 
+def selector_archives(root: Path) -> set[str]:
+    """List the saved inputs required by the selector report protocol."""
+    cfg = json.loads((root / SELECTOR_CONFIG).read_bytes())
+    blocks = [f"id_rotation{i}" for i in range(cfg["id_blocks"]["rotations"])]
+    blocks += [f"flux_{direction}" for direction in cfg["flux_blocks"]["directions"]]
+    names = ["events", *(f"redraw_seed{seed}" for seed in cfg["redraw_seeds"])]
+    names += [run for name in blocks for run in (name, f"{name}_implied")]
+    return {f"{SELECTOR_DIR}/{name}.npz" for name in names}
+
+
 def check_release_manifest(root: Path, errors: list[str], warnings: list[str]) -> int:
     manifest = load_json(root / MANIFEST, errors)
     files = manifest.get("files") if isinstance(manifest, dict) else None
@@ -136,23 +177,40 @@ def check_release_manifest(root: Path, errors: list[str], warnings: list[str]) -
             errors.append(f"missing: {rel}")
         elif canonical_digest(path) != expected:
             errors.append(f"altered: {rel}")
-    if not any(rel.endswith(".npz") for rel in files):
-        errors.append(f"{MANIFEST}: lists no prediction arrays")
-    for rel in sorted(set(covered_files(root)).union(ANALYSIS_REPORTS)):
-        if rel not in files:
-            warnings.append(f"not covered by release manifest: {rel}")
+    if not any(rel.startswith(f"{EVIDENCE_DIR}/") and rel.endswith(".npz") for rel in files):
+        errors.append(f"{MANIFEST}: lists no FMTS prediction arrays")
+    required = set(REQUIRED_EVIDENCE)
+    try:
+        required.update(selector_archives(root))
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        errors.append(f"{SELECTOR_CONFIG}: cannot determine required archives: {exc}")
+    if (root / LINUX_REFIT).exists():
+        required.add(LINUX_REFIT)
+    for rel in sorted(required - files.keys()):
+        errors.append(f"required evidence is absent from release manifest: {rel}")
+    for rel in sorted(set(covered_files(root)) - required - files.keys()):
+        warnings.append(f"not covered by release manifest: {rel}")
     return len(files)
 
 
 def paper_inputs(root: Path) -> tuple[set[str], set[str]]:
-    """Files the paper sources read: (\\input files, figures), relative to the root."""
+    """Find TeX inputs transitively, using the paper directory as the TeX working directory."""
+    pending = list(PAPER_SOURCES)
+    visited = set(PAPER_SOURCES)
     inputs, figures = set(), set()
-    for source in PAPER_SOURCES:
+    while pending:
+        source = pending.pop()
         if not (root / source).is_file():
             continue
         text = (root / source).read_text(encoding="utf-8")
+        text = re.sub(r"(?<!\\)%[^\n]*", "", text)
         for name in re.findall(r"\\input\{([^}]+)\}", text):
-            inputs.add("paper/" + (name if name.endswith(".tex") else name + ".tex"))
+            path = (root / "paper" / name).with_suffix(Path(name).suffix or ".tex").resolve()
+            rel = path.relative_to(root.resolve()).as_posix()
+            inputs.add(rel)
+            if rel not in visited:
+                visited.add(rel)
+                pending.append(rel)
         for name in re.findall(r"\\includegraphics(?:\[[^\]]*\])?\{([^}]+)\}", text):
             path = (root / "paper" / name).resolve()
             figures.add(path.relative_to(root.resolve()).as_posix())
@@ -160,7 +218,11 @@ def paper_inputs(root: Path) -> tuple[set[str], set[str]]:
 
 
 def match(root: Path, rel: str, recorded, source: str, errors: list[str]) -> bool:
-    path = root / rel
+    try:
+        path = resolve(root, rel)
+    except ReleaseError as exc:
+        errors.append(str(exc))
+        return False
     if not isinstance(recorded, str):
         errors.append(f"{source}: no sha256 recorded for {rel}")
     elif not path.is_file():
@@ -220,11 +282,78 @@ def check_internal_manifests(root: Path, errors: list[str]) -> int:
                     continue
                 recorded = entry.get("sha256") if isinstance(entry, dict) else None
                 checked += match(root, rel, recorded, "build_manifest.json", errors)
-            used_inputs, used_figures = paper_inputs(root)
+            try:
+                used_inputs, used_figures = paper_inputs(root)
+            except (ValueError, OSError) as exc:
+                errors.append(f"paper inputs: {exc}")
+                return checked
             recorded_files = {f"paper/{name}" for name in artifacts} | set(figures)
-            for rel in sorted((used_inputs | used_figures) - recorded_files):
+            required = used_inputs | used_figures | set(PAPER_SOURCES) | set(PAPER_PDFS)
+            for rel in sorted(required - recorded_files):
                 errors.append(f"paper/build_manifest.json: does not record {rel}")
     return checked
+
+
+def check_refit_report(root: Path, rel: str, errors: list[str]) -> None:
+    report = load_json(root / rel, errors)
+    if not isinstance(report, dict) or "failure" in report or report.get("errors") != []:
+        errors.append(f"{rel}: does not record a successful refit comparison")
+        return
+
+    platform = "Windows" if rel == WINDOWS_REFIT else "Linux"
+    if not str(report.get("platform", "")).startswith(f"{platform}-"):
+        errors.append(f"{rel}: expected a {platform} comparison")
+
+    reference = {p.name for p in (root / EVIDENCE_DIR).glob("*_predictions.npz")}
+    archives = report.get("archives")
+    if (
+        not isinstance(archives, dict)
+        or set(archives) != reference
+        or report.get("expected_archives") != len(reference)
+        or report.get("compared_archives") != len(reference)
+    ):
+        errors.append(f"{rel}: archive inventory differs from the shipped predictions")
+        return
+
+    levels: Counter[str] = Counter()
+    arrays = 0
+    for name, entry in archives.items():
+        if (
+            not isinstance(entry, dict)
+            or entry.get("errors") != []
+            or entry.get("level") not in ("byte-identical", "arrays equal", "different")
+            or type(entry.get("array_count")) is not int
+            or entry["array_count"] <= 0
+        ):
+            errors.append(f"{rel}: invalid archive comparison for {name}")
+            continue
+        levels[entry["level"]] += 1
+        arrays += entry["array_count"]
+    if report.get("levels") != dict(levels) or report.get("compared_arrays") != arrays:
+        errors.append(f"{rel}: comparison totals disagree with the archive entries")
+    if report.get("require_identical") and levels["byte-identical"] != len(reference):
+        errors.append(f"{rel}: byte-identical comparison was required")
+
+    provenance = load_json(root / EVIDENCE_DIR / "input_provenance.json", errors)
+    if provenance is None or report.get("input_sha256") != provenance:
+        errors.append(f"{rel}: input hashes disagree with the recorded provenance")
+    config = load_json(root / REFIT_SOURCES["config_sha256"], errors)
+    if isinstance(config, dict):
+        for key, setting in (
+            ("seeds", "redraw_seeds"),
+            ("paired_bootstrap_draws", "bootstrap"),
+            ("high_threshold", "high_threshold"),
+        ):
+            if setting not in config or report.get(key) != config[setting]:
+                errors.append(f"{rel}: {key} disagrees with the frozen FMTS configuration")
+    fit_hashes = report.get("fit_source_hashes_lf")
+    if not isinstance(fit_hashes, dict):
+        errors.append(f"{rel}: missing normalized fit source hashes")
+        return
+    for key, source in REFIT_SOURCES.items():
+        path = root / source
+        if not path.is_file() or fit_hashes.get(key) != canonical_digest(path):
+            errors.append(f"{rel}: normalized fit source hash disagrees with {source}")
 
 
 def verify(root: Path = ROOT) -> tuple[list[str], list[str], int]:
@@ -232,6 +361,9 @@ def verify(root: Path = ROOT) -> tuple[list[str], list[str], int]:
     warnings: list[str] = []
     n = check_release_manifest(root, errors, warnings)
     n += check_internal_manifests(root, errors)
+    check_refit_report(root, WINDOWS_REFIT, errors)
+    if (root / LINUX_REFIT).exists():
+        check_refit_report(root, LINUX_REFIT, errors)
     return errors, warnings, n
 
 
@@ -245,7 +377,11 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     root = args.root.resolve()
     if args.write_manifest:
-        print(f"wrote {write_manifest(root).relative_to(root).as_posix()}")
+        try:
+            print(f"wrote {write_manifest(root).relative_to(root).as_posix()}")
+        except (ReleaseError, OSError, ValueError, KeyError, TypeError) as exc:
+            print(f"FAIL: cannot write release manifest: {exc}", file=sys.stderr)
+            return 1
     errors, warnings, checked = verify(root)
     if args.strict:
         errors, warnings = errors + warnings, []
@@ -256,6 +392,8 @@ def main(argv: list[str] | None = None) -> int:
     if errors:
         print(f"release verification failed: {len(errors)} problem(s)", file=sys.stderr)
         return 1
+    if not (root / LINUX_REFIT).is_file():
+        print(f"Linux refit evidence unavailable: {LINUX_REFIT} is absent")
     print(f"release verification passed: {checked} hashes matched, offline")
     return 0
 

@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import json
-import shutil
 import sys
 from pathlib import Path
 
@@ -14,6 +13,7 @@ import verify_release as vr
 
 OUT = vr.EVIDENCE_DIR
 FIGURE = "docs/figures/fmts-remedy-decomposition.png"
+PREDICTIONS = f"{OUT}/esa_seed42_test_predictions.npz"
 
 
 def put(root: Path, rel: str, data: bytes) -> Path:
@@ -32,9 +32,14 @@ def repo(tmp_path: Path) -> Path:
     """A miniature repository with the same layout and internal manifests as the real one."""
     put(tmp_path, f"{OUT}/esa_seed42.json", b'{"a": 1}\r\n')
     put(tmp_path, f"{OUT}/runtime.json", b'{"python": "3.14"}\r\n')
-    put(tmp_path, f"{OUT}/esa_seed42_test_predictions.npz", b"PK\x03\x04\r\n\x00\xff\r\nbinary")
-    put(tmp_path, "experiments/fmts_review.json", b'{"seeds": [42]}\n')
+    put(tmp_path, PREDICTIONS, b"PK\x03\x04\r\n\x00\xff\r\nbinary")
+    put(
+        tmp_path,
+        "experiments/fmts_review.json",
+        b'{"redraw_seeds": [42], "bootstrap": 1000, "high_threshold": -6.0}\n',
+    )
     put(tmp_path, "experiments/requirements-fmts-review.txt", b"numpy==2.4.0\n")
+    put(tmp_path, "experiments/release-requirements.txt", b"numpy==2.4.6\n")
     for rel in vr.ANALYSIS_REPORTS:
         put(tmp_path, rel, b'{"analysis": true}\r\n')
     put(tmp_path, "paper/fmts_review_table.tex", b"a & b\\\\\r\n")
@@ -46,6 +51,8 @@ def repo(tmp_path: Path) -> Path:
     )
     put(tmp_path, "paper/audit_results.tex", b"% generated\r\n")
     put(tmp_path, "paper/main.pdf", b"%PDF-1.5\r\nbinary\r\n")
+    put(tmp_path, "paper/supplement.tex", b"% supplement\r\n")
+    put(tmp_path, "paper/supplement.pdf", b"%PDF-1.5\r\nbinary\r\n")
     put(tmp_path, "docs/figures/fmts-remedy-decomposition.png", b"\x89PNG\r\n\x1a\nbinary")
     table = {
         "source_sha256": sha(tmp_path, f"{OUT}/esa_seed42.json"),
@@ -53,19 +60,53 @@ def repo(tmp_path: Path) -> Path:
         "figure_sha256": sha(tmp_path, "docs/figures/fmts-remedy-decomposition.png"),
     }
     put(tmp_path, f"{OUT}/table_manifest.json", json.dumps(table).encode())
-    names = ("esa_seed42.json", "runtime.json", "table_manifest.json")
+    input_hashes = {"train_data.zip": "a" * 64}
+    put(tmp_path, f"{OUT}/input_provenance.json", json.dumps(input_hashes).encode())
+    names = ("esa_seed42.json", "runtime.json", "table_manifest.json", "input_provenance.json")
     hashes = {n: sha(tmp_path, f"{OUT}/{n}") for n in names}
     put(tmp_path, f"{OUT}/artifact_hashes.json", json.dumps(hashes).encode())
     build = {
         "exit_status": 0,
         "artifacts": {
             n: {"sha256": sha(tmp_path, f"paper/{n}")}
-            for n in ("main.tex", "main.pdf", "audit_results.tex")
+            for n in (
+                "main.tex", "main.pdf", "supplement.tex", "supplement.pdf", "audit_results.tex"
+            )
         },
         "figures": {FIGURE: {"sha256": sha(tmp_path, FIGURE)}},
         "layout_and_reference_warnings": {"main.log": []},
     }
     put(tmp_path, "paper/build_manifest.json", json.dumps(build).encode())
+    put(
+        tmp_path,
+        vr.SELECTOR_CONFIG,
+        b'{"id_blocks":{"rotations":1},"flux_blocks":{"directions":["up"]},"redraw_seeds":[42]}',
+    )
+    for rel in vr.selector_archives(tmp_path):
+        put(tmp_path, rel, b"PK\x03\x04\r\n\x00\xff\r\nbinary")
+    for rel in vr.REFIT_SOURCES.values():
+        if not (tmp_path / rel).exists():
+            put(tmp_path, rel, b"# Frozen source\r\n")
+    refit = {
+        "platform": "Windows-10",
+        "require_identical": True,
+        "expected_archives": 1,
+        "compared_archives": 1,
+        "compared_arrays": 2,
+        "archives": {
+            Path(PREDICTIONS).name: {"level": "byte-identical", "array_count": 2, "errors": []},
+        },
+        "levels": {"byte-identical": 1},
+        "errors": [],
+        "input_sha256": input_hashes,
+        "seeds": [42],
+        "paired_bootstrap_draws": 1000,
+        "high_threshold": -6.0,
+        "fit_source_hashes_lf": {
+            key: vr.canonical_digest(tmp_path / rel) for key, rel in vr.REFIT_SOURCES.items()
+        },
+    }
+    put(tmp_path, vr.WINDOWS_REFIT, json.dumps(refit).encode())
     vr.write_manifest(tmp_path)
     return tmp_path
 
@@ -269,15 +310,46 @@ def test_write_manifest_requires_prediction_arrays(tmp_path: Path):
         vr.write_manifest(tmp_path)
 
 
-def test_real_manifest_survives_crlf_checkout(tmp_path: Path):
-    """Copy the real covered text files with CRLF endings: the digests must still match."""
-    files = json.loads((ROOT / vr.MANIFEST).read_text())["files"]
-    shutil.copy(ROOT / vr.MANIFEST, put(tmp_path, vr.MANIFEST, b""))
+def test_release_manifest_survives_crlf_checkout(repo: Path):
+    files = json.loads((repo / vr.MANIFEST).read_text())["files"]
     for rel in files:
-        data = (ROOT / rel).read_bytes()
         if vr.is_text(rel):
-            data = vr.lf(data).replace(b"\n", b"\r\n")
-        put(tmp_path, rel, data)
-    errors: list[str] = []
-    assert vr.check_release_manifest(tmp_path, errors, []) == len(files)
-    assert errors == []
+            put(repo, rel, vr.lf((repo / rel).read_bytes()).replace(b"\n", b"\r\n"))
+    assert failures(repo) == []
+
+
+def test_selector_archive_cannot_be_deleted_and_rehashed(repo: Path):
+    rel = f"{vr.SELECTOR_DIR}/id_rotation0_implied.npz"
+    path = repo / vr.MANIFEST
+    release = json.loads(path.read_bytes())
+    del release["files"][rel]
+    path.write_text(json.dumps(release))
+    (repo / rel).unlink()
+    assert any(rel in error for error in failures(repo))
+    with pytest.raises(vr.ReleaseError, match=rel):
+        vr.write_manifest(repo)
+
+
+def test_selector_archive_is_hashed_as_binary(repo: Path):
+    path = repo / vr.SELECTOR_DIR / "events.npz"
+    path.write_bytes(vr.lf(path.read_bytes()))
+    assert "altered: ml/artifacts/selector/events.npz" in failures(repo)
+
+
+def test_linux_refit_requires_coverage_and_accepts_numerical_differences(repo: Path):
+    report = json.loads((repo / vr.WINDOWS_REFIT).read_bytes())
+    report.update(platform="Linux-x86_64", require_identical=False, levels={"different": 1})
+    report["archives"][Path(PREDICTIONS).name]["level"] = "different"
+    put(repo, vr.LINUX_REFIT, json.dumps(report).encode())
+    assert any(vr.LINUX_REFIT in error for error in failures(repo))
+    vr.write_manifest(repo)
+    assert failures(repo) == []
+    (repo / vr.LINUX_REFIT).unlink()
+    assert any(vr.LINUX_REFIT in error for error in failures(repo))
+
+
+@pytest.mark.parametrize("rel", [vr.WINDOWS_REFIT, vr.LINUX_REFIT])
+def test_refit_failure_diagnostic_is_not_release_evidence(repo: Path, rel: str):
+    put(repo, rel, b'{"failure":{"stage":"fit"}}')
+    vr.write_manifest(repo)
+    assert f"{rel}: does not record a successful refit comparison" in failures(repo)
