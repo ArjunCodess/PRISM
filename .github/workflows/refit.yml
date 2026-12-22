@@ -1,0 +1,73 @@
+name: Linux refit
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  refit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      ZENODO_URL: https://zenodo.org/api/records/4463683/files/Collision%20Avoidance%20Challenge%20-%20Dataset.zip/content
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the digest-pinned research image
+        run: docker build --pull --file Dockerfile.research --tag prism-refit .
+      - name: Read the recorded Zenodo checksum
+        id: provenance
+        run: |
+          checksum=$(jq -er '."zenodo_4463683.zip"' ml/artifacts/fmts_review/input_provenance.json)
+          echo "sha256=$checksum" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/prism-input/zenodo_4463683.zip
+          key: prism-zenodo-4463683-${{ steps.provenance.outputs.sha256 }}
+      - name: Download and verify the Zenodo ZIP
+        shell: bash
+        env:
+          ZENODO_SHA256: ${{ steps.provenance.outputs.sha256 }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/prism-report"
+          stage="download_setup"
+          record_failure() {
+            local exit_code="$1"
+            if (( exit_code != 0 )); then
+              jq -n --arg stage "$stage" --argjson exit_code "$exit_code" \
+                --arg command "$2" \
+                --arg url "$ZENODO_URL" --arg sha256 "$ZENODO_SHA256" \
+                --slurpfile config "$GITHUB_WORKSPACE/experiments/fmts_review.json" \
+                '{failure: {stage: $stage, exit_code: $exit_code, command: $command},
+                  zenodo_url: $url, expected_zenodo_sha256: $sha256,
+                  seeds: $config[0].redraw_seeds}' \
+                > "$RUNNER_TEMP/prism-report/refit_linux.json"
+            fi
+          }
+          trap 'record_failure "$?" "$BASH_COMMAND"' EXIT
+          input_dir="$RUNNER_TEMP/prism-input"
+          mkdir -p "$input_dir"
+          cd "$input_dir"
+          if ! printf '%s  zenodo_4463683.zip\n' "$ZENODO_SHA256" | sha256sum --check --status; then
+            stage="download"
+            curl --fail --location --retry 3 --output zenodo_4463683.zip.partial "$ZENODO_URL"
+            stage="archive_checksum"
+            printf '%s  zenodo_4463683.zip.partial\n' "$ZENODO_SHA256" | sha256sum --check
+            stage="archive_install"
+            mv zenodo_4463683.zip.partial zenodo_4463683.zip
+          fi
+      - name: Compare Linux refits with the shipped archives
+        run: |
+          mkdir -p "$RUNNER_TEMP/prism-report"
+          docker run --rm --network none --user "$(id -u):$(id -g)" --env HOME=/tmp \
+            --mount "type=bind,src=$RUNNER_TEMP/prism-input,dst=/input,readonly" \
+            --mount "type=bind,src=$RUNNER_TEMP/prism-report,dst=/output" \
+            prism-refit --zenodo-zip /input/zenodo_4463683.zip --report /output/refit_linux.json
+      - name: Upload the comparison, including divergent results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: linux-refit-comparison
+          path: ${{ runner.temp }}/prism-report/refit_linux.json
+          if-no-files-found: error
