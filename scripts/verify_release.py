@@ -65,7 +65,9 @@ ROUND3_REPORTS = (
     "experiments/alert_audit.json",
     "experiments/ensemble_audit.json",
     "experiments/platform_probe.json",
+    "experiments/rt3_analyses.json",
     "experiments/temporal_proxy.json",
+    "experiments/xplat_windows.json",
 )
 ROUND3_ARTIFACTS = (
     f"{ALERT_AUDIT_DIR}/operating_points.tsv",
@@ -76,10 +78,15 @@ ROUND3_DOCS = (
     "docs/ALERT_AUDIT.md",
     "docs/BIBLIOGRAPHY_CHECK.md",
     "docs/ENSEMBLE_AUDIT.md",
+    "docs/LITERATURE_R3.md",
     "docs/NOVELTY.md",
     "docs/PLATFORM_DETERMINISM.md",
     "docs/RED_TEAM_R3.md",
+    "docs/RT3_ANALYSES.md",
     "docs/TEMPORAL_PROXY.md",
+    "docs/WSL_DOCKER_DIAGNOSIS.md",
+    "docs/XPLAT_DETERMINISM.md",
+    "paper/refs_r3.bib",
 )
 REQUIRED_EVIDENCE = (
     "experiments/fmts_review.json",
