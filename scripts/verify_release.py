@@ -5,7 +5,10 @@ Default: verify, with no network, that every file listed in
 prediction array and report in ``ml/artifacts/fmts_review`` is covered, and that
 the manifests already shipped with the evidence (``artifact_hashes.json``,
 ``table_manifest.json`` and ``paper/build_manifest.json``) match the files they
-describe. It never downloads data, audits sources or refits models.
+describe. It never downloads data, audits sources or refits models. The round 3 audit
+reports, their saved arrays and tables, and the documents that state their results are
+required evidence too, and the paper build manifest must record every TeX document
+(main, supplement and the four-page workshop version) with its inputs and BibTeX database.
 
 Line endings: text files are hashed after normalising CRLF to LF, so a Git
 checkout with either ending gives the same digest. Manifests recorded on Windows
@@ -13,6 +16,13 @@ hash CRLF working-tree bytes, so for those entries either the LF or the CRLF for
 of a text file is accepted. Binary files (npz, pdf, png, joblib) are hashed as is.
 
 Use ``--write-manifest`` only to refresh the release manifest on purpose.
+
+Tolerance mode (``--tolerance-refit DIR``) is an additional, opt-in check for a refit made
+on another platform (a kept ``refit_compare.py --output-dir``). It compares that refit with
+the shipped archives using ``ml/src/platform_tolerance.py``: float arrays within
+``--atol``/``--rtol``, discrete arrays exactly, and a changed policy selection only when it
+was a near tie (``--min-selection-margin``). It never replaces byte identity of the
+shipped evidence, which the default checks still require.
 """
 
 from __future__ import annotations
@@ -32,17 +42,44 @@ SELECTOR_DIR = "ml/artifacts/selector"
 SELECTOR_CONFIG = "experiments/selector_config.json"
 WINDOWS_REFIT = "experiments/refit_windows.json"
 LINUX_REFIT = "experiments/refit_linux.json"
+# Second Linux refit (WSL2 on the Windows host CPU), described in docs/PLATFORM_DETERMINISM.md.
+# Its archives were not retained; the report is validated like the CI one.
+LINUX_WSL_REFIT = "experiments/refit_linux_wsl.json"
 FIT_SENSITIVITY = "experiments/fit_sensitivity.json"
 FLOOR_AUDIT = "experiments/floor_audit.json"
 SCHEMA = 1
-TEXT_SUFFIXES = {".json", ".tex", ".bib", ".py", ".md", ".txt", ".yml", ".yaml", ".toml"}
-PAPER_SOURCES = ("paper/main.tex", "paper/supplement.tex")
+TEXT_SUFFIXES = {".json", ".tex", ".bib", ".py", ".md", ".txt", ".yml", ".yaml", ".toml", ".tsv"}
+PAPER_SOURCES = ("paper/main.tex", "paper/supplement.tex", "paper/workshop4.tex")
 PAPER_PDFS = tuple(source.removesuffix(".tex") + ".pdf" for source in PAPER_SOURCES)
 ANALYSIS_REPORTS = (
     "experiments/atom_shift.json",
     "experiments/review_budget.json",
     FLOOR_AUDIT,
     "experiments/selector.json",
+)
+# Round 3 audits: reports, the saved arrays and tables they are replayed from, and the
+# documents that state their results. All are exploratory; hashing them pins what was claimed.
+ALERT_AUDIT_DIR = "ml/artifacts/alert_audit"
+ENSEMBLE_DIR = "ml/artifacts/ensemble"
+ROUND3_REPORTS = (
+    "experiments/alert_audit.json",
+    "experiments/ensemble_audit.json",
+    "experiments/platform_probe.json",
+    "experiments/temporal_proxy.json",
+)
+ROUND3_ARTIFACTS = (
+    f"{ALERT_AUDIT_DIR}/operating_points.tsv",
+    f"{ALERT_AUDIT_DIR}/thresholds.tsv",
+    f"{ENSEMBLE_DIR}/esa_seed42.npz",
+)
+ROUND3_DOCS = (
+    "docs/ALERT_AUDIT.md",
+    "docs/BIBLIOGRAPHY_CHECK.md",
+    "docs/ENSEMBLE_AUDIT.md",
+    "docs/NOVELTY.md",
+    "docs/PLATFORM_DETERMINISM.md",
+    "docs/RED_TEAM_R3.md",
+    "docs/TEMPORAL_PROXY.md",
 )
 REQUIRED_EVIDENCE = (
     "experiments/fmts_review.json",
@@ -51,8 +88,12 @@ REQUIRED_EVIDENCE = (
     SELECTOR_CONFIG,
     WINDOWS_REFIT,
     LINUX_REFIT,
+    LINUX_WSL_REFIT,
     FIT_SENSITIVITY,
     *ANALYSIS_REPORTS,
+    *ROUND3_REPORTS,
+    *ROUND3_ARTIFACTS,
+    *ROUND3_DOCS,
 )
 REFIT_SOURCES = {
     "config_sha256": "experiments/fmts_review.json",
@@ -64,6 +105,8 @@ COVERED_GLOBS = (
     f"{EVIDENCE_DIR}/*.npz",
     f"{EVIDENCE_DIR}/*.json",
     f"{SELECTOR_DIR}/*.npz",
+    f"{ALERT_AUDIT_DIR}/*",
+    f"{ENSEMBLE_DIR}/*",
     *REQUIRED_EVIDENCE,
 )
 
@@ -211,6 +254,11 @@ def paper_inputs(root: Path) -> tuple[set[str], set[str]]:
             if rel not in visited:
                 visited.add(rel)
                 pending.append(rel)
+        # BibTeX databases change the rendered references, so they are build inputs too.
+        for names in re.findall(r"\\bibliography\{([^}]+)\}", text):
+            for name in filter(None, (part.strip() for part in names.split(","))):
+                path = (root / "paper" / name).with_suffix(".bib").resolve()
+                inputs.add(path.relative_to(root.resolve()).as_posix())
         for name in re.findall(r"\\includegraphics(?:\[[^\]]*\])?\{([^}]+)\}", text):
             path = (root / "paper" / name).resolve()
             figures.add(path.relative_to(root.resolve()).as_posix())
@@ -363,7 +411,26 @@ def verify(root: Path = ROOT) -> tuple[list[str], list[str], int]:
     n += check_internal_manifests(root, errors)
     check_refit_report(root, WINDOWS_REFIT, errors)
     check_refit_report(root, LINUX_REFIT, errors)
+    check_refit_report(root, LINUX_WSL_REFIT, errors)
     return errors, warnings, n
+
+
+def verify_tolerance(
+    root: Path,
+    refit_dir: Path,
+    atol: float,
+    rtol: float,
+    min_margin: float,
+) -> dict:
+    """Tolerance comparison of a cross-platform refit directory with the shipped archives."""
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "ml/src"))
+    import platform_tolerance
+
+    if not refit_dir.is_dir():
+        raise ReleaseError(f"tolerance refit directory not found: {refit_dir}")
+    return platform_tolerance.verify_directory(
+        root / EVIDENCE_DIR, refit_dir, atol=atol, rtol=rtol, min_margin=min_margin
+    )
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -373,6 +440,21 @@ def main(argv: list[str] | None = None) -> int:
         "--write-manifest", action="store_true", help="refresh the release manifest, then verify"
     )
     parser.add_argument("--strict", action="store_true", help="treat uncovered files as failures")
+    tolerance = parser.add_argument_group("tolerance mode (cross-platform refit, opt-in)")
+    tolerance.add_argument(
+        "--tolerance-refit",
+        type=Path,
+        help="refit output directory to compare with the shipped archives within tolerances",
+    )
+    tolerance.add_argument("--atol", type=float, default=1e-6, help="absolute float tolerance")
+    tolerance.add_argument("--rtol", type=float, default=1e-6, help="relative float tolerance")
+    tolerance.add_argument(
+        "--min-selection-margin",
+        type=float,
+        default=0.01,
+        help="a changed selection is accepted only below this relative key margin",
+    )
+    tolerance.add_argument("--tolerance-report", type=Path, help="write the tolerance report")
     args = parser.parse_args(argv)
     root = args.root.resolve()
     if args.write_manifest:
@@ -392,6 +474,34 @@ def main(argv: list[str] | None = None) -> int:
         print(f"release verification failed: {len(errors)} problem(s)", file=sys.stderr)
         return 1
     print(f"release verification passed: {checked} hashes matched, offline")
+    if args.tolerance_refit is None:
+        return 0
+    try:
+        result = verify_tolerance(
+            root,
+            args.tolerance_refit.resolve(),
+            args.atol,
+            args.rtol,
+            args.min_selection_margin,
+        )
+    except (ReleaseError, OSError, ValueError, KeyError) as exc:
+        print(f"FAIL: tolerance verification: {exc}", file=sys.stderr)
+        return 1
+    if args.tolerance_report is not None:
+        args.tolerance_report.parent.mkdir(parents=True, exist_ok=True)
+        args.tolerance_report.write_text(
+            json.dumps(result, indent=2, allow_nan=False) + "\n", encoding="utf-8", newline="\n"
+        )
+    summary = (
+        f"{result['archives_within_tolerance']}/{result['expected_archives']} archives within "
+        f"atol={result['atol']:g} rtol={result['rtol']:g}; selections {result['selection_counts']}"
+    )
+    if not result["passed"]:
+        for line in result["errors"][:20]:
+            print(f"FAIL: tolerance: {line}", file=sys.stderr)
+        print(f"tolerance verification failed: {summary}", file=sys.stderr)
+        return 1
+    print(f"tolerance verification passed: {summary}")
     return 0
 
 

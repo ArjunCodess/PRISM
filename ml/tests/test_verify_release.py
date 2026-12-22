@@ -43,6 +43,9 @@ def repo(tmp_path: Path) -> Path:
     for rel in vr.ANALYSIS_REPORTS:
         put(tmp_path, rel, b'{"analysis": true}\r\n')
     put(tmp_path, vr.FIT_SENSITIVITY, b'{"fit_sensitivity": true}\r\n')
+    for rel in (*vr.ROUND3_REPORTS, *vr.ROUND3_DOCS, *vr.ROUND3_ARTIFACTS):
+        text = rel.endswith((".json", ".md", ".tsv"))
+        put(tmp_path, rel, b"round 3\tevidence\r\n" if text else b"PK\x03\x04\r\n\x00binary")
     put(tmp_path, "paper/fmts_review_table.tex", b"a & b\\\\\r\n")
     put(
         tmp_path,
@@ -54,6 +57,8 @@ def repo(tmp_path: Path) -> Path:
     put(tmp_path, "paper/main.pdf", b"%PDF-1.5\r\nbinary\r\n")
     put(tmp_path, "paper/supplement.tex", b"% supplement\r\n")
     put(tmp_path, "paper/supplement.pdf", b"%PDF-1.5\r\nbinary\r\n")
+    put(tmp_path, "paper/workshop4.tex", b"% workshop\r\n")
+    put(tmp_path, "paper/workshop4.pdf", b"%PDF-1.5\r\nworkshop\r\n")
     put(tmp_path, "docs/figures/fmts-remedy-decomposition.png", b"\x89PNG\r\n\x1a\nbinary")
     table = {
         "source_sha256": sha(tmp_path, f"{OUT}/esa_seed42.json"),
@@ -71,7 +76,13 @@ def repo(tmp_path: Path) -> Path:
         "artifacts": {
             n: {"sha256": sha(tmp_path, f"paper/{n}")}
             for n in (
-                "main.tex", "main.pdf", "supplement.tex", "supplement.pdf", "audit_results.tex"
+                "main.tex",
+                "main.pdf",
+                "supplement.tex",
+                "supplement.pdf",
+                "workshop4.tex",
+                "workshop4.pdf",
+                "audit_results.tex",
             )
         },
         "figures": {FIGURE: {"sha256": sha(tmp_path, FIGURE)}},
@@ -112,6 +123,8 @@ def repo(tmp_path: Path) -> Path:
     linux.update(platform="Linux-6.8-x86_64", require_identical=False, levels={"different": 1})
     linux["archives"][Path(PREDICTIONS).name]["level"] = "different"
     put(tmp_path, vr.LINUX_REFIT, json.dumps(linux).encode())
+    linux["platform"] = "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39"
+    put(tmp_path, vr.LINUX_WSL_REFIT, json.dumps(linux).encode())
     vr.write_manifest(tmp_path)
     return tmp_path
 
@@ -417,8 +430,194 @@ def test_linux_refit_divergence_cannot_hide_inconsistent_totals(repo: Path):
     assert any("totals disagree" in error for error in failures(repo))
 
 
-@pytest.mark.parametrize("rel", [vr.WINDOWS_REFIT, vr.LINUX_REFIT])
+@pytest.mark.parametrize("rel", [vr.WINDOWS_REFIT, vr.LINUX_REFIT, vr.LINUX_WSL_REFIT])
 def test_refit_failure_diagnostic_is_not_release_evidence(repo: Path, rel: str):
     put(repo, rel, b'{"failure":{"stage":"fit"}}')
     vr.write_manifest(repo)
     assert f"{rel}: does not record a successful refit comparison" in failures(repo)
+
+
+# Round 3: audit reports, their saved arrays and tables, documents, the WSL refit report,
+# the workshop paper and the bibliography are all release evidence.
+
+ROUND3 = (*vr.ROUND3_REPORTS, *vr.ROUND3_ARTIFACTS, *vr.ROUND3_DOCS, vr.LINUX_WSL_REFIT)
+
+
+@pytest.mark.parametrize("rel", ROUND3)
+def test_round3_evidence_cannot_be_dropped_altered_or_deleted(repo: Path, rel: str):
+    assert rel in vr.REQUIRED_EVIDENCE
+    path = repo / vr.MANIFEST
+    original = path.read_bytes()
+    manifest = json.loads(original)
+    del manifest["files"][rel]
+    path.write_text(json.dumps(manifest))
+    assert f"required evidence is absent from release manifest: {rel}" in failures(repo)
+    path.write_bytes(original)
+    data = bytearray((repo / rel).read_bytes())
+    data[len(data) // 2] ^= 0x01
+    (repo / rel).write_bytes(bytes(data))
+    assert any(f"altered: {rel}" in line for line in failures(repo))
+    (repo / rel).unlink()
+    with pytest.raises(vr.ReleaseError, match=rel):
+        vr.write_manifest(repo)
+
+
+def test_round3_tables_are_text_and_line_ending_independent(repo: Path):
+    rel = vr.ROUND3_ARTIFACTS[0]
+    assert rel.endswith(".tsv") and vr.is_text(rel)
+    (repo / rel).write_bytes(vr.lf((repo / rel).read_bytes()))
+    assert failures(repo) == []
+
+
+def test_new_file_in_round3_artifact_directory_warns(repo: Path):
+    put(repo, f"{vr.ENSEMBLE_DIR}/extra_seed.npz", b"new")
+    errors, warnings, _ = vr.verify(repo)
+    assert errors == [] and any("extra_seed.npz" in line for line in warnings)
+
+
+def test_wsl_refit_must_be_a_linux_comparison(repo: Path):
+    report = json.loads((repo / vr.LINUX_WSL_REFIT).read_bytes())
+    report["platform"] = "Windows-10"
+    put(repo, vr.LINUX_WSL_REFIT, json.dumps(report).encode())
+    vr.write_manifest(repo)
+    assert f"{vr.LINUX_WSL_REFIT}: expected a Linux comparison" in failures(repo)
+
+
+@pytest.mark.parametrize("name", ["workshop4.tex", "workshop4.pdf"])
+def test_build_manifest_must_record_the_workshop_paper(repo: Path, name: str):
+    path = repo / "paper/build_manifest.json"
+    build = json.loads(path.read_text())
+    del build["artifacts"][name]
+    path.write_text(json.dumps(build))
+    assert f"paper/build_manifest.json: does not record paper/{name}" in failures(repo)
+
+
+def test_bibliography_is_a_recorded_paper_input(repo: Path):
+    main = repo / "paper/main.tex"
+    main.write_bytes(
+        main.read_bytes() + b"\\bibliographystyle{plainnat}\r\n\\bibliography{refs}\r\n"
+    )
+    put(repo, "paper/refs.bib", b"@misc{x}\r\n")
+    inputs, _ = vr.paper_inputs(repo)
+    assert "paper/refs.bib" in inputs
+    path = repo / "paper/build_manifest.json"
+    build = json.loads(path.read_text())
+    build["artifacts"]["main.tex"] = {"sha256": sha(repo, "paper/main.tex")}
+    path.write_text(json.dumps(build))
+    vr.write_manifest(repo)
+    assert "paper/build_manifest.json: does not record paper/refs.bib" in failures(repo)
+    build["artifacts"]["refs.bib"] = {"sha256": sha(repo, "paper/refs.bib")}
+    path.write_text(json.dumps(build))
+    vr.write_manifest(repo)
+    assert failures(repo) == []
+    (repo / "paper/refs.bib").write_bytes(b"@misc{y}\r\n")
+    assert any("refs.bib" in line for line in failures(repo))
+
+
+def test_real_build_manifest_records_workshop_and_bibliography():
+    artifacts = json.loads((ROOT / "paper/build_manifest.json").read_text())["artifacts"]
+    assert {"workshop4.tex", "workshop4.pdf", "references.bib"} <= set(artifacts)
+    assert artifacts["workshop4.pdf"]["pages"] == 4
+
+
+# Tolerance mode (opt-in cross-platform comparison); byte identity above is unchanged.
+
+
+def real_evidence(repo: Path) -> dict:
+    """Replace the fixture's placeholder archive with a real one and re-record every hash."""
+    import numpy as np
+
+    arrays = {
+        "event_id": np.arange(3),
+        "y": np.array([-30.0, -10.0, -5.0]),
+        "direct": np.array([-20.0, -11.0, -6.0]),
+        "direct_set_review": np.array([False, True, True]),
+    }
+    np.savez_compressed(repo / PREDICTIONS, **arrays)
+    candidates = [
+        {
+            "parameters": [0.95, 1.0, True],
+            "validation": {"esa_loss": 0.7, "decision_cost": 0.05, "nonfloor_mae": 2.9},
+        },
+        {
+            "parameters": [0.9, 1.0, True],
+            "validation": {"esa_loss": 0.7, "decision_cost": 0.05, "nonfloor_mae": 3.0},
+        },
+    ]
+    report = {
+        "selection": {
+            "decision_parameters": [0.95, 1.0, True],
+            "old_mae_threshold": 0.15,
+            "candidates": candidates,
+        }
+    }
+    put(repo, f"{OUT}/esa_seed42.json", json.dumps(report).encode())
+    table = json.loads((repo / f"{OUT}/table_manifest.json").read_bytes())
+    table["source_sha256"] = sha(repo, f"{OUT}/esa_seed42.json")
+    put(repo, f"{OUT}/table_manifest.json", json.dumps(table).encode())
+    hashes = json.loads((repo / f"{OUT}/artifact_hashes.json").read_bytes())
+    hashes = {name: sha(repo, f"{OUT}/{name}") for name in hashes}
+    put(repo, f"{OUT}/artifact_hashes.json", json.dumps(hashes).encode())
+    vr.write_manifest(repo)
+    assert failures(repo) == []
+    return {"arrays": arrays, "report": report}
+
+
+def refit_dir(repo: Path, evidence: dict, **changes) -> Path:
+    import numpy as np
+
+    out = repo.parent / "refit" / "esa"
+    out.mkdir(parents=True, exist_ok=True)
+    np.savez_compressed(out / Path(PREDICTIONS).name, **{**evidence["arrays"], **changes})
+    (out / "esa_seed42.json").write_text(json.dumps(evidence["report"]), encoding="utf-8")
+    return out.parent
+
+
+def test_tolerance_mode_is_opt_in(repo: Path, capsys):
+    assert vr.main(["--root", str(repo), "--strict"]) == 0
+    assert "tolerance" not in capsys.readouterr().out
+
+
+def test_tolerance_mode_accepts_float_noise_refit(repo: Path, capsys):
+    evidence = real_evidence(repo)
+    refit = refit_dir(repo, evidence, direct=evidence["arrays"]["direct"] + 1e-9)
+    report = repo.parent / "tolerance.json"
+    argv = ["--root", str(repo), "--strict", "--tolerance-refit", str(refit)]
+    assert vr.main([*argv, "--tolerance-report", str(report)]) == 0
+    assert "tolerance verification passed: 1/1 archives" in capsys.readouterr().out
+    recorded = json.loads(report.read_text(encoding="utf-8"))
+    assert recorded["passed"] and recorded["atol"] == 1e-6 and recorded["rtol"] == 1e-6
+
+
+def test_tolerance_mode_rejects_large_differences(repo: Path, capsys):
+    evidence = real_evidence(repo)
+    refit = refit_dir(repo, evidence, direct=evidence["arrays"]["direct"] + 0.2)
+    assert vr.main(["--root", str(repo), "--tolerance-refit", str(refit)]) == 1
+    err = capsys.readouterr().err
+    assert "out of tolerance" in err and "tolerance verification failed" in err
+    assert vr.main(["--root", str(repo), "--tolerance-refit", str(refit), "--atol", "0.5"]) == 0
+
+
+def test_tolerance_mode_checks_selection_margin(repo: Path, capsys):
+    evidence = real_evidence(repo)
+    changed = json.loads(json.dumps(evidence["report"]))
+    changed["selection"]["decision_parameters"] = [0.9, 1.0, True]  # 3.3% behind on MAE
+    refit = refit_dir(repo, {**evidence, "report": changed})
+    argv = ["--root", str(repo), "--tolerance-refit", str(refit)]
+    assert vr.main(argv) == 1
+    assert "decision_parameters changed beyond the near-tie margin" in capsys.readouterr().err
+    assert vr.main([*argv, "--min-selection-margin", "0.05"]) == 0
+
+
+def test_tolerance_mode_does_not_replace_byte_identity(repo: Path, capsys):
+    evidence = real_evidence(repo)
+    refit = refit_dir(repo, evidence)
+    (repo / "paper/main.pdf").write_bytes(b"corrupt")
+    assert vr.main(["--root", str(repo), "--tolerance-refit", str(refit)]) == 1
+    assert "paper/main.pdf" in capsys.readouterr().err
+
+
+def test_tolerance_mode_requires_refit_directory(repo: Path, capsys):
+    missing = repo.parent / "absent"
+    assert vr.main(["--root", str(repo), "--tolerance-refit", str(missing)]) == 1
+    assert "tolerance refit directory not found" in capsys.readouterr().err
