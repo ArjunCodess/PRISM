@@ -1,6 +1,6 @@
 # Pinned dependencies for the offline release gate and research tests (CI, CPython 3.14).
-# FMTS runtime pins are shared with experiments/requirements-fmts-review.txt.
-numpy==2.4.0
+# FMTS runtime follows the historical requirements-fmts-review.txt except for NumPy.
+numpy==2.4.6
 pandas==2.3.3
 scipy==1.16.3
 scikit-learn==1.8.0
