@@ -2,7 +2,7 @@
 
 The FMTS review revision is on `main`. The exact FMTS submission is `091d7c49fa74d28405c4cb1c9cfff4b9ab793712`, preserved by annotated tag `fmts-2026-submitted` and the submitted package.
 
-**Reading this record.** Sections are labelled by date and state. *Historical* sections describe a commit or runtime as it was and are not edited. The round 2 section below is current but covers files that are generated in the working tree and not yet committed. Pins: `experiments/requirements-fmts-review.txt` (`numpy==2.4.0`) is the historical recorded runtime. `experiments/release-requirements.txt` is active and now pins `numpy==2.4.6`, with every other pin unchanged. The exhibit model, API and website remain the frozen August 2026 bundle.
+**Reading this record.** Sections are labelled by date and state. *Historical* sections describe a commit or runtime as it was and are not edited. The round 2 sections below were written in the working tree before commit `c0438af`, which contains those files. Where one of them says "not committed", "not run" or "TODO" about Linux, it is superseded by the Linux section after the final build verification. Pins: `experiments/requirements-fmts-review.txt` (`numpy==2.4.0`) is the historical recorded runtime. `experiments/release-requirements.txt` is active and now pins `numpy==2.4.6`, with every other pin unchanged. The exhibit model, API and website remain the frozen August 2026 bundle.
 
 ## Offline replay and exploratory analyses
 
@@ -51,7 +51,7 @@ The findings use the saved revision reports and prediction arrays. Tests in `ml/
 ### Open items
 
 - **GitHub-hosted run: passed at `934cb6b` (corrected 22 December).** GitHub rejected `.github/workflows/research.yml` at `0f09786` before any job started, because the unquoted install command on line 20 contained `:all: -r`, which YAML read as mapping syntax. The corrected workflow then ran as [run 50827746315](https://github.com/ArjunCodess/PRISM/actions/runs/50827746315) on 21 December 2026 at `934cb6bd77c043c71a61a85c528f90a3546542e4`. Every step succeeded: pinned install, `verify_release.py --strict`, `ruff check .`, `pytest ml/tests`, `reproduce.py`, and the audit render with a TeX diff. It ran the pins committed at that point (`numpy==2.4.0`). It covers verification, lint, tests and replay, not a refit, and it predates every round 2 file. The earlier text here and in the README called this run pending. That was out of date.
-- TODO, not run: a refit on Linux, author verification, and any test that compares one ranking with another.
+- Open: author verification and any test that compares one ranking with another. (A refit on Linux was listed here as not run. It ran on 22 December and differed in all 66 archives; see the Linux section.)
 - The first full test run of this pass had 7 failures, all `OSError`, in tests that write temporary files. The system drive had 1.3 GB free of 586 GB. Low disk space is the likely cause, not a confirmed one. The affected files passed when rerun without code changes, and the complete rerun is the one in the table.
 
 ## Round 2 evidence, 22 December 2026 (working tree, not committed)
@@ -147,11 +147,11 @@ Limits: no chronological or object-pair validation, and intervals are not adjust
 
 The new environment refitted the frozen protocol and compared every archive with the shipped file: **66 of 66 archives and 4,424 arrays byte-identical** (6 ESA, 60 simulation), with `--require-identical`. The selected policies, high calls and metrics match in every archive. All three input hashes matched. This supports determinism on one machine under NumPy 2.4.6, as the 21 December run did under 2.4.0. It is not independent replication.
 
-**Linux has not run.** `Dockerfile.research` (a digest-pinned Python 3.14.0 slim image, no data inside) and `.github/workflows/refit.yml` (manual trigger, read-only permissions) exist in the working tree, are not on `main`, and have never run. `experiments/refit_linux.json` does not exist. It will be the downloaded workflow output, never written by hand, and differences will be published as measured.
+**Linux (when this section was written, superseded).** `Dockerfile.research` (a digest-pinned Python 3.14.0 slim image, no data inside) and `.github/workflows/refit.yml` (manual trigger, read-only permissions) existed in the working tree and had not been triggered. `experiments/refit_linux.json` had to be the downloaded workflow output, never written by hand, with differences published as measured. The result is in the Linux section below.
 
 ### Not run in the documentation pass (historical; see the review-correction pass below)
 
-- The Linux refit, and any hosted run of the round 2 files or the `numpy==2.4.6` pin.
+- The Linux refit, and any hosted run of the round 2 files or the `numpy==2.4.6` pin. (Both have since run; see the Linux section.)
 - The test files for A, B and C (25, 23 and 8 test functions), the full suite, `ruff`, `verify_release.py --strict`, `reproduce.py` and the manifest refresh. The lead owns those.
 - The replay and the render under the new pin. The two round 2 figures (`docs/figures/round2-floor.png`, `round2-selector.png`, from `scripts/render_round2.py`) were viewed but not re-rendered here, and their manifest coverage was not checked.
 - A committed check that event IDs carry no order, a ranking-to-ranking test, chronological or object-pair validation, and independent author verification.
@@ -172,7 +172,7 @@ Scope: wording and rendering only. No model was refitted and no analysis setting
 | `python -m ruff check .` | 0. |
 | `.venv` (not `.venv/r2`, which lacks FastAPI): `python -m pytest -p no:cacheprovider apps/api/tests` | 0. 4 passed. |
 
-Not run in this pass: the release manifest refresh, a hosted run, the Linux refit, and any refit.
+Not run in this pass: the release manifest refresh, a hosted run, the Linux refit, and any refit. (The hosted run and the Linux refit are in the Linux section.)
 
 ## Final build verification, 22 December 2026 (working tree, not committed)
 
@@ -185,7 +185,7 @@ Scope: integration checks after parts A to D finished. No analysis setting, mode
 | Selector fit stage with `selector.ARRAYS` pointed at a scratch directory, then the report from those arrays | 0. 67 s. All 20 archives (231 arrays) byte-identical to `ml/artifacts/selector`; the five redraws asserted equality with the shipped round 1 arrays; the report was byte-identical to `experiments/selector.json`. Block fits seed 42, redraws 42–46. |
 | `python scripts/refit_compare.py --zenodo-zip data/raw/zenodo_4463683.zip --output-dir <scratch> --require-identical --report <scratch>` | 0. 48 s. 66 of 66 archives and 4,424 arrays byte-identical, seeds 42–46. The report equals `experiments/refit_windows.json` except for the recorded command line. The 351 MB scratch work directory was deleted afterwards. |
 | `python scripts/render_round2.py` and `python scripts/render_audits.py`, both to scratch paths | 0. TeX and all three PNGs byte-identical to the shipped files. |
-| `python scripts/verify_release.py --write-manifest --strict` | 0. Before the refresh, strict verification failed on the altered hashes of `selector.json` and `floor_audit.json`. The refresh changed only those two entries. 263 hashes matched. It reports that `refit_linux.json` is absent. |
+| `python scripts/verify_release.py --write-manifest --strict` | 0. Before the refresh, strict verification failed on the altered hashes of `selector.json` and `floor_audit.json`. The refresh changed only those two entries. 263 hashes matched. It reported that `refit_linux.json` was absent; the file is now required evidence (see the Linux section). |
 | `./scripts/compile-paper.ps1` (run in a child PowerShell) | 0. Manuscript 11 pages, supplement 7, no overfull boxes and no undefined references; `paper/build_manifest.json` refreshed. All 18 pages were rendered at 70 dpi and inspected. Supplement page 5 is mostly blank because its tables float to pages 6 and 7. A first attempt that redirected all output streams inside PowerShell returned 1, because the script treats latexmk's stderr as an error under that redirection; this is not a build failure. |
 | `python scripts/verify_release.py --strict` after the rebuild | 0. 263 hashes matched. |
 | `python scripts/reproduce.py` | 0. Strict verification, then exact replay of `atom_shift.json`, `review_budget.json` and `selector.json`; floor audit and refit reports are hash-checked only. |
@@ -200,7 +200,112 @@ Scope: integration checks after parts A to D finished. No analysis setting, mode
 
 Consistency corrections in this pass: the README and this record quote training-table values for the scaling band at 54 or more (64.4% of 2,374 non-atom messages within 0.1), and the manuscript quotes the raw table (63.8% of 2,956). Both are correct, so the documents now name the table and give the raw value beside the training value. The same labelling was added to the sigma-scaling (4.9% training, 5.2% raw) and geometry (68.1% and 68.8% within 0.5) figures. The selector array count was corrected to 20 archives.
 
-Limits and items not done: no hosted run of the round 2 files or the 2.4.6 pin, no Linux refit (`refit.yml` must be on `main` and triggered; `refit_linux.json` stays absent until the workflow output is downloaded), no `pip install --dry-run` against PyPI (the environment was compared with the pins instead), no fresh-clone export, no commit or push. The floor audit was rerun once, not twice, and matched the shipped JSON byte for byte. Author verification remains open.
+Limits and items not done at that time (hosted run and Linux refit since done, see the Linux section): no hosted run of the round 2 files or the 2.4.6 pin, no Linux refit (`refit.yml` had to be on `main` and triggered), no `pip install --dry-run` against PyPI (the environment was compared with the pins instead), no fresh-clone export, no commit or push. The floor audit was rerun once, not twice, and matched the shipped JSON byte for byte. Author verification remains open.
+
+## Linux refit and hosted checks, 22 December 2026 (commit c0438af)
+
+Scope: evidence and wording only. No model, analysis setting, shipped archive or report changed, and `experiments/refit_linux.json` was not edited: it is the report downloaded from run 51012691381 (artifact `linux-refit-comparison`), SHA-256 `402b9a21d52baa5ffb529bb3efb31b69687fc3de81de697d69cf6d254e3d85c5`. It is required release evidence: `verify_release.py --strict` hashes it (264 hashes with this file) and fails if it is missing or altered.
+
+### What ran
+
+| Run | Result |
+|---|---|
+| [Hosted run 51012690577](https://github.com/ArjunCodess/PRISM/actions/runs/51012690577), workflow `research`, push at `c0438af` | Success, about 1 min 40 s. Pinned install, `verify_release.py --strict` with offline replay, Ruff, the research tests, and the audit and round 2 TeX comparisons all passed. It refits nothing. The selector and audit reports were recomputed on Linux from saved arrays that were fitted on Windows. |
+| [Hosted run 51012691381](https://github.com/ArjunCodess/PRISM/actions/runs/51012691381), workflow `Linux refit`, manual dispatch at `c0438af` | The job succeeded in about 12 min. In the digest-pinned image on an AMD EPYC 9V74 (4 logical CPUs) it ran `python scripts/refit_compare.py --zenodo-zip /input/zenodo_4463683.zip --report /output/refit_linux.json`, with no `--require-identical`, so a divergence does not fail the job. Seeds 42–46, 1,000 paired draws, input hashes equal to the Windows run's. |
+
+**A successful job is not a successful comparison.** The workflow exits 0 whenever the comparison finishes without an error and uploads the report, whatever it grades. The report grades all 66 archives *different*.
+
+### Measured counts
+
+Recomputed from the per-archive records by `scripts/render_round2.py` (`linux_inputs`) and pinned independently in `ml/tests/test_render_round2.py`.
+
+| Set | Archives | Arrays | Arrays differing | Selected policy changed | Model high-call sets matching | Archives where all match |
+|---|---:|---:|---:|---:|---:|---:|
+| All | 66 | 4,424 | 2,698 | 42 | 212 of 416 | 18 |
+| ESA | 6 | 384 | 248 | 4 | 24 of 36 | 1 |
+| Simulation | 60 | 4,040 | 2,450 | 38 | 188 of 380 | 17 |
+
+- Names, shapes and dtypes agree in every archive, and `event_id`, `y` and `persistence` are identical in all 66. The 1,726 arrays that agree are the rest.
+- A high-call set is the events a model forecasts at or above −6. The 42 changed policies are 56 changed parameters in total.
+- ESA, seed 42 official (guarded hurdle): non-floor MAE 3.192 → 3.218 (persistence 4.287, unchanged); false high calls 63 → 64 with the same true high calls; ESA loss 0.694 → 0.695 against persistence's unchanged 0.694, so the tie of the shipped fit is lost; paired ESA-loss interval [0,0] → [0,0.0032]. Direct regression's one true high call is lost (ESA loss undefined). Direct regression's high-risk coverage is 24.0% → 21.3% with marginal sets and 93.3% → 97.3% with category sets.
+- Local seed-42 test: guarded non-floor MAE 3.309 → 3.266. Redraw 44: the selected policy changed and the guarded non-floor MAE is 10.665 (shipped 3.661).
+- In no Linux ESA archive is the guarded hurdle's ESA loss below persistence's. The shipped ties in redraws 42, 43 and 46 are unchanged, redraw 44 now ties, and redraw 45 and the official events are slightly worse.
+
+### What this does and does not show
+
+- The Windows claim stays what it was: 66 of 66 archives byte-identical on one Windows machine (i7-14700K) under two NumPy pins. Byte equality is not platform-independent.
+- No cause is identified. The CPU, the operating system, the Linux-only `nvidia-nccl-cu13` 2.32.7 and the pip version differ together. The fit source and configuration are identical after line-ending normalization (the Windows checkout used CRLF), and every other package version matches. There is one Linux run, so whether Linux reproduces itself is untested.
+- The comparison covers the frozen FMTS protocol (6 ESA, 60 simulation archives). It is separate from the selector (its fit stage was not run on Linux, so its saved arrays remain Windows-fitted) and from the offline replay (hosted run 51012690577), which only recomputes reports from saved arrays.
+- Statements about which policy a redraw selected, and about exact ties, describe the shipped archives. The Linux archives are one fit each and add no independent evidence.
+
+### Verification of this pass
+
+| Command | Exit status and result |
+|---|---|
+| `gh run view 51012690577` and `gh run view 51012691381` | 0. Both `completed` with conclusion `success`, head `c0438afaa55ffed9b17e13c29986376789cf7fdf`, events `push` and `workflow_dispatch`. |
+| `sha256sum experiments/refit_linux.json` | `402b9a21…d85c5`, equal to the original download. The file is untracked at this point and was not edited. |
+| Analysis of the report with `python -I` scratch scripts (counts by dataset, array differences, policy changes, high-call checks, package and source-hash comparison with `refit_windows.json`) | 0. The counts above. The same counts are now recomputed by `render_round2.linux_inputs` and pinned in the tests, so the scratch scripts are not needed to reproduce them. |
+| `.venv/r2/Scripts/python.exe scripts/render_round2.py` | 0. No random draws. The TeX gained the Linux macros and Tables S13 and S14, and the input digest changed. Both round 2 PNGs are byte-identical to the shipped files, because their sources did not change. |
+| `.venv/r2/Scripts/python.exe -m pytest -p no:cacheprovider ml/tests/test_render_round2.py ml/tests/test_refit_compare.py ml/tests/test_render_audits.py ml/tests/test_build_manifest.py` | 0. 88 passed (31 in `test_render_round2.py`). The Linux report is now loaded when the module is imported, so a missing file fails the module instead of skipping assertions. New tests pin the download's SHA-256, command, seeds and environment comparison, the 66/4,424/2,698/42/212-of-416 counts recomputed independently, the totals check, the ESA statements against the shipped reports, and that no active document still calls the Linux refit pending. |
+| `ruff check` and `ruff format --check` on `scripts/render_round2.py` and `ml/tests/test_render_round2.py`; `mypy --ignore-missing-imports --follow-imports=silent scripts/render_round2.py` (`.venv`, since `.venv/r2` lacks mypy) | 0 and 0. Repository-wide `ruff check .` also reported one E501 in `ml/tests/test_fit_sensitivity.py`, a file outside this pass. |
+| `latexmk -g -pdf main.tex`, `pdflatex supplement.tex` twice, `python scripts/write_build_manifest.py` | 0. Manuscript 11 pages, supplement 7. No overfull boxes, undefined references or warnings (one 0.36 pt overfull box in a first draft of the supplement was removed by rewording). Manuscript pages 1 and 10 and supplement pages 5 and 7 were rendered and inspected; the other pages were not. |
+| `python scripts/verify_release.py --strict` | 0. 264 hashes matched, offline. Run after the final build; the release manifest was not edited in this pass, and the final build verifier owns its refresh. |
+
+## XGBoost seed and thread sensitivity, 22 December 2026 (exploratory, Windows)
+
+Scope: one secondary analysis, [fit_sensitivity.json](../experiments/fit_sensitivity.json), written by `scripts/fit_sensitivity.py`. No shipped archive, report or primary result changed. The command is `$env:OPENBLAS_NUM_THREADS = "1"; python scripts/fit_sensitivity.py --report experiments/fit_sensitivity.json` (the script refuses to start without that variable and refuses output inside `ml/artifacts` or `submissions`), run with `.venv/r2` (CPython 3.14.0, XGBoost 3.4.0, NumPy 2.4.6, pandas 2.3.3, SciPy 1.16.3, scikit-learn 1.8.0) on the Windows host (i7-14700K, 28 logical CPUs).
+
+**Design.** The frozen seed-42 split (asserted against `split_manifest.json`), labels, preprocessing, `fmts_review.fit_systems` code, hyperparameters, candidate grid and sigmoid-calibration seed (42) are fixed, and the policy is selected on the validation split only. Official events are reported, never used for selection. Only `random_state` and `n_jobs` of the three XGBoost regressors and the one classifier are overridden, and the report counts those four models in every run. The runs are XGBoost seeds 42–51 and 1042–1051 at 4 threads, with 1042–1044 flagged reviewer-probed, plus seed 42 at 1 and 2 threads: 22 runs, the recorded one (seed 42, 4 threads) once. It reproduces the shipped `esa_seed42` test and official arrays exactly (`baseline_verification.all_equal`).
+
+| Result (guarded hurdle against persistence) | Count |
+|---|---|
+| Official ESA loss over the 20 seeds (persistence 0.694) | 7 ties, 11 worse, 2 better (seeds 47 and 1044). Range 0.686–0.696. Group counts: seeds 42–51 4/5/1, seeds 1042–1051 3/6/1 |
+| Local-test ESA loss over the 20 seeds | 20 ties |
+| Overall MAE below persistence's (official and local test) | 20 of 20 |
+| Non-floor MAE below persistence's | 19 of 20. Seed 1044 selected threshold 0.3 and blend 0.75, and is +4.266 (official) and +5.431 (local test) above persistence |
+| Selected policy differs from the recorded one | 4 of 20 |
+| Seed 42, other thread counts | 1 thread ties; 2 threads does not (64 false high calls, loss 0.695) |
+| Reviewer-probed seeds | 1042 worse (0.695), 1043 worse (0.695), 1044 better (0.686) |
+
+**Caveats.** The analysis is exploratory and ran after the official labels had been examined. It varies two settings of one library on one machine, and the runs share one dataset and split, so the 20 seeds are not independent samples and the counts are not probabilities. The tie with persistence is the exact equality of two clipped scores, so one more false high call breaks it. The thread result is two runs with no repeat. The analysis names no cause for any difference. The Linux refit's official loss (0.695) lies inside the Windows range, but the Linux archives did not come from this analysis, so that says nothing about what differed on Linux. The earlier statements that ESA loss never improves hold for the five shipped redraws, not for every XGBoost seed.
+
+**Tests.** `ml/tests/test_fit_sensitivity.py` (11 tests: variants, override, baseline check, summaries, protected output, and the tracked report against the frozen reference) and three tests in `ml/tests/test_render_round2.py`, which recompute the counts above from the per-run records without the renderer's helpers, check the report's own summary and the Linux comparison, and check the manuscript wording. `scripts/render_round2.py` renders Tables S15 and S16 and the `\RoundSens*` macros.
+
+**Verification of this pass.**
+
+| Command | Exit status and result |
+|---|---|
+| Counts from `experiments/fit_sensitivity.json` with a `python -I` scratch script | 0. 22 runs; official loss 7 ties, 11 worse, 2 better over the 20 seeds; local test 20 ties; overall MAE lower in 20; non-floor MAE higher only at seed 1044. The same counts are pinned in the tests, so the script is not needed to reproduce them. |
+| `.venv/r2/Scripts/python.exe scripts/render_round2.py` | 0. TeX gains the `\RoundSens*` macros and Tables S15 and S16. Both PNGs unchanged. |
+| `.venv/r2/Scripts/python.exe -m pytest -p no:cacheprovider ml/tests/test_render_round2.py ml/tests/test_fit_sensitivity.py ml/tests/test_refit_compare.py ml/tests/test_render_audits.py ml/tests/test_build_manifest.py` | 0. 102 passed. |
+| `ruff check` on `scripts/render_round2.py` and `ml/tests/test_render_round2.py` | 0. |
+| `latexmk -g -pdf main.tex`, `pdflatex supplement.tex` twice, `python scripts/write_build_manifest.py` | 0. Manuscript 11 pages, supplement 8. No overfull boxes, undefined references or warnings. Manuscript pages 10 and 11 and supplement pages 7 and 8 were rendered and inspected; the other pages were not. |
+| `python scripts/verify_release.py --strict` | 0. 265 hashes matched, offline. The release manifest was not edited here. |
+
+## Post-Linux integration verification, 22 December 2026 (working tree on top of `c0438af`, not committed)
+
+Scope: verification of the working-tree diff since `c0438af`, including the untracked `experiments/refit_linux.json`, `experiments/fit_sensitivity.json`, `scripts/fit_sensitivity.py` and `ml/tests/test_fit_sensitivity.py`. No model, analysis setting, shipped archive, report, frozen exhibit file or submission changed (`git diff --stat c0438af -- ml/artifacts ml/src submissions apps experiments/fmts_review.json` is empty). The only edit outside this record is `.github/workflows/research.yml`, whose round 2 render step now passes `--linux experiments/refit_linux.json --sensitivity experiments/fit_sensitivity.json` explicitly; these equal the renderer's defaults, so the rendered TeX is unchanged. The Windows full refit, floor audit and selector fit were verified earlier on unchanged code and were not repeated. Interpreters: `.venv/r2` (CPython 3.14.0, release pins) with `OPENBLAS_NUM_THREADS=1` for the research steps, and `.venv` for the API tests and mypy.
+
+| Command | Exit status and result |
+|---|---|
+| `sha256sum experiments/refit_linux.json` | `402b9a21d52baa5ffb529bb3efb31b69687fc3de81de697d69cf6d254e3d85c5`, equal to the run 51012691381 download. Not edited. |
+| `python -B scripts/verify_release.py --strict` | 0. 265 hashes matched, offline, with both new reports as required evidence. |
+| `python scripts/reproduce.py` | 0. Exact replay of `atom_shift.json`, `review_budget.json` and `selector.json`; floor audit and refit reports hash-checked only. |
+| CI simulation: a copy of every tracked and untracked file as checked out (some with CRLF endings) (`git ls-files -co --exclude-standard`) with no `data/raw` files, then the `research.yml` steps: `reproduce.py`, `ruff check .`, `pytest ml/tests`, `render_audits.py` and `render_round2.py` (with the new explicit flags) to temporary paths, each followed by `diff -u` against the tracked TeX | 0 for each. 438 passed and 1 skipped (`test_floor_audit.py`, raw archives absent); the 11 tests in `test_fit_sensitivity.py` all pass without raw data. Both TeX diffs empty. Sockets were not blocked in this pass. |
+| `python scripts/fit_sensitivity.py --report <scratch>` (seeds 42–51 and 1042–1051 at 4 threads, seed 42 at 1 and 2 threads; 22 runs) | 0. The baseline matched the tracked seed-42 arrays, and the scratch report equals `experiments/fit_sensitivity.json` in every field except the recorded command line. A separate `python` scratch check of the tracked report reproduced the documented counts: official ESA loss 7 ties, 11 worse, 2 better (47, 1044) over 20 seeds, range 0.686–0.696 against persistence 0.694; local test 20 ties; overall MAE lower in 20; non-floor MAE higher only at seed 1044 (+4.266); policy differs at seeds 44, 49, 1044, 1051; 1 thread ties, 2 threads 64 false high calls and loss 0.695; four XGBoost models overridden in every run. |
+| Linux counts from `experiments/refit_linux.json` with a scratch script | 2,698 of 4,424 arrays differ, 248 of 384 in the 6 ESA archives, as documented. |
+| `python scripts/render_audits.py` and `python scripts/render_round2.py` to scratch paths | 0. Both TeX files and all three PNGs byte-identical to the tracked files. |
+| `./scripts/compile-paper.ps1` (child PowerShell) | 0. Manuscript 11 pages, supplement 8, no overfull or underfull boxes and no undefined references or rerun warnings; `paper/build_manifest.json` refreshed. Pages were not re-inspected visually in this pass. |
+| `python -B scripts/verify_release.py --write-manifest --strict`, then `--strict` | 0. 265 hashes matched. The refresh was a no-op: `experiments/release_manifest.json` kept SHA-256 `04423da8…0abde`. |
+| `python -m pytest -p no:cacheprovider ml/tests` (raw files present) | 0. 439 passed. |
+| `.venv`: `python -m pytest -p no:cacheprovider apps/api/tests` | 0. 4 passed. scikit-learn warns that the frozen exhibit's `IsotonicRegression` was pickled with 1.9.0 and is loaded with 1.8.0; this predates the pass and the exhibit is frozen. |
+| `.venv`: mypy 2.5.0 `--ignore-missing-imports --follow-imports=silent` on `floor_audit.py`, `selector.py`, `refit_compare.py`, `render_round2.py`, `verify_release.py`, `reproduce.py`, `write_build_manifest.py`, `render_audits.py`, `fit_sensitivity.py` | 0. No issues in 9 files. |
+| `python -m ruff check .` (Ruff 0.15.7) | 0. `ruff format --check` would still reformat `ml/tests/test_verify_release.py`, which was already unformatted at `c0438af`; formatting is not part of the release gate. |
+| `npm run lint`, `npm test`, `npx --no-install tsc --noEmit`, `npm run build` in `apps/web` | 0 for each. Two Vitest tests passed. |
+| `actionlint` 1.7.7 (built offline from the local Go module cache) on `research.yml` and `refit.yml` | 0. shellcheck is not installed, so shell inside `run:` steps was not linted. |
+| `git diff --check`, plus a trailing-whitespace scan of the four untracked files | 0, none found. |
+
+**Limits.** The updated `research.yml` has not run on GitHub; its effect was checked only by the local CI simulation on Windows, not on a Linux runner. There is still one Linux refit and no repeat, so whether Linux reproduces itself is untested, and no cause for the Linux differences is identified. The sensitivity analysis remains exploratory, Windows-only, and was run after the official labels had been examined. Nothing was staged, committed or pushed. Author verification remains open.
 
 ## Raw ESA refit verification
 
