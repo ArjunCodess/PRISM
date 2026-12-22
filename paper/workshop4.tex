@@ -1,0 +1,78 @@
+\documentclass[10pt]{article}
+% Four-page workshop variant of paper/main.tex. The main text ends before the references.
+% Every number comes from the generated macro files or from the reports quoted in main.tex
+% (experiments/*.json and docs/*.md); nothing here is new.
+% TODO (double-blind): this copy is not anonymised. If the workshop is double-blind, remove the
+% author, affiliation and repository URL, and replace the code pointer with an anonymous link.
+% TODO (style): no workshop style file is in the repository (the template folder holds only a
+% log file), so this uses article with 1in margins. Re-check the page limit in the venue style.
+% TODO-VERIFY: related work on learning from the challenge data after the competition is not
+% cited; candidates are listed in docs/NOVELTY.md and must be checked before citing.
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{hyperref}
+\hypersetup{hidelinks}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\input{fmts_review_numbers}
+\input{audit_results}
+\input{round2_results}
+\title{Auditing the $-30$ floor and the persistence baseline in ESA's collision avoidance archive}
+\author{Arjun Vijay Prakash\\City Montessori School, Kanpur Road Campus, Lucknow, India}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-2em}
+\begin{abstract}
+ESA's Collision Avoidance Challenge asks for the last reported log collision risk of a conjunction, forecast from messages at least two days before closest approach. We audit the benchmark rather than propose a method. The released fields are consistent with $-30$, the archive's dominant value, being a hard lower bound on the computed risk, with \RoundExceptions{} exceptions kept. On the challenge loss no learned remedy we tested beats the last-known-risk baseline: a guarded hurdle ties it only because its guard copies the baseline's high-risk calls, and it is worse in \RoundSensWorse{} of \RoundSensFits{} XGBoost seeds. Seed ensembles and calibrated or conformal alert rules do not change this. The hurdle's lower mean absolute error on random splits reverses in a lead-time design that withholds post-cutoff labels. Results are byte-reproducible only on the pinned Windows stack.
+\end{abstract}
+
+\section{Problem and contributions}
+The task is to predict the last reported base-10 log collision probability of an event from Conjunction Data Messages~\cite{ccsdsCdm} available at least two days before closest approach~\cite{uriot2021,esaKelvins}. The target is an updated estimate, not a collision. The challenge's last-known-risk (persistence) baseline scores 0.694 on its loss; 12 of 97 teams beat it and the winner scored 0.556~\cite{uriot2021}. We use the challenge loss $L=\mathrm{MSE}_{y\geq-6}/F_2$, with forecasts below $-6$ clipped, as the single decision metric, and overall mean absolute error (MAE) of the log risk as the single accuracy metric. All methods are standard: boosted trees, two-part models~\cite{cragg1971}, Tobit~\cite{tobin1958}, sigmoid calibration, split and category-conditional conformal sets~\cite{lei2018,bostrom2021}, and the maximum of collision probability over covariance scale~\cite{alfano2005}. The contributions are empirical: (1)~a message-level audit of the $-30$ atom; (2)~a negative result on the decision metric that holds across refits, ensembles, platforms, blocked splits, and alert layers; and (3)~evidence that MAE rankings on this benchmark depend on the atom mass and on the use of post-cutoff labels. Related operational work includes Monte Carlo forecasting of collision probability~\cite{duncan2014}, early identification of high-covariance conjunctions~\cite{olson2026}, and dilution-region risk analysis~\cite{hejduk2019}; we did not review post-challenge learning methods on these data, so the only external comparison is the published baseline and winning score.
+
+\section{Data and protocol}
+The cohort has 8,293 events with a final message less than one day before closest approach, a message at least two days before it, and at least two messages; an event-disjoint split gives 3,731 train, 1,659 validation, 1,244 calibration, and 1,659 test events. The official labels give a 2,167-event transfer set with high-risk share 6.92\%, against under 1\% locally. Features are 233 numeric summaries of pre-cutoff messages. Persistence predicts the last report $r$. A grid of calibrated hurdles, blends toward persistence, and an optional guard that copies $r$ when $r\geq-6$ is searched on validation by $L$, then a cost proxy, then non-floor MAE. The selected (``guarded'') policy keeps the guard. All labels had been examined before the analyses below, which are therefore exploratory. Calendar dates and object identifiers are absent. Event-interval bootstrap intervals hold each fit fixed; the refit is the unit of replication.
+
+\section{What the released fields say about \texorpdfstring{$-30$}{-30}}
+The raw table has 82,484 of 199,082 messages at $-30$, from \RoundRawAtomEvents{} events, and none lower. For a short Gaussian encounter, scaling the covariance by $k$ gives $P(k)=(C/k)\exp(-m^2/2k)$, maximal at $k^*=m^2/2$, so the released maximum risk and its scaling factor imply the unscaled risk, $\log_{10}P(1)=\log_{10}P(k^*)+\log_{10}k^*+(1-k^*)/\ln 10$. Of the messages at $-30$, \RoundAtomAbove{} has implied risk above $-30$, by less than 0.001, and \RoundAtomFlagged{} exceed the \RoundTolerance{} tolerance (Figure~\ref{fig:floor}a). Above an implied $-29.9$ no message is reported at $-30$, and reports reach $\RoundSmallestReport$, so no higher cutoff was recoded. Against this, \RoundExceptions{} messages in \RoundExceptionEvents{} events are reported above $-30$ although their implied risk is at or below it; the reconstruction is worst exactly where the atoms lie (\RoundTopWithin{}\% within 0.1 in that band, Figure~\ref{fig:floor}b); the tolerance and bands were chosen after inspection; and the maximum-risk fields were probably computed beside the report. The fields are therefore consistent with a hard lower bound, but a sentinel applied only to already negligible risks would give the same table. We did not ask the producers, and we did not fit a censored model to these data.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\linewidth]{../docs/figures/round2-floor.png}
+\caption{(a) Share of messages reported at $-30$ by implied risk. (b) Implied minus reported risk above $-30$, by released scaling factor.}
+\label{fig:floor}
+\end{figure}
+
+\section{No variant beats persistence on the decision metric}
+For the recorded seed-42 fit the guarded policy ties persistence on the official events ($L=\OfficialRemedyLoss{}$) and lowers overall MAE from \OfficialPersistMAE{} to \OfficialRemedyMAE{}. The tie is mechanical: the guard keeps persistence's high calls and clipping equalizes everything else, and the validation search chose the policy by its third key because 37 to 42 of 70 candidates tie on $L$. Table~\ref{tab:robust} shows what happens when the fit changes. Single seeds are worse more often than they tie. Averaging 5, 10, or 20 seeds removes the selection instability, since every ensemble picks the same policy, but turns no case into a gain; the best outcome is an exact tie. When the event-ID blocks are rotated, the search in one rotation drops the guard, and pooled recall falls from \RoundPersistHits{} to \RoundGuardedHits{} of \RoundHigh{} high-risk events.
+
+\begin{table}[t]
+\centering\footnotesize
+\caption{Guarded hurdle or alert rule against persistence on $L$: fits or ensembles better / tied / worse. ID blocks: five disjoint event-ID test blocks, \RoundEvents{} events, \RoundHigh{} high risk.}
+\label{tab:robust}
+\begin{tabular}{@{}lll@{}}\toprule
+Design (scored on) & Better/tie/worse & Detail\\\midrule
+20 single XGBoost seeds (official) & \RoundSensBetter{} / \RoundSensTie{} / \RoundSensWorse{} & $L$ \RoundSensLossLow{}--\RoundSensLossHigh{} against \OfficialPersistLoss{}\\
+200 five-seed / 200 ten-seed ensembles (official) & 0/110/90 \; 0/101/99 & worse $=$ one extra high call\\
+20-seed ensemble (official) & 0 / 1 / 0 & same calls as persistence\\
+Linux refit, 6 ESA archives & none better & official \RoundLinuxLoss{} against \RoundLinuxShippedLoss{}\\
+Rotated event-ID blocks (ID blocks) & worse & \RoundGuardedLoss{} against \RoundPersistLoss{}\\
+15 temporal-proxy runs (own test sets) & 0 / 10 / 5 & random, ID, F3M, lead time\\
+34 alert rules (ID blocks) & 0 better on cost & primary rule $L$ 1.075 against 0.804\\
+\bottomrule\end{tabular}
+\end{table}
+
+A direct way to target the metric is to re-threshold a score for ``final report $\geq-6$''. On the same saved forecasts, 34 alert rules (Platt and isotonic calibration with a cost threshold, split-conformal recall targets, fixed false-alarm rates, on persistence, the guarded and direct forecasts, and a logistic combination) were fitted on blocks the base models never saw. The pre-specified primary rule costs 0.0915 per event against 0.0773 for persistence (difference interval $[+0.0005,+0.0285]$), and no rule's interval lies below zero. Persistence has the highest ROC AUC (0.958). Conformal 90\% recall needs 1,658 to 3,012 alerts at 2--4\% precision. Calibration holds locally but not on the official events, whose ninefold higher base rate makes Platt probabilities predict 0.21 times the observed high-risk count. Re-thresholded persistence scores 0.674--0.687 there, but without intervals and through that base-rate gap, so we do not count it. A selector that uses a predicted atom probability to choose between the guarded and direct forecasts keeps the guarded high calls by construction and shows no demonstrated MAE gain over a constant blend ($\RoundPrimary$ $\RoundPrimaryCI$).
+
+\section{Why MAE gains mislead}
+The MAE ordering of the guarded hurdle and direct regression reverses with the atom mass: direct has the lower official MAE above a mass of $\AuditOfficialCross$ $\AuditOfficialCrossCI$, and the observed mass is \AuditOfficialMass{}, yet direct regression's official $L$ is \OfficialDirectLoss{}. The guarded hurdle's MAE gain also depends on the split. Event IDs show no calendar order: a slow flux covariate (F3M) that is almost constant within events differs as much between ID-adjacent events as between random pairs (ratio 1.007, $p=0.833$). The only real clock is the time to closest approach within an event. A lead-time proxy fits and selects the policy using only messages up to the cutoff, with a four-day snapshot and the last pre-cutoff report as label, and scores the real task on held-out events. Policy minus persistence MAE is then $+0.544$ $[+0.378,+0.719]$, against $-0.802$ $[-0.988,-0.620]$ for a random split on the same test events. A same-task control favours the policy at four and five days, so pre-cutoff training alone does not break it; the fit fails to carry over to the final report. The pre-cutoff labels are at $-30$ for 59.1\% of training events against 82.2\% for final labels, which may explain this; the data do not show it. The lead-time design changes the task and is not a deployment estimate.
+
+\section{Reproducibility and limitations}
+Refits reproduce every prediction archive byte for byte on one Windows machine with pinned packages. A Linux refit of the same protocol reproduced none of the \RoundLinuxArchives{} archives. This is a model difference, not noise: none of the 1,833 differing float arrays is within $10^{-6}$, and floor probabilities move by up to 0.235. On Windows the fit depends on the thread count unless row subsampling is off; on Linux the ESA fit does not. The probable cause, inferred but not verified, is that XGBoost's row subsampler draws random numbers differently under the two C++ standard libraries. A tolerance check fails the Linux refit, so we claim byte reproducibility on the pinned Windows stack only.
+
+The study is retrospective on inspected labels, with no multiplicity control. Tail statistics rest on few events (9 to 15 high-risk calibration events per split; 66 in the pooled blocks). The MAE gain lies below the high-risk threshold, where its decision value is not established. We ran no sequence model or post-challenge method, no censored likelihood on the ESA data, and no second archive. Full methods, the selector, the category sets, the workload and prevalence audits, a simulation, and all provenance are in the full paper and its supplement (paper/main.pdf, paper/supplement.pdf); code, per-event predictions, and hashes are at \url{https://github.com/ArjunCodess/PRISM}.
+
+\bibliographystyle{plainnat}
+{\small\bibliography{references}}
+\end{document}
