@@ -4,16 +4,19 @@
 \hypersetup{hidelinks}
 \setlength{\belowcaptionskip}{6pt}
 \input{audit_results}
+\input{round2_results}
 \setlength{\emergencystretch}{1em}
 \title{PRISM revision artifact guide}
 \author{Arjun Vijay Prakash}
-\date{21 December 2026}
+\date{22 December 2026}
 \renewcommand{\thetable}{S\arabic{table}}
 \begin{document}
 \maketitle
 The original submission remains under submissions/fmts\_2026 and at commit 091d7c4, tagged fmts-2026-submitted.
 
 Methods, related work, archive semantics, and negative results are in the main paper. Review responses and the claim audit are in docs/FMTS\_REVIEW\_RESPONSE\_MATRIX.md; reproduction commands and verification results are in docs/FMTS\_VALIDATION.md. The configuration is experiments/fmts\_review.json.
+
+The floor audit, selector test, and Windows refit comparison are in experiments/floor\_audit.json, selector.json, and refit\_windows.json. Selector settings are in selector\_config.json and its saved arrays in ml/artifacts/selector.
 
 The directory ml/artifacts/fmts\_review contains five ESA redraw reports, official-transfer evaluation, 60 simulation reports, compressed per-event predictions and sets, paired intervals, simulation summaries, metadata, DOI verification, archive diagnostics, runtime versions, and hashes. Undefined or infinite metrics use null plus reasons. In category quantiles a null radius denotes infinity for an absent or undersized category; the count and corrected rank explain it.
 
@@ -96,5 +99,63 @@ Table~\ref{tab:shift} reports the crossover mass between guarded and direct MAE 
 \AuditShiftTable
 \end{table}
 
-The author reports no funding and no conflicts. Codex assisted in research, coding, execution, artifacts, and writing. Claude Code assisted with rendering, testing, and describing the workload and prevalence audits, and with the consistency pass that added Tables~\ref{tab:models} to~\ref{tab:sims}. Author approval, independent verification, and earlier AI-use history remain pending.
+\section*{Floor audit and selector test}
+Both analyses are exploratory and were run after every label had been examined. Run these commands from the repository root:
+\begin{verbatim}
+python ml/src/floor_audit.py --output experiments/floor_audit.json
+python ml/src/selector.py --config experiments/selector_config.json \
+    --stage fit
+python ml/src/selector.py --config experiments/selector_config.json \
+    --stage report --output experiments/selector.json
+python scripts/refit_compare.py --zenodo-zip data/raw/zenodo_4463683.zip \
+    --require-identical --report experiments/refit_windows.json
+python scripts/render_round2.py
+\end{verbatim}
+The floor audit, the fit stage, and the refit need the raw data. The other two commands use saved files. Block fits, resampling, shuffling, and the random message per event use seed 42; the redraws use seeds 42--46. The recorded runs used CPython 3.14.0 and NumPy \RoundRefitNumpy{} on Windows, with OPENBLAS\_NUM\_THREADS=1 for both selector stages. TODO, not run: the Linux refit.
+
+Table~\ref{tab:floor} counts messages on either side of $-30$. ``Raw, not matched'' drops raw rows that match one training row uniquely on four message features. It can still hold training rows, and some of its events are incomplete. The last two columns are the share of all messages with implied risk above $-29.9$, first in the whole set and then in the scaling band that holds the atom. They describe how often a sentinel would be flagged if it ignored geometry, or ignored everything except that band. They are assumption scenarios, not bounds and not confidence limits. The band share is nearly circular: the band is defined by the atom, \RoundBandAtomShare{}\% of its messages are atoms, and every detection in it comes from the other messages. The main text adds a scenario under a different assumption, in which atoms have the reconstruction errors of the band's non-atom messages. Table~\ref{tab:floorerror} gives reconstruction error by scaling band for three estimates. The finite-body term assumes that log density varies linearly over the combined body. The geometry estimate does not use the maximum-risk fields and has the largest errors.
+
+In Tables~\ref{tab:selector} and~\ref{tab:selectorruns}, the constant blend, global selection, and last-report selector equal safeguarded direct in every run. The scaling selector does too, except on the low-to-high flux split. The last-report rule fits nothing: it uses direct only where the last report is $-30$. All rules from guarded downward share high calls, $L$, and proxy cost by construction, except direct, which has no safeguard. Pooled review shares include rotation 0, where six high-risk calibration events give an infinite radius and every event is reviewed. The high-to-low flux split has seven and the same outcome. In Table~\ref{tab:ablation} the shuffled row is the first of \RoundShuffleRepeats{} permutations within each test block; the main text gives the mean and range over all of them, without an interval.
+
+\begin{table}[p]
+\centering\scriptsize
+\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.1}
+\caption{Implied risk against the recorded $-30$. ``Final'' and ``Random'' keep one message per event. The tables overlap and are not replications.}
+\label{tab:floor}
+\RoundFloorTable
+\end{table}
+
+\begin{table}[p]
+\centering\scriptsize
+\setlength{\tabcolsep}{3.5pt}\renewcommand{\arraystretch}{1.1}
+\caption{Reconstructed minus reported risk in the raw release, measured on messages reported above $-30$. The error on messages at $-30$ is unobservable, and all of them lie in the last band.}
+\label{tab:floorerror}
+\RoundErrorTable
+\end{table}
+
+\begin{table}[p]
+\centering\scriptsize
+\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.1}
+\caption{Selector policies pooled over the five ID test blocks: \RoundEvents{} events, \RoundHigh{} high risk. Differences have 95\% paired event-bootstrap intervals, conditional on the fits. The report pools no contrast for the last two rows. Proxy cost is the analyst weighting $(20\,\mathrm{FN}+\mathrm{FP})/n$ with no review term, unlike the review-inclusive costs of Table~\ref{tab:coverage}. Coverage and review use the category sets.}
+\label{tab:selector}
+\RoundPolicyTable
+\end{table}
+
+\begin{table}[p]
+\centering\scriptsize
+\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.1}
+\caption{Every selector run. Guard shows whether the search kept the persistence guard; $\tau$ is the fitted threshold, with 0 meaning always direct. P is persistence, G guarded, S safeguarded direct (equal to the constant blend), and H the hard selector. The last two blocks reuse one validation set and are descriptive.}
+\label{tab:selectorruns}
+\RoundRunTable
+\end{table}
+
+\begin{table}[p]
+\centering\scriptsize
+\setlength{\tabcolsep}{3.5pt}\renewcommand{\arraystretch}{1.1}
+\caption{Selector ablations: MAE differences with 95\% paired event-bootstrap intervals, not adjusted for multiplicity. Negative favors the hard selector in the first block and the added features in the second.}
+\label{tab:ablation}
+\RoundAblationTable
+\end{table}
+
+The author reports no funding and no conflicts. Codex assisted in research, coding, execution, artifacts, and writing. Claude Code assisted with rendering, testing, and describing the workload and prevalence audits, with the consistency pass that added Tables~\ref{tab:models} to~\ref{tab:sims}, and with rendering, testing, and describing the floor audit and selector test. Author approval, independent verification, and earlier AI-use history remain pending.
 \end{document}
