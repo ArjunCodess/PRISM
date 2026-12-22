@@ -9,7 +9,7 @@ Written 21 December 2026 against `934cb6b` on `main` (clean, up to date with ori
 - The −30 generation rule is recorded as unresolved.
 - The release has no calendar timestamps or object-pair IDs.
 - A refit reproduced all 66 archives on one Windows machine, using the yanked `numpy==2.4.0`.
-- The docs say the hosted Linux run is pending. **That is out of date.** [Run 50827746315](https://github.com/ArjunCodess/PRISM/actions/runs/50827746315) passed every step at `934cb6b`. It covers verification, lint, tests and replay, not a refit.
+- The docs said the hosted Linux run was pending. **That was out of date at the time** (this plan's opening state; the Linux refit has since run and differed, see `FMTS_VALIDATION.md`). [Run 50827746315](https://github.com/ArjunCodess/PRISM/actions/runs/50827746315) passed every step at `934cb6b`. It covers verification, lint, tests and replay, not a refit.
 
 ## Rules for every part
 
@@ -184,7 +184,7 @@ All policies share one safeguard: where persistence, guarded or direct is at lea
 - Windows, new environment from the new pins: 66 of 66 archives compared, with the result recorded whatever it is. The probe predicts all byte-identical.
 - `pip install --dry-run` resolves the pins, and no pinned version is yanked on PyPI. Check them all, not only NumPy.
 - Corruption tests cover a changed value, a missing archive, a renamed array and a wrong raw hash.
-- Linux stays "not run" until E has triggered the workflow. `refit_linux.json` is the downloaded workflow output and is never written by hand.
+- Linux stayed "not run" until E triggered the workflow. `refit_linux.json` is the downloaded workflow output and is never written by hand. (Outcome, 22 December: run 51012691381 at `c0438af`, 66 of 66 archives different.)
 
 ```powershell
 uv venv --python 3.14.0 .venv/r2-env
@@ -226,7 +226,7 @@ Owned by the lead. No new content.
 2. Run the checks below, with tests in two parallel parts. The baseline is 272 passing tests.
 3. Commit in order: A, B, C, D, then manifests. Push `main` and wait for the `research` workflow.
 4. Run `gh workflow run refit.yml`. The file must be on `main` first. Download the JSON, commit it as `experiments/refit_linux.json` with the matching text and refreshed manifests, and push again.
-5. If Linux differs, publish the measured differences. Do not loosen the comparison.
+5. If Linux differs, publish the measured differences. Do not loosen the comparison. (Done: Linux differed, and the differences are in `experiments/refit_linux.json` and the manuscript supplement.)
 
 ```powershell
 git diff --stat 934cb6b -- ml/artifacts/fmts_review submissions

@@ -93,7 +93,8 @@ Do not extract or edit the original ZIP in `data/raw/`; keeping it unchanged pre
 | −30 audit: `ml/src/floor_audit.py` | The raw Zenodo ZIP and `train_data.zip` in `data/raw` | `experiments/floor_audit.json` |
 | Selector, fit stage: `ml/src/selector.py --stage fit` | The three raw files and the saved ESA arrays | `ml/artifacts/selector/*.npz` |
 | Selector, report stage: `ml/src/selector.py --stage report` | The saved selector arrays only | `experiments/selector.json` |
-| Cross-platform refit: `scripts/refit_compare.py` | The Zenodo ZIP, or the three raw files | A comparison report only. Work goes to a temporary directory, and output inside `ml/artifacts` or `submissions` is refused |
+| Cross-platform refit: `scripts/refit_compare.py` | The Zenodo ZIP, or the three raw files | A comparison report only. Work goes to a temporary directory, and output inside `ml/artifacts` or `submissions` is refused. `experiments/refit_windows.json` is its output on Windows. `experiments/refit_linux.json` is the unmodified report downloaded from the `Linux refit` workflow (run 51012691381) and is required release evidence, never regenerated or edited locally |
+| Seed and thread sensitivity: `scripts/fit_sensitivity.py` | The three raw files, `ml/artifacts/split_manifest.json` and `OPENBLAS_NUM_THREADS=1` | `experiments/fit_sensitivity.json` only. Output inside `ml/artifacts` or `submissions` is refused. Exploratory, Windows |
 | Offline replay: `scripts/reproduce.py` | Saved evidence only | Nothing in the repository |
 
 The cohort keeps events with at least two messages, one at least two days before closest approach, and a final message less than one day before it. That gives 8,293 events and 233 numeric features. `mission_id` is excluded. The official file has 2,167 events, of which 1,673 end at −30 and 150 are high risk.
