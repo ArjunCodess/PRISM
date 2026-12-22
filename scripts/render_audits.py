@@ -41,6 +41,29 @@ POPULATIONS = (("test", "Local test, seed 42"), ("official", "Official transfer"
 INK, MUTED, GRID = "#191919", "#5f5f5f", "#e4e4e4"
 RANKING_COLORS = {"persistence": "#257de0", "combined": "#f47230", "direct": "#00b894"}
 SPLIT_COLORS = {"esa_seed42_official": "#6a4ce2", "esa_seed42_test": "#008a17"}
+STYLE = {
+    "font.family": "DejaVu Sans",
+    "font.size": 7.5,
+    "axes.titlesize": 8.5,
+    "axes.titleweight": "bold",
+    "axes.labelcolor": INK,
+    "axes.edgecolor": MUTED,
+    "axes.linewidth": 0.7,
+    "axes.spines.top": False,
+    "axes.spines.right": False,
+    "axes.axisbelow": True,
+    "axes.grid": True,
+    "axes.grid.axis": "y",
+    "grid.color": GRID,
+    "grid.linewidth": 0.6,
+    "xtick.color": MUTED,
+    "ytick.color": MUTED,
+    "legend.fontsize": 7,
+    "legend.edgecolor": "white",
+    "legend.framealpha": 1,
+    "legend.borderpad": 0.2,
+    "legend.handlelength": 1.4,
+}
 
 
 def load(path):
@@ -462,32 +485,9 @@ def draw_shift(ax, shift):
 
 
 def render_figure(budget, shift, path):
-    style = {
-        "font.family": "DejaVu Sans",
-        "font.size": 7.5,
-        "axes.titlesize": 8.5,
-        "axes.titleweight": "bold",
-        "axes.labelcolor": INK,
-        "axes.edgecolor": MUTED,
-        "axes.linewidth": 0.7,
-        "axes.spines.top": False,
-        "axes.spines.right": False,
-        "axes.axisbelow": True,
-        "axes.grid": True,
-        "axes.grid.axis": "y",
-        "grid.color": GRID,
-        "grid.linewidth": 0.6,
-        "xtick.color": MUTED,
-        "ytick.color": MUTED,
-        "legend.fontsize": 7,
-        "legend.edgecolor": "white",
-        "legend.framealpha": 1,
-        "legend.borderpad": 0.2,
-        "legend.handlelength": 1.4,
-    }
     with matplotlib.rc_context():
         matplotlib.rcdefaults()  # ignore any user matplotlibrc
-        matplotlib.rcParams.update(style)
+        matplotlib.rcParams.update(STYLE)
         figure = Figure(figsize=(6.8, 3.0), dpi=300, layout="constrained")
         FigureCanvasAgg(figure)
         left, right = figure.subplots(1, 2)
