@@ -3,14 +3,29 @@
     "experiments/atom_shift.json": {
       "sha256": "d62442fb90b44a7be85a6ce393838425c08669d0a5be85a82140112f6f75d6f9"
     },
+    "experiments/floor_audit.json": {
+      "sha256": "62ae86904148c8a023e7852131cfbbe47b196150d82c3ab3eea27a9d7714a8a0"
+    },
     "experiments/fmts_review.json": {
       "sha256": "791b35b9e693ceebf1d2e0f3c5578be7e78eacf065e83d67e7f72d9627d131e7"
+    },
+    "experiments/refit_windows.json": {
+      "sha256": "42e19b863aa45ffbe6c8725019b1f3d9496526c6e87c0c1887c623b89254737f"
+    },
+    "experiments/release-requirements.txt": {
+      "sha256": "78c3e2364927205cef8bb5adb8377c18ee5003dc087c0789ce9921f6b1083797"
     },
     "experiments/requirements-fmts-review.txt": {
       "sha256": "00921d1de408f928ca163f37d20b943f708e720c3300abc2075babaa39c06194"
     },
     "experiments/review_budget.json": {
       "sha256": "93e554e6bf9530fd1fd980403f145ca12f21bed7f0da50b65069248b89c3bfc6"
+    },
+    "experiments/selector.json": {
+      "sha256": "083318ad430d170ce0f759f61a31ba81a41030fe5d2a1109e3b58e515b723a57"
+    },
+    "experiments/selector_config.json": {
+      "sha256": "e19c5e8c44ea8b9e9fbc6154d254965d8842eb92eceaef734697caa0a387610c"
     },
     "ml/artifacts/fmts_review/archive_audit.json": {
       "sha256": "196aa9a1017095f4c722d47c6a01169b09a33882f3c3d09128dc6e865ba22f8e"
@@ -440,6 +455,66 @@
     },
     "ml/artifacts/fmts_review/zenodo_metadata.json": {
       "sha256": "062d5f888fb83668e36c60e88a54b2e0cf87e86a97712e59d004e335ab9ec4f5"
+    },
+    "ml/artifacts/selector/events.npz": {
+      "sha256": "5159707638e8cdbbbc0b294cd54ea956155ebfde560830a64e91c5fa3352cbe2"
+    },
+    "ml/artifacts/selector/flux_high_to_low.npz": {
+      "sha256": "4020f2da8fd10294e7fb940c616cb183b2372cd1e18051b9fffded612c7189b7"
+    },
+    "ml/artifacts/selector/flux_high_to_low_implied.npz": {
+      "sha256": "247dd96e03ff431b40473e2a73feee428d83257ad8c9cdd16b4069268bcc3ec2"
+    },
+    "ml/artifacts/selector/flux_low_to_high.npz": {
+      "sha256": "864f1edf456ab1a5b83f568d20fb0d43e7c973a342a05c1c88f19dd9b549af0c"
+    },
+    "ml/artifacts/selector/flux_low_to_high_implied.npz": {
+      "sha256": "e534d45d2af9c7e9226b9d8bf1db9f02fd269dbfcc319f380b8bc794a43078cf"
+    },
+    "ml/artifacts/selector/id_rotation0.npz": {
+      "sha256": "444109d1dd50f7045c1b14b28eaed37894de30b4c7a1a6379d1439729304e5b6"
+    },
+    "ml/artifacts/selector/id_rotation0_implied.npz": {
+      "sha256": "2853f2cb09e55dfad43488abbcdeb06bdf4df9b52257ee49f168f0e50901e08d"
+    },
+    "ml/artifacts/selector/id_rotation1.npz": {
+      "sha256": "795e9db80cff41d877744179e6dbcfbbe3a47bb1206e853b41dd6d4c41d9f826"
+    },
+    "ml/artifacts/selector/id_rotation1_implied.npz": {
+      "sha256": "456dd156e00ad73867f2b8cc18e5fc385b8e4ef23d69447027c549473bd421d0"
+    },
+    "ml/artifacts/selector/id_rotation2.npz": {
+      "sha256": "d4d28d6f57841702e858ddb2f424c8e3586f9832225d1b8bb6121a05d3d77bea"
+    },
+    "ml/artifacts/selector/id_rotation2_implied.npz": {
+      "sha256": "14392cf5c249ee88f5fb660d533a95f6314016ba401458b1943699d25a25badd"
+    },
+    "ml/artifacts/selector/id_rotation3.npz": {
+      "sha256": "c923283df106553e9f997c86eca8a8dadfc4a7a17126b03d918c3c1d23d427ad"
+    },
+    "ml/artifacts/selector/id_rotation3_implied.npz": {
+      "sha256": "117b978f035a02e5a21aa19a74a7da3ae377d62d41d204ebe530c1c346acefe9"
+    },
+    "ml/artifacts/selector/id_rotation4.npz": {
+      "sha256": "8ee809469afc2a8cf358c40a6efe7e52fc07e7cbe0e1ea03652f9e5573fa9b4b"
+    },
+    "ml/artifacts/selector/id_rotation4_implied.npz": {
+      "sha256": "738dc80e22ad53907287da1028ecd5dc546553ab2efe94d20c942601bf4fde60"
+    },
+    "ml/artifacts/selector/redraw_seed42.npz": {
+      "sha256": "ae83dbe8d9fe904c8c226485a6c3cc99198f21a64c405942e7a9e2cc8dd93bb7"
+    },
+    "ml/artifacts/selector/redraw_seed43.npz": {
+      "sha256": "531f9f8f59c2bda0903a5fa0146fdd6ee74b7828829f6e1d8211edfa943c7795"
+    },
+    "ml/artifacts/selector/redraw_seed44.npz": {
+      "sha256": "a884fa491323c6773c05551f68e73ca1f8a6f34cf360dfbddcb995724bdb4907"
+    },
+    "ml/artifacts/selector/redraw_seed45.npz": {
+      "sha256": "7b2800e35c51a8df67a4cee4df75dcfe2b485c962536a5543f6329e882ce8033"
+    },
+    "ml/artifacts/selector/redraw_seed46.npz": {
+      "sha256": "cf00f7a8f72ac8ffabc9dd848c1e68e4e5e2c1373075721ebea2e4c68ad4cec6"
     }
   },
   "hash_policy": "sha256; text files (.bib .json .md .py .tex .toml .txt .yaml .yml) are hashed after CRLF to LF normalisation, all other files byte for byte",
