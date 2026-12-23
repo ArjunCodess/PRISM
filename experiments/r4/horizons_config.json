@@ -1,0 +1,83 @@
+{
+  "schema": 1,
+  "name": "PRISM round 4 WP4: landmark forecasts and first reported crossing",
+  "frozen_on": "2026-12-23",
+  "status": "retrospective and exploratory; outside the H1 to H3 family",
+  "disclosure": "Before this file was frozen, descriptive counts of the development archive were read (eligibility, message spacing, positives and first-crossing counts per landmark). No landmark, threshold or hazard model had been fitted.",
+  "landmarks_hours": [96, 72, 48, 36, 24],
+  "population": "development events of the round 4 cohort only; official test histories stop at 48 h",
+  "common_cohort": "events eligible at the earliest landmark, so eligible at all five",
+  "outer_folds": "r4_protocol.id_block_folds of the whole development cohort, intersected with the events eligible at each landmark",
+  "training": "one fit per landmark and outer fold on the eligible events outside the outer test block",
+  "amendment": "Made once, before any landmark result was written or read: two runs of the first version were stopped (a time limit and a server restart) before writing any output. The private threshold rule was replaced by the WP2 tuned_cascade and the WP3 ordered_history was added, because both packages were then present and unchanged.",
+  "procedures": ["persistence", "tuned_cascade", "compact_history", "ordered_history"],
+  "imported": {
+    "tuned_cascade": {
+      "module": "ml/src/r4_cascade.py",
+      "config": "experiments/r4/cascade_config.json"
+    },
+    "ordered_history": {
+      "module": "ml/src/r4_history.py",
+      "config": "experiments/r4/history_config.json"
+    },
+    "note": "Used as they are, with the grids frozen for the 48 h horizon, refitted at every landmark."
+  },
+  "contrasts": [
+    ["tuned_cascade", "persistence"],
+    ["compact_history", "persistence"],
+    ["compact_history", "tuned_cascade"],
+    ["ordered_history", "persistence"],
+    ["ordered_history", "tuned_cascade"]
+  ],
+  "forecast_values": {
+    "applies_to": "compact_history",
+    "called_high": "max(latest_risk, -6.0)",
+    "called_low": "min(latest_risk, -6.001)"
+  },
+  "compact_history": {
+    "features": [
+      "risk_gap",
+      "latest_at_floor",
+      "max_gap",
+      "floor_share",
+      "last_change",
+      "slope_per_day",
+      "log_n_messages",
+      "message_age_days",
+      "max_estimate_gap",
+      "log_miss_distance"
+    ],
+    "model": "L2 logistic regression on median-imputed, standardised features; target is final risk at least -6",
+    "c_grid": [0.01, 0.1, 1.0],
+    "probability_threshold_grid": {"low": 0.001, "high": 0.9, "count": 60, "spacing": "geometric"},
+    "selection": "lowest pooled ESA loss over the four inner validation folds",
+    "ties": "larger probability threshold, then smaller C",
+    "ranking_score": "predicted probability"
+  },
+  "review_budget": 0.05,
+  "bootstrap": {"draws": 10000, "seed": 42},
+  "change_rule": "A contrast is a demonstrated change only if its 95% paired bootstrap interval excludes zero. No multiplicity adjustment; all contrasts are exploratory.",
+  "hazard": {
+    "outcome": "first later report with risk at least -6, among events whose latest report at the landmark is below -6",
+    "bin_days": 0.5,
+    "crossing_features": ["risk_gap", "latest_at_floor", "reported_high_before", "log_bin_time"],
+    "observation_features": [
+      "bin indicators",
+      "risk_gap",
+      "latest_at_floor",
+      "log_n_messages",
+      "message_age_days"
+    ],
+    "model": "two L2 logistic regressions: P(a report in the bin) and P(first crossing | a report in the bin); first-report probability per bin is their product",
+    "c": 1.0,
+    "references": [
+      "training share of events with a later reported crossing",
+      "logistic regression on latest risk and floor indicator"
+    ],
+    "feasibility": {
+      "min_crossings_per_parameter_in_every_training_fold": 10,
+      "min_share_of_crossings_localised_within_one_bin": 0.8,
+      "note": "Both must hold at a landmark, otherwise no model is fitted there. The time of a physical or latent crossing is not an estimand: risk between reports is unobserved."
+    }
+  }
+}
