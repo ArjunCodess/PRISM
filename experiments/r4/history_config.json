@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "name": "PRISM round 4 WP3: the value of CDM history",
+  "frozen_on": "2026-12-23",
+  "frozen_note": "Written before any model of this package was fitted on the ESA files. Retrospective, like the whole of round 4.",
+  "amendment": "Made once, before any outer test prediction of this package was scored: the first call-rate grid stopped at 0.03 and every family chose its upper edge on the inner folds, while latest risk alone is at or above -6 for about 3.8 percent of the training events of the first outer block. The grid now reaches 0.08 and the severity options include the latest risk itself. Evidence used: inner-fold losses of that one training population.",
+  "protocol": "experiments/r4/protocol.json",
+  "families": {
+    "latest_risk_model": "transforms of the latest reported risk",
+    "snapshot_model": "latest_risk_model plus every other numeric field of the latest message",
+    "unordered_history": "snapshot_model plus order-free summaries of the earlier messages and the message count",
+    "ordered_history": "unordered_history plus time-aware trajectories, changes, slopes and update intervals",
+    "sequence_model": "snapshot_model plus a fixed random temporal-convolution encoding of the last 8 messages",
+    "cadence_only": "message count, age of the latest and of the first message",
+    "latest_cadence": "latest_risk_model plus cadence_only"
+  },
+  "learners": {
+    "logistic": [
+      {"id": "logistic_c0.001", "C": 0.001},
+      {"id": "logistic_c0.01", "C": 0.01},
+      {"id": "logistic_c0.1", "C": 0.1},
+      {"id": "logistic_c1", "C": 1.0}
+    ],
+    "hgb": [
+      {"id": "hgb_d2", "max_depth": 2, "max_leaf_nodes": 4, "learning_rate": 0.05, "max_iter": 100, "min_samples_leaf": 100, "l2_regularization": 10.0},
+      {"id": "hgb_d3", "max_depth": 3, "max_leaf_nodes": 8, "learning_rate": 0.03, "max_iter": 150, "min_samples_leaf": 50, "l2_regularization": 10.0}
+    ]
+  },
+  "family_learners": {
+    "latest_risk_model": ["logistic", "hgb"],
+    "snapshot_model": ["logistic", "hgb"],
+    "unordered_history": ["logistic", "hgb"],
+    "ordered_history": ["logistic", "hgb"],
+    "sequence_model": ["logistic"],
+    "cadence_only": ["logistic", "hgb"],
+    "latest_cadence": ["logistic", "hgb"]
+  },
+  "severity": {
+    "options": ["latest", "mean", "blend", "ridge"],
+    "blend_weight": 0.5,
+    "ridge_alpha": 100.0,
+    "note": "Fitted on the training events that end high, never below -6."
+  },
+  "call_rates": [0.005, 0.01, 0.015, 0.02, 0.025, 0.03, 0.035, 0.04, 0.045, 0.05, 0.06, 0.08],
+  "selection": {
+    "forecast": "lowest pooled inner out-of-fold ESA loss over learner, severity and call rate; the earlier grid entry keeps a tie",
+    "ranking": "lowest pooled inner out-of-fold log loss over learner; the probability of that learner is the ranking score",
+    "forecast_rule": "called events get the conditional severity, the others min(latest risk, -6.001)"
+  },
+  "history_ranking": "the ranking score of ordered_history, recorded under the protocol name",
+  "sequence": {
+    "length": 8,
+    "kernels": 100,
+    "kernel_seed": 2026,
+    "kernel_lengths": [2, 3],
+    "dilations": [1, 2],
+    "max_channels": 3
+  },
+  "controls": {
+    "shuffle_seeds": [11, 12, 13],
+    "shuffle": "per event, permute the messages before the latest one among their time slots; the models are refitted on the shuffled histories"
+  },
+  "standin_threshold": {
+    "thresholds": {"start": -7.5, "stop": -4.5, "step": 0.05},
+    "note": "Private stand-in comparator until the WP2 cascade exists: call high when latest risk reaches a threshold tuned on the training events."
+  },
+  "review_budgets": [0.01, 0.05, 0.1, 0.2]
+}

@@ -1,0 +1,16 @@
+{
+ "fit_seconds": 216.8,
+ "total_seconds": 774.4,
+ "jobs": {
+  "latest_risk_model": 12.5,
+  "snapshot_model": 22.6,
+  "unordered_history": 27.0,
+  "ordered_history": 51.6,
+  "sequence_model": 42.3,
+  "cadence_only": 5.4,
+  "latest_cadence": 5.4,
+  "ordered_shuffled_s11": 59.4,
+  "ordered_shuffled_s12": 56.7,
+  "ordered_shuffled_s13": 63.1
+ }
+}
