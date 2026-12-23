@@ -166,11 +166,10 @@ def test_all_simulations_are_present_and_splits_are_valid():
 
 
 def test_embedded_manuscript_numbers_and_table_are_generated():
-    content = (ROOT / "paper/main.tex").read_text(encoding="utf-8")
-    numbers = (ROOT / "paper/fmts_review_numbers.tex").read_text(encoding="utf-8")
-    table = (ROOT / "paper/fmts_review_table.tex").read_text(encoding="utf-8")
-    assert numbers in content
-    assert table in content
+    # Round 4 moved these numbers to the supplement, which inputs the generated files.
+    content = (ROOT / "paper/supplement.tex").read_text(encoding="utf-8")
+    assert content.count(r"\input{fmts_review_numbers}") == 1
+    assert content.count(r"\input{fmts_review_table}") == 1
 
 
 def test_saved_semantically_different_simulations_are_observationally_identical():

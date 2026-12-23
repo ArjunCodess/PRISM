@@ -109,12 +109,14 @@ def test_macros_are_defined_once_and_every_use_resolves():
     tex = ra.TEX.read_text(encoding="utf-8")
     defined = re.findall(r"\\newcommand\{\\(Audit\w+)\}", tex)
     assert len(defined) == len(set(defined))
-    for name in ("main.tex", "supplement.tex"):
+    # The workload and prevalence audits moved to the supplement in round 4.
+    for name in ("supplement.tex", "workshop4.tex", "main.tex"):
         text = (ROOT / "paper" / name).read_text(encoding="utf-8")
-        assert text.count(r"\input{audit_results}") == 1
         used = set(re.findall(r"\\(Audit[A-Za-z]+)", text))
-        assert used and used <= set(defined)
-    assert "review-sensitivity.png" in (ROOT / "paper/main.tex").read_text(encoding="utf-8")
+        assert text.count(r"\input{audit_results}") == 1 or not used
+        assert used <= set(defined)
+        assert used or name != "supplement.tex"
+    assert "review-sensitivity.png" in (ROOT / "paper/supplement.tex").read_text(encoding="utf-8")
 
 
 def test_focal_macros():
@@ -192,7 +194,7 @@ def test_redraw_tables_recomputed_from_arrays(seed):
 
 
 def test_selection_and_redraw_statements():
-    paper = paper_text("main.tex")
+    paper = paper_text("supplement.tex")
     ties, losses = [], {}
     for seed, redraw in EVIDENCE["redraws"].items():
         chosen, unchanged = (
@@ -226,7 +228,7 @@ def test_selection_and_redraw_statements():
 
 
 def test_category_set_statements():
-    paper = paper_text("main.tex")
+    paper = paper_text("supplement.tex")
     models = EVIDENCE["redraws"]["42"]["evaluations"]["official"]["intervals"]
     cost = {name: sets["review_decision_cost"] for name, sets in models.items()}
     assert min(cost, key=cost.__getitem__) == "direct"
@@ -256,7 +258,7 @@ def test_category_set_statements():
 
 
 def test_simulation_statements():
-    paper, groups = paper_text("main.tex"), EVIDENCE["simulation"]
+    paper, groups = paper_text("supplement.tex"), EVIDENCE["simulation"]
     models = groups["clipping/mass=0.2/drift=False"]["models"]
     guarded, direct = (models[k]["mae_mean"] for k in ("decision_hurdle", "direct"))
     assert f"its mean MAE is {guarded:.3f} against {direct:.3f}" in paper
@@ -297,13 +299,13 @@ def test_crossover_direction_in_docs():
     for text in (readme, record):
         assert f"{observed:.1%}" in text
         assert f"guarded minus direct MAE is {gap:+.3f}" in text
-    paper = (ROOT / "paper/main.tex").read_text(encoding="utf-8")
+    paper = (ROOT / "paper/supplement.tex").read_text(encoding="utf-8")
     assert r"Direct regression has the lower official MAE above mass $\AuditOfficialCross$" in paper
 
 
 @pytest.mark.parametrize("population", ["test", "official"])
 def test_interval_note_in_supplement(population):
-    """Main-text and table intervals share resamples and differ only in how mass is treated."""
+    """Text and table intervals share resamples and differ only in how mass is treated."""
     shift_key = f"esa_seed42_{population}"
     with np.load(ROOT / f"ml/artifacts/fmts_review/{shift_key}_predictions.npz") as data:
         atom = np.isclose(data["y"], -30)
@@ -315,7 +317,7 @@ def test_interval_note_in_supplement(population):
         varying.append(gap[rows].mean())
         fixed.append(mass * a + (1 - mass) * b)
     low, high = np.quantile(varying, [0.025, 0.975])
-    assert f"[{low:.3f},{high:.3f}]" in (ROOT / "paper/main.tex").read_text(encoding="utf-8")
+    assert f"[{low:.3f},{high:.3f}]" in (ROOT / "paper/supplement.tex").read_text(encoding="utf-8")
     table = ra.observed_row(SHIFT["splits"][shift_key])["guarded_minus"]["persistence"]
     assert table["bootstrap"]["percentile_95"] == pytest.approx(np.quantile(fixed, [0.025, 0.975]))
     note = (ROOT / "paper/supplement.tex").read_text(encoding="utf-8")

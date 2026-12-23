@@ -46,6 +46,11 @@ def paper(name="main.tex"):
     return " ".join((ROOT / "paper" / name).read_text(encoding="utf-8").split())
 
 
+def manuscript():
+    """Main paper and supplement: the earlier rounds' text moved to the supplement in round 4."""
+    return paper() + " " + paper("supplement.tex")
+
+
 def test_tracked_outputs_were_rendered_from_the_reports():
     assert TEXT == rr.render_tex(FLOOR, SELECTOR, REFIT, LINUX, SENSITIVITY)
     for path, source in ((rr.FLOOR_FIGURE, FLOOR), (rr.SELECTOR_FIGURE, SELECTOR)):
@@ -85,14 +90,15 @@ def test_macros_are_defined_once_and_all_are_used():
         used |= set(re.findall(r"\\(Round[A-Za-z0-9]+)", paper(name)))
     assert used == set(defined)
     for path in (rr.FLOOR_FIGURE, rr.SELECTOR_FIGURE):
-        assert paper().count(path.name) == 1
+        assert manuscript().count(path.name) == 1
 
 
 def test_supplement_tables_keep_the_numbers_used_in_the_paper():
     labels = re.findall(r"\\label\{(tab:\w+)\}", paper("supplement.tex"))
     expected = ["floor", "floorerror", "selector", "selectorruns", "ablation"]
     expected += ["linuxcounts", "linuxesa", "sensgroups", "sensruns"]
-    assert labels[7:] == [f"tab:{name}" for name in expected]
+    # Tables S8 to S16 keep their numbers; round 4 tables follow them.
+    assert labels[7:16] == [f"tab:{name}" for name in expected]
 
 
 def test_floor_statements():
@@ -112,7 +118,7 @@ def test_floor_statements():
     ]
     assert min(within) == within[-1]
     # Counts printed in the figure and in Section 2.
-    assert f"has {VALUES['RawAtoms']} of {raw['counts']['rows']:,} message rows" in paper()
+    assert f"has {VALUES['RawAtoms']} of {raw['counts']['rows']:,} message rows" in manuscript()
     for phrase in (
         "come from \\RoundRawAtomEvents{} events, so they are not independent",
         "conditional on that model",
@@ -121,16 +127,18 @@ def test_floor_statements():
         "it is not a replication",
         "no released field can exclude it",
     ):
-        assert phrase in paper()
+        assert phrase in manuscript()
 
 
-def abstract():
-    return paper().split(r"\begin{abstract}", 1)[1].split(r"\end{abstract}", 1)[0]
+def earlier_summary():
+    """The supplement's summary of the earlier rounds, which holds their former abstract."""
+    text = paper("supplement.tex").split(r"\paragraph{Summary of the earlier rounds.}", 1)[1]
+    return text.split(r"\paragraph{End of summary.}", 1)[0]
 
 
-def test_abstract_states_dependence_exceptions_and_reconstruction_error():
+def test_summary_states_dependence_exceptions_and_reconstruction_error():
     for macro in ("RawAtomEvents", "Exceptions", "ExceptionEvents", "TopWithin"):
-        assert rf"\Round{macro}{{}}" in abstract()
+        assert rf"\Round{macro}{{}}" in earlier_summary()
     raw = FLOOR["tables"]["zenodo_raw"]
     assert raw["counts"]["events_with_an_atom_message"] < raw["counts"]["atom_rows"]
     assert "switch" not in paper().lower()
@@ -148,8 +156,8 @@ def test_band_and_residual_scenarios_are_not_bounds():
     assert raw["band_detection"]["all_messages"] == pytest.approx(detected, abs=1e-9)
     shares = [raw["residual"]["shares"][s] for s in ("0.5", "1", "5")]
     assert shares == sorted(shares)
-    assert "rest on different assumptions, and neither is a bound" in paper()
-    assert "nearly circular" in paper() and "nearly circular" in paper("supplement.tex")
+    assert "rest on different assumptions, and neither is a bound" in manuscript()
+    assert "nearly circular" in paper("supplement.tex")
     assert "not bounds" in paper("supplement.tex")
 
 
@@ -157,7 +165,7 @@ def test_event_level_checks_are_reported_beside_message_counts():
     closer = FLOOR["tables"]["zenodo_raw"]["closer"]
     assert len({entry["of"] for entry in closer.values()}) == 3
     for macro in ("CloserFinal", "CloserRandom", "DetectFinal", "DetectRandom"):
-        assert rf"\Round{macro}" in paper()
+        assert rf"\Round{macro}" in manuscript()
 
 
 def test_atom_in_a_second_scaling_band_is_refused():
@@ -184,8 +192,8 @@ def test_selector_result_is_reported_as_negative():
     for name in ("F10 low to high", "F10 high to low", "Official transfer"):
         low, high = RUNS[name]["hard_selector_minus"]["constant_blend"]["mae"]["ci95"]
         assert low < 0 < high
-    assert "no demonstrated gain" in paper() and "no demonstrated advantage" in paper()
-    assert "no demonstrated gain over using no gate" in abstract()
+    assert "no demonstrated gain" in manuscript() and "no demonstrated advantage" in manuscript()
+    assert "no demonstrated gain over using no gate" in earlier_summary()
 
 
 def test_wording_the_review_ruled_out_is_gone():
@@ -202,7 +210,7 @@ def test_id_order_diagnostic_is_descriptive():
     assert order["events"] == POOLED["test"]["events"]
     for entry in order["variables"].values():
         assert abs(entry["trend"]) < 0.05 and abs(entry["lag"]) < 0.05
-    assert "cannot show that events are unrelated" in paper()
+    assert "cannot show that events are unrelated" in manuscript()
     assert "permutation_p" not in TEXT
 
 
@@ -215,7 +223,7 @@ def test_pooled_shuffle_summary():
     assert shuffle["hard_selector_mae"] == POOLED["policies"]["hard_selector"]["mae"]
     # Every repeat is worse than the hard selector; that is all the text claims.
     assert shuffle["hard_selector_minus_shuffled"]["range"][1] < 0
-    assert "It does not show that gating helps" in paper()
+    assert "It does not show that gating helps" in manuscript()
 
 
 def test_collapse_and_high_risk_statements():
@@ -246,9 +254,8 @@ def test_collapse_and_high_risk_statements():
     rest = [run["policies"] for run in ROTATIONS[:4]]
     for name in ("persistence", "guarded"):
         assert sum(run[name]["tp"] for run in rest) == int(VALUES["RestGuardedHits"])
-    assert "The recall gap comes entirely from rotation 4" in paper()
-    for name in ("main.tex", "supplement.tex"):
-        assert r"$(20\,\mathrm{FN}+\mathrm{FP})/n$" in paper(name)
+    assert "The recall gap comes entirely from rotation 4" in manuscript()
+    assert r"$(20\,\mathrm{FN}+\mathrm{FP})/n$" in paper("supplement.tex")
 
 
 def test_flux_blocks_report_absolute_errors_and_positive_counts():
@@ -261,7 +268,7 @@ def test_flux_blocks_report_absolute_errors_and_positive_counts():
         assert run["policies"]["persistence"]["tp"] == run["policies"]["guarded"]["tp"]
     assert down["policies"]["persistence"]["esa_loss"] == down["policies"]["guarded"]["esa_loss"]
     for macro in ("ShiftUpHardMAE", "ShiftUpPersistMAE", "ShiftUpHigh", "ShiftDownHigh"):
-        assert rf"\Round{macro}" in paper()
+        assert rf"\Round{macro}" in manuscript()
 
 
 def test_ablation_statements():
@@ -504,7 +511,7 @@ def test_linux_esa_claims_follow_from_the_report_and_the_shipped_reports():
     assert (VALUES["LinuxShippedLoss"], VALUES["LinuxLoss"]) == ("0.694", "0.695")
     assert VALUES["LinuxShippedTail"] == "93.3" and VALUES["LinuxTail"] == "97.3"
     assert VALUES["LinuxShippedNonfloor"] == "3.192" and VALUES["LinuxNonfloor"] == "3.218"
-    assert "still below persistence's \\OfficialPersistNonfloor" in paper()
+    assert "still below persistence's \\OfficialPersistNonfloor" in manuscript()
     assert (
         official["/models/decision_hurdle/nonfloor_mae"]["reference"] < persistence["nonfloor_mae"]
     )
