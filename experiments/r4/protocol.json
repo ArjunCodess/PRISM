@@ -1,0 +1,120 @@
+{
+  "schema": 1,
+  "name": "PRISM round 4 evaluation protocol",
+  "frozen_on": "2026-12-23",
+  "status": "retrospective",
+  "retrospective_statement": "Every evaluation population here (the 8,293 development events and the 2,167 official test events, inputs and labels) was examined in earlier rounds of this project. Nothing in round 4 is prospective or confirmatory. Freezing this file limits further researcher freedom; it does not restore an untouched test set.",
+  "question": "Does conjunction data message history add predictive value beyond a properly optimised latest-risk (persistence) forecast?",
+  "horizon_days": 2.0,
+  "high_risk_threshold": -6.0,
+  "challenge_clip_value": -6.001,
+  "cohort": {
+    "rule": "ingest.realistic_training_events: at least two messages, one with time_to_tca below 1 day and one at 2 days or more",
+    "inputs": "Messages with time_to_tca at least horizon_days, and nothing else",
+    "target": "risk of the final message of the event, which must be later than the last input message",
+    "note": "Cohort membership is inherited from the challenge design and depends on the existence of a later message. Feature values never do."
+  },
+  "populations": {
+    "development": {
+      "events": 8293,
+      "high_risk": 66,
+      "role": "primary: pooled outer-test predictions of all development events"
+    },
+    "official": {
+      "events": 2167,
+      "high_risk": 150,
+      "role": "secondary transfer check, evaluation only, reported separately and never used to fit or select anything"
+    }
+  },
+  "outer_folds": {
+    "source": "selector.id_blocks",
+    "config": "experiments/selector_config.json",
+    "count": 5,
+    "training_population": "every development event outside the outer test block"
+  },
+  "inner_folds": {
+    "count": 4,
+    "grouping": "one event is one row, so an event is never split",
+    "stratification": "approximately class stratified on the training labels only",
+    "order": "SHA-256 of seed, partition, outer fold and event ID; round robin, high-risk events first"
+  },
+  "repeated_partitions": {
+    "count": 20,
+    "folds": 5,
+    "stratification": "class stratified",
+    "role": "secondary partition sensitivity"
+  },
+  "seeds": {"master": 42, "inner_folds": 42, "repeated_partitions": 4200, "bootstrap": 42},
+  "scoring": {
+    "loss": "ESA challenge loss: mean squared error on truly high events divided by F2",
+    "high_rule": "a final risk or challenge forecast is high when it is at least -6",
+    "clipping": "a forecast below -6 is replaced by -6.001 before scoring",
+    "pooling": "sum tp, fp, fn, squared error and positives over all outer predictions, then compute the loss once",
+    "secondary": "mean of the five fold losses",
+    "no_positives": "undefined (NaN)",
+    "no_true_positive": "infinite",
+    "one_prediction": "exactly one outer prediction per event and procedure",
+    "legacy_note": "evaluate.esa_loss divides by max(F2, 1e-6) and returns 0 without positives. Round 4 does not use it. Historical evidence is left as recorded."
+  },
+  "bootstrap": {
+    "draws": 10000,
+    "unit": "event, paired across procedures, fits held fixed",
+    "primary_strata": "outer block by outcome",
+    "sensitivity_strata": "none",
+    "interval": 0.95,
+    "undefined_and_infinite_draws": "counted and reported separately"
+  },
+  "review": {
+    "budget": 0.05,
+    "workload": "ceil(0.05 x block size) events in each outer block, then summed",
+    "ties": "events tied at the cut count in expectation over a random order"
+  },
+  "practical_effects": {
+    "status": "provisional",
+    "esa_loss_absolute": 0.03,
+    "high_risk_events_found": 3
+  },
+  "multiplicity": {"method": "holm", "family": ["H1", "H2", "H3"], "alpha": 0.05},
+  "decision_rule": {
+    "p_value": "two-sided add-one sign p-value of the outcome-stratified bootstrap draws",
+    "supported": "the estimate is in the favourable direction and the Holm-adjusted p-value is at most alpha",
+    "practically_relevant": "the estimate is also at least as large as the practical effect",
+    "otherwise": "report no demonstrated advantage; failure to support is not evidence of equivalence"
+  },
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "A validation-tuned low-dimensional transformation of latest risk (threshold cascade) reduces pooled ESA loss against identity persistence.",
+      "challenger": "tuned_cascade",
+      "comparator": "persistence",
+      "metric": "esa_loss",
+      "contrast": "challenger minus comparator",
+      "favourable_direction": "negative",
+      "practical_effect": "esa_loss_absolute"
+    },
+    {
+      "id": "H2",
+      "statement": "An ordered-history model reduces pooled ESA loss against the tuned cascade.",
+      "challenger": "ordered_history",
+      "comparator": "tuned_cascade",
+      "metric": "esa_loss",
+      "contrast": "challenger minus comparator",
+      "favourable_direction": "negative",
+      "practical_effect": "esa_loss_absolute"
+    },
+    {
+      "id": "H3",
+      "statement": "A history-aware ranking finds more final high-risk events than latest-risk ranking at a fixed 5% review budget.",
+      "challenger": "history_ranking",
+      "comparator": "persistence",
+      "metric": "high_risk_found",
+      "contrast": "challenger minus comparator",
+      "favourable_direction": "positive",
+      "practical_effect": "high_risk_events_found"
+    }
+  ],
+  "reference_checks": {
+    "development_persistence_esa_loss_3dp": 0.804,
+    "official_persistence_esa_loss_3dp": 0.694
+  }
+}
