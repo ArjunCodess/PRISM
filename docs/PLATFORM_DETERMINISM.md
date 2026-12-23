@@ -16,7 +16,7 @@ Written 22 December 2026, working tree on top of `4910f23`. Exploratory diagnosi
 |---|---|---|---|---|
 | Windows | i7-14700K, 28 logical CPUs | Windows 10 19045 | CPython 3.14.0 (MSC) in `.venv/r2` | NumPy 2.4.6, pandas 2.3.3, SciPy 1.16.3, scikit-learn 1.8.0, XGBoost 3.4.0 |
 | WSL | the same i7-14700K | Ubuntu 24.04, WSL2 kernel 6.6.87, glibc 2.39 | CPython 3.14.0 (python-build-standalone, Clang), installed with uv 0.9.5 under `/var/tmp/prism-probe` | the same pins from `experiments/release-requirements.txt`, `--only-binary=:all:`; pip also pulled in `nvidia-nccl-cu13`, as in CI |
-| CI | AMD EPYC 9V74, 4 logical CPUs | Debian bookworm image (`Dockerfile.research`), glibc 2.36 | CPython 3.14.0 (GCC 12.2) | as in `refit_linux.json` |
+| CI | AMD EPYC 9V74, 4 logical CPUs | Debian bookworm image ([`Dockerfile.research`](https://github.com/ArjunCodess/PRISM/blob/c0438af/Dockerfile.research)), glibc 2.36 | CPython 3.14.0 (GCC 12.2) | as in `refit_linux.json` |
 
 Docker Desktop was present but its engine never started on this host, so the WSL distribution was used instead. The Python build differs from CI (Clang vs GCC). The NumPy, SciPy and XGBoost binary wheels are the same manylinux files.
 
@@ -121,18 +121,14 @@ Result on the WSL Linux refit, the only Linux refit whose archives exist: **exit
 
 ## 6. Running the probe on Linux CI (prepared, not run)
 
-`refit.yml` and `Dockerfile.research` were not changed: neither is in this pass's file list. The image copies only `scripts/refit_compare.py`, so `platform_probe.py` and `fit_sensitivity.py` would have to be added to it. Alternatively, the repository can be bind-mounted into the existing image. For example, after the Zenodo step of `refit.yml`:
+`refit.yml` now runs natively on `ubuntu-24.04` with CPython 3.14.0 and the release pins. The recorded `refit_linux.json` came from the container build of the workflow ([`Dockerfile.research`](https://github.com/ArjunCodess/PRISM/blob/c0438af/Dockerfile.research) at `c0438af`), so a native run is a different environment. The probe can run from the checkout, for example after the Zenodo step of `refit.yml`:
 
 ```
-docker run --rm --network none --user "$(id -u):$(id -g)" --env HOME=/tmp \
-  --mount "type=bind,src=$GITHUB_WORKSPACE,dst=/research,readonly" \
-  --mount "type=bind,src=$RUNNER_TEMP/prism-input,dst=/input,readonly" \
-  --mount "type=bind,src=$RUNNER_TEMP/prism-report,dst=/output" \
-  --entrypoint python prism-refit scripts/platform_probe.py probe --dataset simulation \
-  --output-dir /output/probe --report /output/platform_probe_linux.json
+python scripts/platform_probe.py probe --dataset simulation \
+  --output-dir "$RUNNER_TEMP/prism-report/probe" --report "$RUNNER_TEMP/prism-report/platform_probe_linux.json"
 ```
 
-`--dataset simulation` needs no data. `--dataset esa` also needs `data/raw/{train_data.zip,test_data.csv,zenodo_4463683.zip}` inside the mounted tree, extracted as `refit_compare.prepare_inputs` does. Then `platform_probe.py compare --left <windows probe dir> --right <linux probe dir>` grades each variant across the platforms. For refit-level checks, `refit_compare.py --output-dir` keeps the archives, so `verify_release.py --tolerance-refit` and `platform_probe.py analyze --candidate-dir` can be run on them. The Linux reproductions in this document come from WSL on the Windows CPU, not from CI.
+`--dataset simulation` needs no data. `--dataset esa` also needs `data/raw/{train_data.zip,test_data.csv,zenodo_4463683.zip}` inside the checkout, extracted as `refit_compare.prepare_inputs` does. Then `platform_probe.py compare --left <windows probe dir> --right <linux probe dir>` grades each variant across the platforms. For refit-level checks, `refit_compare.py --output-dir` keeps the archives, so `verify_release.py --tolerance-refit` and `platform_probe.py analyze --candidate-dir` can be run on them. The Linux reproductions in this document come from WSL on the Windows CPU, not from CI.
 
 ## 7. Not verified or unknown
 
