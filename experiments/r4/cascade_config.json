@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "name": "PRISM round 4 WP2: tuned threshold cascades on the latest message",
+  "frozen_on": "2026-12-23",
+  "frozen_note": "Grids written before any WP2 run on the ESA data. They come from the challenge definition and simple physical reasoning, not from a fit. All evaluation labels were examined in earlier rounds, so this limits researcher freedom but does not make anything confirmatory.",
+  "provenance_note": "threshold_promotion, staircase and contextual_cascade are winner-inspired reconstructions: the challenge winner is reported to have used a cascade of hand-set thresholds. They do not reproduce that entry or its score.",
+  "selection": {
+    "criterion": "pooled inner out-of-fold ESA loss on the four WP1 inner folds",
+    "tie_tolerance": 1e-12,
+    "tie_rule": "among candidates within the tolerance of the lowest loss (all of them if the lowest is infinite), take the smallest complexity key, then the smallest config id",
+    "complexity_order": "identity < offset < threshold_promotion < staircase < contextual_cascade; inside a family: fewer parts, fixed before fitted severity, narrower bands, values closer to -6, stronger shrinkage; of two offsets of equal size the upward one first",
+    "note": "A rule with no fitted parameter gives the same out-of-fold and in-sample forecasts, so its inner loss is its loss on the whole outer training population. Only the severity mapping is refitted inside the inner folds."
+  },
+  "primary_procedure": {
+    "name": "tuned_cascade",
+    "definition": "selection over the union of every family below, identity included; this is the H1 challenger",
+    "secondary": "offset_shift, threshold_promotion, staircase and contextual_cascade search one family each plus identity; their contrasts are descriptive and outside the Holm family"
+  },
+  "severity": {
+    "model": "ridge line through the training events that ended high: y = mean_y + b (x - mean_x), b = Sxy / (Sxx + lambda), x = max(latest risk, input_floor)",
+    "input_floor": -8.0,
+    "output_floor": -6.0,
+    "note": "The output floor keeps every called event called, so the mapping changes values and never calls."
+  },
+  "offset": {
+    "deltas": [-1.0, -0.75, -0.5, -0.4, -0.3, -0.25, -0.2, -0.15, -0.1, -0.05, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.4, 0.5, 0.75, 1.0],
+    "reporting_floor": -30.0,
+    "floor_rule": "a latest risk at the -30 reporting floor is left unchanged"
+  },
+  "threshold_promotion": {
+    "band": "-6 - width <= latest risk < -6",
+    "widths": [0.05, 0.1, 0.2, 0.3, 0.5, 0.75, 1.0],
+    "values": [-6.0, -5.8, -5.6, -5.4, -5.2],
+    "ridge_lambdas": [1.0, 10.0, 100.0]
+  },
+  "staircase": {
+    "rule": "bands below -6, nearest first, with non-increasing promoted values; a latest risk of -6 or more becomes max(latest risk, nearest value); every called value is then limited to the cap",
+    "shapes": [
+      {
+        "widths": [[0.1, 0.3], [0.2, 0.5], [0.3, 1.0]],
+        "values": [[-5.6, -5.8], [-5.6, -6.0], [-5.8, -6.0], [-5.4, -5.8]]
+      },
+      {
+        "widths": [[0.1, 0.3, 0.6], [0.2, 0.5, 1.0]],
+        "values": [[-5.6, -5.8, -6.0], [-5.4, -5.6, -5.8], [-5.8, -5.9, -6.0]]
+      }
+    ],
+    "caps": [null, -3.5, -4.0, -4.5, -5.0]
+  },
+  "contextual_cascade": {
+    "widths": [0.2, 0.5, 1.0],
+    "values": [-5.8, -5.6],
+    "ridge_promoted_lambdas": [10.0],
+    "ridge_all_lambdas": [10.0],
+    "caps": [null, -4.0],
+    "vetoes": [
+      {"name": "miss>5000", "column": "miss_distance", "op": ">", "value": 5000.0},
+      {"name": "miss>20000", "column": "miss_distance", "op": ">", "value": 20000.0},
+      {"name": "chaser=PAYLOAD", "column": "c_object_type", "op": "==", "value": "PAYLOAD"},
+      {"name": "chaser=UNKNOWN", "column": "c_object_type", "op": "==", "value": "UNKNOWN"},
+      {"name": "target_span<2", "column": "t_span", "op": "<", "value": 2.0}
+    ],
+    "veto_scopes": ["promoted", "called"],
+    "veto_rule": "at most one veto, read from the latest message before the horizon; a missing value never vetoes. Scope 'promoted' stops a promotion; scope 'called' also demotes a latest risk of -6 or more to -6.001"
+  }
+}
