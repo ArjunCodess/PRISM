@@ -7,7 +7,9 @@ the manifests already shipped with the evidence (``artifact_hashes.json``,
 ``table_manifest.json`` and ``paper/build_manifest.json``) match the files they
 describe. It never downloads data, audits sources or refits models. The round 3 audit
 reports, their saved arrays and tables, and the documents that state their results are
-required evidence too, and the paper build manifest must record every TeX document
+required evidence too, as are the round 4 reports, saved arrays and documents (their replay
+is ``scripts/r4_reproduce.py --check``), and the paper build manifest must record every TeX
+document
 (main, supplement and the four-page workshop version) with its inputs and BibTeX database.
 
 Line endings: text files are hashed after normalising CRLF to LF, so a Git
@@ -85,9 +87,56 @@ ROUND3_DOCS = (
     "docs/RED_TEAM_R3.md",
     "docs/RT3_ANALYSES.md",
     "docs/TEMPORAL_PROXY.md",
-    "docs/WSL_DOCKER_DIAGNOSIS.md",
     "docs/XPLAT_DETERMINISM.md",
     "paper/refs_r3.bib",
+)
+# Round 4: retrospective reports and frozen configs, the saved arrays they are replayed from
+# and the documents that state their results. experiments/r4/environment.json is left out:
+# every refit or smoke run rewrites it with the machine's own record.
+ROUND4_DIR = "ml/artifacts/r4"
+ROUND4_REPORTS = (
+    "experiments/r4/artifact_index.json",
+    "experiments/r4/cascade.json",
+    "experiments/r4/cascade_config.json",
+    "experiments/r4/history.json",
+    "experiments/r4/history_config.json",
+    "experiments/r4/horizons.json",
+    "experiments/r4/horizons_config.json",
+    "experiments/r4/inference.json",
+    "experiments/r4/influence.json",
+    "experiments/r4/protocol.json",
+    "experiments/r4/shift.json",
+    "experiments/r4/splits.json",
+    "experiments/r4/utility.json",
+    "experiments/r4/utility_config.json",
+    "paper/figures/r4/figure_data.json",
+)
+ROUND4_ARTIFACTS = (
+    f"{ROUND4_DIR}/cascade/development.npz",
+    f"{ROUND4_DIR}/cascade/labels.npz",
+    f"{ROUND4_DIR}/cascade/official.npz",
+    f"{ROUND4_DIR}/history/labels.npz",
+    f"{ROUND4_DIR}/history/positive_ranks.csv",
+    f"{ROUND4_DIR}/history/pr_curves.csv",
+    f"{ROUND4_DIR}/history/predictions.csv.gz",
+    f"{ROUND4_DIR}/history/selections.json",
+    f"{ROUND4_DIR}/history/variants.csv.gz",
+    f"{ROUND4_DIR}/horizons/hazard_predictions.npz",
+    f"{ROUND4_DIR}/horizons/predictions.npz",
+    f"{ROUND4_DIR}/inference/labels.npz",
+    f"{ROUND4_DIR}/inference/transport.npz",
+    f"{ROUND4_DIR}/utility/labels.npz",
+)
+ROUND4_DOCS = (
+    "docs/R4_CASCADE.md",
+    "docs/R4_DEVIATIONS.md",
+    "docs/R4_HISTORY.md",
+    "docs/R4_HORIZONS.md",
+    "docs/R4_INFERENCE.md",
+    "docs/R4_PROTOCOL.md",
+    "docs/R4_REPRODUCTION.md",
+    "docs/R4_RESULTS.md",
+    "docs/R4_UTILITY.md",
 )
 REQUIRED_EVIDENCE = (
     "experiments/fmts_review.json",
@@ -102,6 +151,9 @@ REQUIRED_EVIDENCE = (
     *ROUND3_REPORTS,
     *ROUND3_ARTIFACTS,
     *ROUND3_DOCS,
+    *ROUND4_REPORTS,
+    *ROUND4_ARTIFACTS,
+    *ROUND4_DOCS,
 )
 REFIT_SOURCES = {
     "config_sha256": "experiments/fmts_review.json",
@@ -115,6 +167,7 @@ COVERED_GLOBS = (
     f"{SELECTOR_DIR}/*.npz",
     f"{ALERT_AUDIT_DIR}/*",
     f"{ENSEMBLE_DIR}/*",
+    f"{ROUND4_DIR}/**/*",
     *REQUIRED_EVIDENCE,
 )
 

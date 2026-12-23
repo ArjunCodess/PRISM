@@ -46,6 +46,9 @@ def repo(tmp_path: Path) -> Path:
     for rel in (*vr.ROUND3_REPORTS, *vr.ROUND3_DOCS, *vr.ROUND3_ARTIFACTS):
         text = rel.endswith((".json", ".md", ".tsv", ".bib"))
         put(tmp_path, rel, b"round 3\tevidence\r\n" if text else b"PK\x03\x04\r\n\x00binary")
+    for rel in (*vr.ROUND4_REPORTS, *vr.ROUND4_DOCS, *vr.ROUND4_ARTIFACTS):
+        text = rel.endswith((".json", ".md"))
+        put(tmp_path, rel, b"round 4\r\n" if text else b"PK\x03\x04\r\n\x00binary")
     put(tmp_path, "paper/fmts_review_table.tex", b"a & b\\\\\r\n")
     put(
         tmp_path,
