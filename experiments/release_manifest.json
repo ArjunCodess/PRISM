@@ -13,10 +13,37 @@
       "sha256": "dce3a550f461374901bd66a54c088f9f44635c8bce8c6b502891b9680e74508c"
     },
     "docs/NOVELTY.md": {
-      "sha256": "eaed333a64dad0bf19dfcfce28bd859e42729b1ba843433d113d30c2015b4118"
+      "sha256": "8d94c1d6618de82870f11d31ee66c8efc86b6ef19f937884df7263715e175c6c"
     },
     "docs/PLATFORM_DETERMINISM.md": {
-      "sha256": "ff31df71afa4863703b597c5ca756a15ddc6cfe2d9be364fa8e6e10c82f9b359"
+      "sha256": "42545bdfc7993f03e7b41f516f80398b8172626f71ff75813416689159c5c91b"
+    },
+    "docs/R4_CASCADE.md": {
+      "sha256": "fabb7ddc44ab14125d0c77b5ce99c0ffae510132fc71c6e80d57827c66d04c74"
+    },
+    "docs/R4_DEVIATIONS.md": {
+      "sha256": "d54ee1714c3b661b4a9ef5007c85dd0f609cac027c175c3ce4858f486205e345"
+    },
+    "docs/R4_HISTORY.md": {
+      "sha256": "4d4cc5867b74547d73b05e6f23a09d36963eebe6155b903793bbd503e4e2b74f"
+    },
+    "docs/R4_HORIZONS.md": {
+      "sha256": "a9307f5e18cda9ad0ff0792a7e3713336d7070d099712fefbb4351ab5c78a838"
+    },
+    "docs/R4_INFERENCE.md": {
+      "sha256": "728df8a9acc9a9ed678e2d4b0d51c9e0a04048c95177b84be17ffcd1da3694f8"
+    },
+    "docs/R4_PROTOCOL.md": {
+      "sha256": "fa65377331f167afb889b595f1053fd483783a57090faaa34cb4335d17e35e0f"
+    },
+    "docs/R4_REPRODUCTION.md": {
+      "sha256": "5c5f188674adc8258f35b212b853bb096b8425a66f85efd292d7e7efc12af1c0"
+    },
+    "docs/R4_RESULTS.md": {
+      "sha256": "e884c9879bc1ef576880fd6bab09ddb05d1586041bf0cbf0b84c1a14b546b215"
+    },
+    "docs/R4_UTILITY.md": {
+      "sha256": "fade01491de44a7c88958297c29497331273e5857ecf6273571f28bd6b274d17"
     },
     "docs/RED_TEAM_R3.md": {
       "sha256": "8ac60dd577e4374d547faa3415ed6c7ac4b58326dd7367339e2ec1c1d276e1fa"
@@ -27,11 +54,8 @@
     "docs/TEMPORAL_PROXY.md": {
       "sha256": "b921e36347190b4b9c57fbc96b616370305c90a7748be5744bfd9295d5b286b6"
     },
-    "docs/WSL_DOCKER_DIAGNOSIS.md": {
-      "sha256": "eb3c81c8f1f417ab67197c924231189494891782eee9f69b4bf31f47341746dd"
-    },
     "docs/XPLAT_DETERMINISM.md": {
-      "sha256": "9628f7e88d9bbfd49d7bc5bd67211fab18cd736ccc0aee7482e03edd7c02540e"
+      "sha256": "15af89e7d5f7627e36dcdf0dd7956e69fd902ce5b0fe4216e8ef3ec782cf5be5"
     },
     "experiments/alert_audit.json": {
       "sha256": "3e7951d5c94e6873e17cc87c5288b0663b7e1f4586c0e536ff83b07e881a8681"
@@ -53,6 +77,48 @@
     },
     "experiments/platform_probe.json": {
       "sha256": "7928e09a0fc157defc0c4c71c6887d68e3817f29febf6b04b7212df24bff9619"
+    },
+    "experiments/r4/artifact_index.json": {
+      "sha256": "b184f5bf21c422fc8c12dbcadb0dc172b7e88d7ff8a84b1a8b4d053e99c44df7"
+    },
+    "experiments/r4/cascade.json": {
+      "sha256": "11919a3ed7bca085332d34adf9335ba61b808efe5a56cc3524f2c7359201e786"
+    },
+    "experiments/r4/cascade_config.json": {
+      "sha256": "a00c1077842228254c35f54d172e37e317b2a2479f041fb02c760ab2560976ee"
+    },
+    "experiments/r4/history.json": {
+      "sha256": "2934fdb88a767ebf82e5de672fd98465a6501669804cdf2e7ea527f20b28c764"
+    },
+    "experiments/r4/history_config.json": {
+      "sha256": "d4fcb2e24ef4dce22088d8a30a58f8d4fc37d0bfcf8b706001763ec8f572583c"
+    },
+    "experiments/r4/horizons.json": {
+      "sha256": "6f40c13762399765674876ccc9e3615f5f91657365af6fcd383f528c44639d50"
+    },
+    "experiments/r4/horizons_config.json": {
+      "sha256": "669393a919ba74dc08a077a2f7648e50dc2b46b5064bbae42f26fd127201fc82"
+    },
+    "experiments/r4/inference.json": {
+      "sha256": "a02986b1a5f4015e8c5b7edfc1586044318b879f19c8a2fd687335d743cbf57c"
+    },
+    "experiments/r4/influence.json": {
+      "sha256": "e4ce91b9febaf76d47d733eac6fc571408a10469585caab4df209f0124098499"
+    },
+    "experiments/r4/protocol.json": {
+      "sha256": "904b9f2e077584d135b812a6bdb7f657bbf863498c8917c30cea08b424ca2676"
+    },
+    "experiments/r4/shift.json": {
+      "sha256": "730cf72aaa9b7ffac10ffb7dcfa6beedbb2b079c0914ebbc94cddd0b4841fb84"
+    },
+    "experiments/r4/splits.json": {
+      "sha256": "5808bf1655748eefc1a762dcd24609f6320dfabb8458b99403ed6be7f14c7a9c"
+    },
+    "experiments/r4/utility.json": {
+      "sha256": "8cb6ddfb6d3bdbd465e948df13a1cd62dd5bade2cf5aeb0c38fe458d87d1c035"
+    },
+    "experiments/r4/utility_config.json": {
+      "sha256": "97f7c8a4250e03719a872c45af6de85cbda32e6faf6203132ec38570d6c010fe"
     },
     "experiments/refit_linux.json": {
       "sha256": "402b9a21d52baa5ffb529bb3efb31b69687fc3de81de697d69cf6d254e3d85c5"
@@ -528,6 +594,54 @@
     "ml/artifacts/fmts_review/zenodo_metadata.json": {
       "sha256": "062d5f888fb83668e36c60e88a54b2e0cf87e86a97712e59d004e335ab9ec4f5"
     },
+    "ml/artifacts/r4/cascade/development.npz": {
+      "sha256": "a3195db69d7a7eeaa2f5e8fc112b30583746c4195e2309860f3908ce58cd23d9"
+    },
+    "ml/artifacts/r4/cascade/labels.npz": {
+      "sha256": "b43b7206a3c8e44223591ebfa1b55fc9849fd153e2352e6bdf0817d0fb2a9015"
+    },
+    "ml/artifacts/r4/cascade/official.npz": {
+      "sha256": "4e0e590b26cad4d8c34bfa158fbd908bea4414dba7dee88ba4037475c6df1658"
+    },
+    "ml/artifacts/r4/history/labels.npz": {
+      "sha256": "171364adfb7b94b1e0ac5cd02801d2330f785db08a1b390f6f72033a10f494b1"
+    },
+    "ml/artifacts/r4/history/positive_ranks.csv": {
+      "sha256": "7bbcfe61bfe4c5880c4693098b3e5e0b329036f7a7d5412f2fae81dede18cde1"
+    },
+    "ml/artifacts/r4/history/pr_curves.csv": {
+      "sha256": "6ea35032385eeeaf45d214e75a7339e99da062566c34806664cf097e3e22e6de"
+    },
+    "ml/artifacts/r4/history/pr_curves.png": {
+      "sha256": "a51a480b73ca98e7e75ebd383a642b9caef9fff10384ac10d125274ddddefb6d"
+    },
+    "ml/artifacts/r4/history/predictions.csv.gz": {
+      "sha256": "598ea1cb11776dcffdaac32a92ac2eba2ac06841a23f62d91eb64f021db472ca"
+    },
+    "ml/artifacts/r4/history/runtime.json": {
+      "sha256": "1b351e2f9e5fc5faf279acffc7fc2ba9c7112a21aa780193466a9744d75b180b"
+    },
+    "ml/artifacts/r4/history/selections.json": {
+      "sha256": "575d3974ec92ad7d7142c9563843c8cc169ea02489051cb593f5785ddb59579f"
+    },
+    "ml/artifacts/r4/history/variants.csv.gz": {
+      "sha256": "430c9e1105d60858ef761d30a5d4a14fd21e4075b538797b28f01001791c5421"
+    },
+    "ml/artifacts/r4/horizons/hazard_predictions.npz": {
+      "sha256": "54037711300d1d090c94825ba6786435ab1fdc139849fef1fda5b789da0a27e1"
+    },
+    "ml/artifacts/r4/horizons/predictions.npz": {
+      "sha256": "53f64d6ce628e800562094a43e1b4ba9b274b88b286636c1d891618307ff4759"
+    },
+    "ml/artifacts/r4/inference/labels.npz": {
+      "sha256": "2f403a84209f04f99f7db634cd2fd9d8f8adef8c4f1d133e72db874799c95db0"
+    },
+    "ml/artifacts/r4/inference/transport.npz": {
+      "sha256": "e76530dc6c461f0f7adc11fc1bdbd4ff75eb2e9de6833ea451d40ee950aaec06"
+    },
+    "ml/artifacts/r4/utility/labels.npz": {
+      "sha256": "ab1252ad283a7b6ed8b433d6bacc989cde9c1286c05057c9114212b44b315aef"
+    },
     "ml/artifacts/selector/events.npz": {
       "sha256": "5159707638e8cdbbbc0b294cd54ea956155ebfde560830a64e91c5fa3352cbe2"
     },
@@ -587,6 +701,9 @@
     },
     "ml/artifacts/selector/redraw_seed46.npz": {
       "sha256": "cf00f7a8f72ac8ffabc9dd848c1e68e4e5e2c1373075721ebea2e4c68ad4cec6"
+    },
+    "paper/figures/r4/figure_data.json": {
+      "sha256": "226cf474cfb6ea8fc65d8a0a316e721a87fb710a33af6463e0c16f0876e3f6f9"
     },
     "paper/refs_r3.bib": {
       "sha256": "850a6d8deff8d3ef63bbed89f80719fc56e3dd38f9d2b4675189c7ba7f39fb75"
