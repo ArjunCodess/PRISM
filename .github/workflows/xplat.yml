@@ -1,8 +1,9 @@
 name: Cross-platform deterministic refit
 
 # Manual only. Refits the additional cross-platform deterministic FMTS variant
-# (ml/src/xplat_fit.py) on Linux in the digest-pinned research image and uploads its hash
-# report. Compare it with experiments/xplat_windows.json:
+# (ml/src/xplat_fit.py) natively on ubuntu-24.04 with CPython 3.14.0 and uploads its hash
+# report. The recorded experiments/xplat_linux_ci.json was produced in a container and is
+# not replaced. Compare a new report with experiments/xplat_windows.json:
 #   python scripts/xplat_refit.py compare --left experiments/xplat_windows.json \
 #     --right xplat_linux.json
 # The frozen protocol and the shipped archives are not touched.
@@ -20,14 +21,20 @@ permissions:
 
 jobs:
   xplat:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 45
     env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      PYTHONUNBUFFERED: "1"
       ZENODO_URL: https://zenodo.org/api/records/4463683/files/Collision%20Avoidance%20Challenge%20-%20Dataset.zip/content
     steps:
       - uses: actions/checkout@v7
-      - name: Build the digest-pinned research image
-        run: docker build --pull --file Dockerfile.research --tag prism-refit .
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14.0"
+      - name: Install pinned research dependencies
+        run: |
+          python -m pip install --only-binary=:all: -r experiments/release-requirements.txt
       - name: Read the recorded Zenodo checksum
         id: provenance
         run: |
@@ -50,30 +57,26 @@ jobs:
             printf '%s  zenodo_4463683.zip.partial\n' "$ZENODO_SHA256" | sha256sum --check
             mv zenodo_4463683.zip.partial zenodo_4463683.zip
           fi
-      # The image copies only refit_compare.py, so the checked-out tree is mounted over
-      # /research (read-only) to provide scripts/xplat_refit.py and ml/src/xplat_fit.py.
-      - name: Refit the deterministic variant on Linux
+      - name: Refit the deterministic variant on Linux without network
         env:
           VARIANT: ${{ inputs.variant }}
         run: |
-          docker run --rm --network none --user "$(id -u):$(id -g)" --env HOME=/tmp \
-            --mount "type=bind,src=$GITHUB_WORKSPACE,dst=/research,readonly" \
-            --mount "type=bind,src=$RUNNER_TEMP/prism-input,dst=/input,readonly" \
-            --mount "type=bind,src=$RUNNER_TEMP/prism-report,dst=/output" \
-            --entrypoint python prism-refit scripts/xplat_refit.py run \
+          PY="$(command -v python)"
+          sudo unshare --net -- setpriv --reuid="$(id -u)" --regid="$(id -g)" --init-groups \
+            env HOME=/tmp LD_LIBRARY_PATH="$LD_LIBRARY_PATH" PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 \
+            "$PY" scripts/xplat_refit.py run \
             --dataset both --variant "$VARIANT" --workers 2 \
-            --zenodo-zip /input/zenodo_4463683.zip \
-            --output-dir /output/archives --report /output/xplat_linux.json
+            --zenodo-zip "$RUNNER_TEMP/prism-input/zenodo_4463683.zip" \
+            --output-dir "$RUNNER_TEMP/prism-report/archives" \
+            --report "$RUNNER_TEMP/prism-report/xplat_linux.json"
       - name: Compare with the recorded Windows report
         if: inputs.variant == 'pcg64_rows'
         continue-on-error: true
         run: |
-          docker run --rm --network none --user "$(id -u):$(id -g)" --env HOME=/tmp \
-            --mount "type=bind,src=$GITHUB_WORKSPACE,dst=/research,readonly" \
-            --mount "type=bind,src=$RUNNER_TEMP/prism-report,dst=/output" \
-            --entrypoint python prism-refit scripts/xplat_refit.py compare \
-            --left experiments/xplat_windows.json --right /output/xplat_linux.json \
-            --output /output/xplat_compare.json
+          python scripts/xplat_refit.py compare \
+            --left experiments/xplat_windows.json \
+            --right "$RUNNER_TEMP/prism-report/xplat_linux.json" \
+            --output "$RUNNER_TEMP/prism-report/xplat_compare.json"
       - name: Upload the hash report and archives
         if: always()
         uses: actions/upload-artifact@v7
