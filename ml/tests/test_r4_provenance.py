@@ -335,3 +335,23 @@ def test_environment_record_holds_no_paths_and_keeps_other_sections(tmp_path):
     prov.update_environment(path, "smoke", record)
     prov.update_environment(path, "local", {"mode": "local"})
     assert set(json.loads(path.read_text(encoding="utf-8"))["sections"]) == {"local", "smoke"}
+
+
+def test_replay_difference_accepts_only_float_noise():
+    saved = b'{"a": [1, 2.5], "b": "x", "p": 0.1}\r\n'
+    assert prov.replay_difference(saved, saved.replace(b"\r\n", b"\n")) == (True, "byte-identical")
+
+    agrees, how = prov.replay_difference(
+        saved, b'{"a": [1, 2.5000000000000004], "b": "x", "p": 0.1}'
+    )
+    assert agrees and "not byte-identical: 1 of" in how
+
+    for rebuilt in (
+        b'{"a": [1, 2.501], "b": "x", "p": 0.1}',
+        b'{"a": [2, 2.5], "b": "x", "p": 0.1}',
+        b'{"a": [1.0, 2.5], "b": "x", "p": 0.1}',
+        b'{"a": [1, 2.5], "b": "y", "p": 0.1}',
+        b'{"a": [1, 2.5], "b": "x"}',
+        b'{"a": [1, 2.5, 3], "b": "x", "p": 0.1}',
+    ):
+        assert not prov.replay_difference(saved, rebuilt)[0], rebuilt

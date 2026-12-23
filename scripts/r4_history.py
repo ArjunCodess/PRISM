@@ -33,6 +33,7 @@ import r4_data  # noqa: E402
 import r4_history as H  # noqa: E402
 import r4_metrics as M  # noqa: E402
 import r4_protocol as P  # noqa: E402
+import r4_provenance as prov  # noqa: E402
 from sklearn.metrics import average_precision_score, precision_recall_curve  # noqa: E402
 
 ARTIFACTS = ROOT / "ml/artifacts/r4/history"
@@ -580,7 +581,6 @@ def check(pool) -> int:
     failures = [
         path.name
         for path, expected in (
-            (OUTPUT, payload),
             (ARTIFACTS / "positive_ranks.csv", ranks),
             (ARTIFACTS / "pr_curves.csv", curves),
         )
@@ -588,7 +588,13 @@ def check(pool) -> int:
     ]
     print(f"replayed {OUTPUT.name} sha256 {hashlib.sha256(payload).hexdigest()}")
     print_digests()
-    print("MISMATCH: " + ", ".join(failures) if failures else "check passed: byte-identical")
+    agrees, how = False, "missing"
+    if OUTPUT.is_file():
+        agrees, how = prov.replay_difference(OUTPUT.read_bytes(), payload)
+    print(f"{OUTPUT.name}: {how}")
+    if not agrees:
+        failures.insert(0, OUTPUT.name)
+    print("MISMATCH: " + ", ".join(failures) if failures else "check passed")
     return 1 if failures else 0
 
 

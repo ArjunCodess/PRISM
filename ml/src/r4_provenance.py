@@ -669,6 +669,43 @@ def _compare_json(left, right, atol, rtol) -> dict[str, dict]:
     return parts
 
 
+def replay_difference(
+    saved: bytes, rebuilt: bytes, atol=DEFAULT_ATOL, rtol=DEFAULT_RTOL
+) -> tuple[bool, str]:
+    """Whether a rebuilt JSON report agrees with the saved one, and how closely.
+
+    Equal bytes, after CRLF to LF, pass at once. Otherwise every key, length and non-float
+    value must be equal and every float within tolerance: other machines can differ in the
+    last bits of a sum or a transcendental function.
+    """
+    saved = saved.replace(b"\r\n", b"\n")
+    if saved == rebuilt:
+        return True, "byte-identical"
+    a, b = dict(_json_leaves(json.loads(saved))), dict(_json_leaves(json.loads(rebuilt)))
+    floats, largest, failures = 0, 0.0, []
+    for key in sorted(a.keys() | b.keys()):
+        if key not in a or key not in b:
+            failures.append(f"{key}: present on one side only")
+            continue
+        x, y = a[key], b[key]
+        if type(x) is type(y) and x == y:
+            continue
+        if type(x) is float and type(y) is float:
+            floats += 1
+            largest = max(largest, abs(x - y))
+            if np.isclose(x, y, rtol=rtol, atol=atol):
+                continue
+        failures.append(f"{key}: saved {x!r}, rebuilt {y!r}")
+    summary = (
+        f"not byte-identical: {floats} of {len(a)} values differ as floats, "
+        f"largest absolute difference {largest:.3g}"
+    )
+    if failures:
+        shown = "".join(f"\n  {line}" for line in failures[:10])
+        return False, f"{summary}; {len(failures)} beyond tolerance or unequal:{shown}"
+    return True, f"{summary}; all within atol={atol:g}, rtol={rtol:g}, everything else equal"
+
+
 def _combine(parts) -> dict:
     parts = list(parts)
     return {

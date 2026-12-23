@@ -455,10 +455,10 @@ def main(argv=None) -> int:
         return 0
     require(LABELS_PATH.is_file() and REPORT_PATH.is_file(), "run --local first")
     report, encoded = rebuild(config, C.read_npz(LABELS_PATH))
-    saved = REPORT_PATH.read_bytes().replace(b"\r\n", b"\n")
-    require(encoded == saved, "the rebuilt report differs from experiments/r4/utility.json")
+    agrees, how = prov.replay_difference(REPORT_PATH.read_bytes(), encoded)
+    require(agrees, f"the rebuilt report differs from experiments/r4/utility.json: {how}")
     summarize(report)
-    print(f"r4_utility check passed: byte-identical report, sha256 {prov.sha256(encoded)}")
+    print(f"r4_utility check passed: {how}; rebuilt sha256 {prov.sha256(encoded)}")
     return 0
 
 
