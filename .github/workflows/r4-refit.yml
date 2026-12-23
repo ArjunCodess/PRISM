@@ -1,0 +1,83 @@
+name: r4 full refit
+
+# Manual only. Refits every round 4 package from the Zenodo record natively on ubuntu-24.04
+# with CPython 3.14.0, without network, and uploads logs, artifacts, the environment record
+# and the comparison with the committed artifacts. Nothing is committed back.
+on:
+  workflow_dispatch:
+    inputs:
+      require:
+        description: "Fail unless the refit matches the committed artifacts at this level"
+        type: choice
+        options: [report-only, decision, tolerance, exact]
+        default: report-only
+
+permissions:
+  contents: read
+
+jobs:
+  refit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      PYTHONUNBUFFERED: "1"
+      ZENODO_URL: https://zenodo.org/api/records/4463683/files/Collision%20Avoidance%20Challenge%20-%20Dataset.zip/content
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14.0"
+      - name: Install pinned research dependencies
+        run: |
+          python -m pip install --only-binary=:all: -r experiments/release-requirements.txt
+      - name: Read the recorded Zenodo checksum
+        id: provenance
+        run: |
+          checksum=$(jq -er '."zenodo_4463683.zip"' ml/artifacts/fmts_review/input_provenance.json)
+          echo "sha256=$checksum" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v6
+        with:
+          path: ${{ runner.temp }}/prism-input/zenodo_4463683.zip
+          key: prism-zenodo-4463683-${{ steps.provenance.outputs.sha256 }}
+      - name: Download and verify the Zenodo ZIP
+        shell: bash
+        env:
+          ZENODO_SHA256: ${{ steps.provenance.outputs.sha256 }}
+        run: |
+          input_dir="$RUNNER_TEMP/prism-input"
+          mkdir -p "$input_dir"
+          cd "$input_dir"
+          if ! printf '%s  zenodo_4463683.zip\n' "$ZENODO_SHA256" | sha256sum --check --status; then
+            curl --fail --location --retry 3 --output zenodo_4463683.zip.partial "$ZENODO_URL"
+            printf '%s  zenodo_4463683.zip.partial\n' "$ZENODO_SHA256" | sha256sum --check
+            mv zenodo_4463683.zip.partial zenodo_4463683.zip
+          fi
+      # The refit writes into a copy of the checkout, so the committed artifacts stay
+      # available for the comparison below.
+      - name: Refit every package without network
+        run: |
+          mkdir -p "$RUNNER_TEMP/prism-report"
+          cp -a "$GITHUB_WORKSPACE" "$RUNNER_TEMP/prism-work"
+          cd "$RUNNER_TEMP/prism-work"
+          PY="$(command -v python)"
+          sudo unshare --net -- setpriv --reuid="$(id -u)" --regid="$(id -g)" --init-groups \
+            env HOME=/tmp LD_LIBRARY_PATH="$LD_LIBRARY_PATH" PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 \
+            "$PY" scripts/r4_refit.py --local \
+            --zenodo-zip "$RUNNER_TEMP/prism-input/zenodo_4463683.zip" \
+            --output-dir "$RUNNER_TEMP/prism-report/refit"
+      - name: Compare with the committed artifacts
+        if: ${{ !cancelled() && inputs.require != 'report-only' }}
+        env:
+          REQUIRE: ${{ inputs.require }}
+        run: |
+          python scripts/r4_verify.py \
+            --compare "$GITHUB_WORKSPACE" "$RUNNER_TEMP/prism-report/refit/artifacts" \
+            --require "$REQUIRE"
+      - name: Upload logs, artifacts and reports, including failed runs
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: r4-refit-linux
+          path: ${{ runner.temp }}/prism-report/
+          if-no-files-found: error

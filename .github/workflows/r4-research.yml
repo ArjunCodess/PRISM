@@ -1,0 +1,80 @@
+name: r4 research
+
+# Round 4 gate: synthetic smoke fixtures, offline replay and strict artifact verification.
+# No raw data is downloaded. See docs/R4_REPRODUCTION.md.
+on:
+  push:
+    paths:
+      - "scripts/r4_*.py"
+      - "ml/src/**"
+      - "ml/tests/test_r4_*.py"
+      - "ml/tests/conftest.py"
+      - "ml/artifacts/r4*/**"
+      - "ml/artifacts/fmts_review/input_provenance.json"
+      - "experiments/r4/**"
+      - "experiments/selector_config.json"
+      - "experiments/release-requirements.txt"
+      - "docs/R4_*.md"
+      - ".github/workflows/r4-*.yml"
+      - ".gitattributes"
+  pull_request:
+    paths:
+      - "scripts/r4_*.py"
+      - "ml/src/**"
+      - "ml/tests/test_r4_*.py"
+      - "ml/tests/conftest.py"
+      - "ml/artifacts/r4*/**"
+      - "ml/artifacts/fmts_review/input_provenance.json"
+      - "experiments/r4/**"
+      - "experiments/selector_config.json"
+      - "experiments/release-requirements.txt"
+      - "docs/R4_*.md"
+      - ".github/workflows/r4-*.yml"
+      - ".gitattributes"
+
+permissions:
+  contents: read
+
+jobs:
+  offline:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+      - name: Install pinned research dependencies
+        run: |
+          python -m pip install --only-binary=:all: -r experiments/release-requirements.txt
+      - name: Lint round 4 sources
+        run: |
+          python -m ruff check scripts/r4_*.py ml/src/r4_*.py ml/tests/test_r4_*.py ml/tests/conftest.py
+          python -m ruff format --check scripts/r4_*.py ml/src/r4_*.py ml/tests/test_r4_*.py ml/tests/conftest.py
+      - name: Round 4 tests
+        run: python -m pytest -p no:cacheprovider ml/tests/test_r4_*.py
+      - name: Smoke fixtures
+        run: python scripts/r4_refit.py --smoke --environment "$RUNNER_TEMP/environment.json"
+      - name: Replay every package offline
+        if: ${{ !cancelled() }}
+        run: python scripts/r4_reproduce.py --check
+      - name: Verify artifact hashes
+        if: ${{ !cancelled() }}
+        run: python scripts/r4_verify.py --strict
+      - name: Upload the environment record
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: r4-environment-${{ matrix.os }}
+          path: ${{ runner.temp }}/environment.json
+          if-no-files-found: warn
