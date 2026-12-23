@@ -118,7 +118,7 @@ records = r4_protocol.records_from_frame(frame)
 ```
 .venv/r2/Scripts/python scripts/r4_history.py --benchmark   # one outer fold per family
 .venv/r2/Scripts/python scripts/r4_history.py --local       # fit, save, score
-.venv/r2/Scripts/python scripts/r4_history.py --check       # replay the report byte for byte, no raw data
+.venv/r2/Scripts/python scripts/r4_history.py --check       # replay the report, no raw data
 .venv/r2/Scripts/python scripts/r4_history.py --score       # rescore after the cascade changes
 .venv/Scripts/python -m pytest ml/tests/test_r4_history.py ml/tests/test_r4_sequence.py
 ```

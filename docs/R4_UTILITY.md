@@ -195,7 +195,7 @@ Each population's high and low score distributions are held fixed and the preval
 
 ```
 .venv/r2/Scripts/python scripts/r4_utility.py --local   # labels from data/raw, then the report (about 4 minutes)
-.venv/r2/Scripts/python scripts/r4_utility.py --check   # replay byte for byte, no raw data
+.venv/r2/Scripts/python scripts/r4_utility.py --check   # replay the report, no raw data
 .venv/r2/Scripts/python scripts/r4_utility.py --smoke   # synthetic data, writes nothing
 .venv/Scripts/python -m pytest ml/tests/test_r4_utility.py ml/tests/test_r4_risk_control.py
 ```
