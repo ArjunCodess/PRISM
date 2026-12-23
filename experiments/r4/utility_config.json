@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "name": "PRISM round 4 utility and risk-control analysis",
+  "written_on": "2026-12-23",
+  "status": "retrospective",
+  "chronology_note": "Written before any queue, cost or risk-control result was computed. It is not blind: the WP2 and WP3 reports, and latest-risk miss rates at a few thresholds on all development events, had been seen.",
+  "rankings": {
+    "latest_risk": "persistence",
+    "cascade": "tuned_cascade",
+    "history": "history_ranking"
+  },
+  "contrasts": [
+    ["history", "latest_risk"],
+    ["cascade", "latest_risk"],
+    ["history", "cascade"]
+  ],
+  "primary_budget": 0.05,
+  "secondary_budgets": [0.01, 0.1, 0.2],
+  "costs": {
+    "unit": "one false-positive action",
+    "false_negative_to_false_positive": [1, 5, 10, 20, 50, 100, 200, 500, 1000],
+    "review_to_false_positive": [0, 0.1, 0.25, 1, 5],
+    "reviewer_accuracy": [1.0, 0.95, 0.9, 0.8, 0.7, 0.5],
+    "curve_budgets": [0, 0.01, 0.05, 0.1, 0.2, 0.5, 1.0]
+  },
+  "risk_control": {
+    "target_miss_rate": 0.1,
+    "secondary_target_miss_rates": [0.05, 0.2],
+    "confidence": 0.95,
+    "primary_method": "bonferroni",
+    "calibration_fraction": 0.5,
+    "secondary_calibration_fraction": 0.8,
+    "split_seed": 42,
+    "latest_risk_thresholds": [-6, -6.25, -6.5, -6.75, -7, -7.5, -8, -9, -10, -12, -15, -20, -25],
+    "risk_floor": -30,
+    "review_fractions": [0.01, 0.02, 0.05, 0.1, 0.2, 0.3, 0.4, 0.5],
+    "simulation_draws": 5000
+  },
+  "prevalence_targets": ["development", 0.02, 0.035, "official"],
+  "bootstrap": {
+    "draws": 10000,
+    "seed": 42
+  }
+}
