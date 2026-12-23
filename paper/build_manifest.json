@@ -4,24 +4,24 @@
   "exit_status": 0,
   "artifacts": {
     "main.tex": {
-      "sha256": "015a7e48c541fd985b26786ad07e570ce529aa6f7ad6fb59d05c5bfbc144f68d"
+      "sha256": "f56c0cbeade28848f876c1ec7a491bae1389c612afe72519ea64bab50c22332b"
     },
     "main.pdf": {
-      "sha256": "c0e72e96f6e8e65b0518692f143aedd336870b95cb78663a0d4c098b2a3a41a3",
-      "pages": 18
+      "sha256": "e481ad8e57966c35f2efc3efed71fb27453638a9e69d9ad204ec4946e5ba9053",
+      "pages": 9
     },
     "supplement.tex": {
-      "sha256": "a6b856f82bc28a0f70d236aebbba0dfa92db1f6c3aa4a494e2601712abe00d6c"
+      "sha256": "a37b2c63e9c6977c6c6625327970f58cf0d7903368fe041e973bf7236b1b827f"
     },
     "supplement.pdf": {
-      "sha256": "c863fdf3296b1cb5167dbb3fe20588da011a93932696c4e9d56e3dce9d903a2e",
-      "pages": 11
+      "sha256": "99efcd30dbe4c1a6bf94be2be92240b0f873ba36161c69d509e1b4f63dfdb696",
+      "pages": 33
     },
     "workshop4.tex": {
-      "sha256": "5312eddde70886d7f274c7242f933f44ba955c1b839af61be5dc9b7f1a51d126"
+      "sha256": "63c738bfc720943c9332c2b2a6f94b2e8681b39c6131ebf6525155b2151c9a8c"
     },
     "workshop4.pdf": {
-      "sha256": "c22b8182a1c1e21d64c01841ea9f08a8eadf00b4872b61b65a3def6622d80b6e",
+      "sha256": "6cf54d2d50eb4483f2294c0645e1da7bcca8b3e9f9657d23ee33e1b0f1c83399",
       "pages": 4
     },
     "audit_results.tex": {
@@ -32,6 +32,9 @@
     },
     "fmts_review_table.tex": {
       "sha256": "1ef4b6c119c24c700ebfa8e3d2a39f3a74c4d200442b379f14c0fa955eb73c5b"
+    },
+    "r4_results.tex": {
+      "sha256": "9ce0995ed2f897f9abb93871f6554de95c661a45f47d0d29daf7b2f2cedc8c23"
     },
     "references.bib": {
       "sha256": "32c23f41f620644d5214cc7a2e1a0aac6d3736cf4bc9134bac4f7721f32c5980"
@@ -52,6 +55,18 @@
     },
     "docs/figures/round2-selector.png": {
       "sha256": "eee87babf92fc5edbb54bd849431a145d80e0340987df08d97ec4e52f932fde2"
+    },
+    "paper/figures/r4/detection_curves.png": {
+      "sha256": "baea39bfa5ff928ee78305648ff798717baf3fcf59679cc5ad115c6ef2fee006"
+    },
+    "paper/figures/r4/landmarks.png": {
+      "sha256": "e89873cfafaa1dde37027f229353b027c4264edd6e8ae3b30d2a738d66481ef1"
+    },
+    "paper/figures/r4/latest_vs_final.png": {
+      "sha256": "978a5d6234895b3a0c4fb27d2750a7ab97eb4c226b8146de51414d2a6f480e5c"
+    },
+    "paper/figures/r4/loss_decomposition.png": {
+      "sha256": "c791dc41d5cb87ffa87ef0822ac52829b462d43af8fc8b7aa57784a4e931b48b"
     }
   },
   "layout_and_reference_warnings": {
