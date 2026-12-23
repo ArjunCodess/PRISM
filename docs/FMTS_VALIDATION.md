@@ -447,3 +447,17 @@ Direct-model official high-risk category coverage is 140/150, 93.3% [88.1%,96.8%
 ## Documentation cleanup (historical, 2 October 2026)
 
 Redundant manuscript copies and documents repeating the paper were removed at the author's request. The claim audit is consolidated into the response matrix; the submitted package and tag remain unchanged. After fixing references, `./scripts/compile-paper.ps1` returned 0 and both PDFs were rendered and checked. An intermediate supplement had a 0.55-point line overflow; the manifest check rejected it and one premature test run failed against the old build hashes. After correcting the layout and refreshing the manifest, `python -m pytest -p no:cacheprovider` returned 0 with 144 tests passed and the single existing estimator-version warning. Final logs contain no overfull boxes or undefined references.
+
+## Docker removed from the repository, 23 December 2026 (working tree, not committed)
+
+`Dockerfile.research`, `.dockerignore` and `docs/WSL_DOCKER_DIAGNOSIS.md` were deleted. Earlier sections of this record and other documents still name them as history. The Dockerfile as used is at [commit c0438af](https://github.com/ArjunCodess/PRISM/blob/c0438af/Dockerfile.research) (blob `0ff6af5d788b47528d78ed819ece1b2355c3d086`, unchanged up to `3fc54e6`).
+
+**Which recorded results came from the container.** Both reports below are kept unchanged. Neither records an image digest itself, so it is written here:
+
+- Base image: `python:3.14.0-slim-bookworm@sha256:d13fa0424035d290decef3d575cea23d1b7d5952cdf429df8f5542c71e961576`, plus `libgomp1` and the pins in `experiments/release-requirements.txt`.
+- `experiments/refit_linux.json`: hosted run 51012691381, produced inside that container.
+- `experiments/xplat_linux_ci.json`: hosted run 51134971406, produced inside that container.
+
+The logs of both runs showed this base digest when read on 23 December 2026. `experiments/refit_linux_wsl.json` did not use Docker.
+
+**What replaces it.** `refit.yml`, `xplat.yml` and `r4-refit.yml` now run natively on `ubuntu-24.04` with CPython 3.14.0, and run their refits in a new network namespace in place of `docker run --network none`. This is a new environment (the runner's glibc and CPython build differ from the container's), so their results may differ. They are uploaded as run artifacts and do not replace either recorded report. None of the three native workflows had been run when this was written.
