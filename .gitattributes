@@ -17,3 +17,4 @@
 *.joblib binary
 *.pdf binary
 *.png binary
+*.gz binary
