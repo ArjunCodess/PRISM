@@ -1,9 +1,13 @@
-"""Verify the release and replay the ESA analyses, selector and round 3 audits offline.
+"""Verify the release and replay the ESA analyses, selector, round 3 audits and round 4 offline.
 
 The round 3 alert and ensemble audits are replayed from their saved arrays
 (``ml/artifacts/selector`` and ``ml/artifacts/ensemble``) and must reproduce the shipped
 files byte for byte. Both were checked on the pinned Windows stack; whether they also
 reproduce byte for byte on Linux is first tested by the hosted research workflow.
+
+Round 4 is checked against its artifact index and then replayed package by package without
+raw data (``docs/R4_REPRODUCTION.md``). A package that declares it needs raw data is listed
+by the replay as not replayed.
 """
 
 from __future__ import annotations
@@ -28,6 +32,11 @@ REPLAYS = (
 ALERT_CHECK = ("scripts/alert_audit.py", "--check")
 ENSEMBLE_REPLAY = ("scripts/ensemble_audit.py", "replay", "--report")
 ENSEMBLE_REPORT = "experiments/ensemble_audit.json"
+# Round 4: artifact hashes, then every package's own --check.
+ROUND4_CHECKS = (
+    ("scripts/r4_verify.py", "--strict"),
+    ("scripts/r4_reproduce.py", "--check"),
+)
 
 
 def first_difference(
@@ -116,6 +125,14 @@ def main() -> int:
             failed = True
         else:
             print(f"replay matched: {ENSEMBLE_REPORT}", flush=True)
+
+    for script, option in ROUND4_CHECKS:
+        check = subprocess.run([sys.executable, "-B", script, option], cwd=ROOT, check=False)
+        if check.returncode:
+            print(f"FAIL: {script} {option} exited with {check.returncode}", file=sys.stderr)
+            failed = True
+        else:
+            print(f"round 4 passed: {script} {option}", flush=True)
     if not failed:
         print(
             "Floor audit hash and refit reports checked offline. Reruns require raw inputs.",

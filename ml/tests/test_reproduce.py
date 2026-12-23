@@ -19,6 +19,8 @@ ROOT = Path(__file__).resolve().parents[2]
         "selector_mismatch",
         "alert_failure",
         "ensemble_mismatch",
+        "r4_index_failure",
+        "r4_replay_failure",
     ],
 )
 def test_replay_cli(tmp_path, scenario):
@@ -78,6 +80,16 @@ def test_replay_cli(tmp_path, scenario):
         encoding="utf-8",
     )
 
+    for name, option, failing in (
+        ("r4_verify", "--strict", "r4_index_failure"),
+        ("r4_reproduce", "--check", "r4_replay_failure"),
+    ):
+        (tmp_path / f"scripts/{name}.py").write_text(
+            f"import sys\nassert sys.argv[1:] == [{option!r}]\n"
+            f"raise SystemExit({4 if scenario == failing else 0})\n",
+            encoding="utf-8",
+        )
+
     result = subprocess.run(
         [sys.executable, str(script)], cwd=tmp_path / "scripts", capture_output=True, text=True
     )
@@ -94,11 +106,19 @@ def test_replay_cli(tmp_path, scenario):
     if scenario == "ensemble_mismatch":
         assert "experiments/ensemble_audit.json differs from its replay" in result.stderr
     assert result.stdout.splitlines()[0] == "verified first"
+    for name, option, failing in (
+        ("r4_verify", "--strict", "r4_index_failure"),
+        ("r4_reproduce", "--check", "r4_replay_failure"),
+    ):
+        ran = scenario not in ("verify_failure", failing)
+        assert (f"round 4 passed: scripts/{name}.py {option}" in result.stdout) == ran
+        if scenario == failing:
+            assert f"scripts/{name}.py {option} exited with 4" in result.stderr
     assert ("replay matched: experiments/review_budget.json" in result.stdout) == (
         scenario != "verify_failure"
     )
     assert ("replay matched: experiments/atom_shift.json" in result.stdout) == (
-        scenario in ("match", "selector_mismatch", "alert_failure", "ensemble_mismatch")
+        scenario not in ("verify_failure", "mismatch", "analysis_failure")
     )
     assert ("replay matched: experiments/selector.json" in result.stdout) == (
         scenario not in ("verify_failure", "selector_mismatch")
