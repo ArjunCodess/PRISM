@@ -10,7 +10,7 @@ permissions:
 jobs:
   offline-release:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 90
     env:
       OPENBLAS_NUM_THREADS: "1"
     steps:
