@@ -1,0 +1,3582 @@
+{
+ "bootstrap": {
+  "draws": 10000,
+  "independent_stream_seed": 4242,
+  "primary_strata": "outer block by outcome",
+  "seed": 42
+ },
+ "calibration_audit": {
+  "evidence": [
+   {
+    "guarantee": "none",
+    "item": "round 4 ordered-history probabilities",
+    "type": "pooled out-of-fold, empirical",
+    "values": {
+     "development": {
+      "brier": 0.006682789575,
+      "brier_skill_vs_observed_share": 0.1535609631,
+      "events": 8293,
+      "expected_positives": 59.79883377,
+      "positives": 66,
+      "quantile_bins": [
+       {
+        "mean_probability": 0.000235593603,
+        "n": 830,
+        "observed_share": 0.0,
+        "positives": 0
+       },
+       {
+        "mean_probability": 0.0005769168871,
+        "n": 830,
+        "observed_share": 0.0,
+        "positives": 0
+       },
+       {
+        "mean_probability": 0.0007139029332,
+        "n": 828,
+        "observed_share": 0.0,
+        "positives": 0
+       },
+       {
+        "mean_probability": 0.0008372425443,
+        "n": 830,
+        "observed_share": 0.0,
+        "positives": 0
+       },
+       {
+        "mean_probability": 0.0009842937494,
+        "n": 829,
+        "observed_share": 0.0,
+        "positives": 0
+       },
+       {
+        "mean_probability": 0.001201054423,
+        "n": 829,
+        "observed_share": 0.001206272618,
+        "positives": 1
+       },
+       {
+        "mean_probability": 0.001551612012,
+        "n": 830,
+        "observed_share": 0.001204819277,
+        "positives": 1
+       },
+       {
+        "mean_probability": 0.002313751476,
+        "n": 829,
+        "observed_share": 0.002412545235,
+        "positives": 2
+       },
+       {
+        "mean_probability": 0.004452810686,
+        "n": 829,
+        "observed_share": 0.00482509047,
+        "positives": 4
+       },
+       {
+        "mean_probability": 0.05926351687,
+        "n": 829,
+        "observed_share": 0.06996381182,
+        "positives": 58
+       }
+      ]
+     },
+     "official": {
+      "brier": 0.05192664645,
+      "brier_skill_vs_observed_share": 0.1940447269,
+      "events": 2167,
+      "expected_positives": 35.12399262,
+      "positives": 150,
+      "quantile_bins": [
+       {
+        "mean_probability": 0.0006015835855,
+        "n": 217,
+        "observed_share": 0.0,
+        "positives": 0
+       },
+       {
+        "mean_probability": 0.0006855964497,
+        "n": 218,
+        "observed_share": 0.0,
+        "positives": 0
+       },
+       {
+        "mean_probability": 0.0007628033235,
+        "n": 216,
+        "observed_share": 0.0,
+        "positives": 0
+       },
+       {
+        "mean_probability": 0.0008631336219,
+        "n": 216,
+        "observed_share": 0.0,
+        "positives": 0
+       },
+       {
+        "mean_probability": 0.001017249781,
+        "n": 217,
+        "observed_share": 0.004608294931,
+        "positives": 1
+       },
+       {
+        "mean_probability": 0.00125855287,
+        "n": 217,
+        "observed_share": 0.01382488479,
+        "positives": 3
+       },
+       {
+        "mean_probability": 0.001690372548,
+        "n": 224,
+        "observed_share": 0.01785714286,
+        "positives": 4
+       },
+       {
+        "mean_probability": 0.002674281881,
+        "n": 209,
+        "observed_share": 0.00956937799,
+        "positives": 2
+       },
+       {
+        "mean_probability": 0.007790588433,
+        "n": 217,
+        "observed_share": 0.0599078341,
+        "positives": 13
+       },
+       {
+        "mean_probability": 0.1452352377,
+        "n": 216,
+        "observed_share": 0.587962963,
+        "positives": 127
+       }
+      ]
+     }
+    }
+   },
+   {
+    "guarantee": "holds in expectation under exchangeability of calibration and test events (a random split of one release); the realised coverage of one split is not guaranteed, and the split was examined repeatedly",
+    "item": "round 1 split-conformal sets, local test",
+    "type": "split conformal",
+    "values": {
+     "decision_hurdle": {
+      "calibration_events_by_category": {
+       "floor": 1039,
+       "high": 11,
+       "nonfloor_low": 194
+      },
+      "marginal": {
+       "clopper_pearson95": [
+        0.6637328831,
+        1.0
+       ],
+       "coverage": 1.0,
+       "covered": 9,
+       "high_events": 9
+      },
+      "mondrian": {
+       "clopper_pearson95": [
+        0.6637328831,
+        1.0
+       ],
+       "coverage": 1.0,
+       "covered": 9,
+       "high_events": 9
+      }
+     },
+     "direct": {
+      "calibration_events_by_category": {
+       "floor": 1039,
+       "high": 11,
+       "nonfloor_low": 194
+      },
+      "marginal": {
+       "clopper_pearson95": [
+        0.002809136747,
+        0.4824965149
+       ],
+       "coverage": 0.1111111111,
+       "covered": 1,
+       "high_events": 9
+      },
+      "mondrian": {
+       "clopper_pearson95": [
+        0.5175034851,
+        0.9971908633
+       ],
+       "coverage": 0.8888888889,
+       "covered": 8,
+       "high_events": 9
+      }
+     },
+     "persistence": {
+      "calibration_events_by_category": {
+       "floor": 1039,
+       "high": 11,
+       "nonfloor_low": 194
+      },
+      "marginal": {
+       "clopper_pearson95": [
+        0.6637328831,
+        1.0
+       ],
+       "coverage": 1.0,
+       "covered": 9,
+       "high_events": 9
+      },
+      "mondrian": {
+       "clopper_pearson95": [
+        0.6637328831,
+        1.0
+       ],
+       "coverage": 1.0,
+       "covered": 9,
+       "high_events": 9
+      }
+     }
+    }
+   },
+   {
+    "guarantee": "no marginal guarantee: the share of high events differs between the populations. A class-conditional guarantee would need exchangeability within each class, which is not established. Coverage there is an observation",
+    "item": "round 1 split-conformal sets, official test",
+    "type": "split conformal calibrated on development, applied to another sample",
+    "values": {
+     "decision_hurdle": {
+      "calibration_events_by_category": {
+       "floor": 1039,
+       "high": 11,
+       "nonfloor_low": 194
+      },
+      "marginal": {
+       "clopper_pearson95": [
+        0.9426657777,
+        0.9958563747
+       ],
+       "coverage": 0.98,
+       "covered": 147,
+       "high_events": 150
+      },
+      "mondrian": {
+       "clopper_pearson95": [
+        0.8644261098,
+        0.9579797353
+       ],
+       "coverage": 0.92,
+       "covered": 138,
+       "high_events": 150
+      }
+     },
+     "direct": {
+      "calibration_events_by_category": {
+       "floor": 1039,
+       "high": 11,
+       "nonfloor_low": 194
+      },
+      "marginal": {
+       "clopper_pearson95": [
+        0.1741045473,
+        0.3164547505
+       ],
+       "coverage": 0.24,
+       "covered": 36,
+       "high_events": 150
+      },
+      "mondrian": {
+       "clopper_pearson95": [
+        0.8808160229,
+        0.9675702718
+       ],
+       "coverage": 0.9333333333,
+       "covered": 140,
+       "high_events": 150
+      }
+     },
+     "persistence": {
+      "calibration_events_by_category": {
+       "floor": 1039,
+       "high": 11,
+       "nonfloor_low": 194
+      },
+      "marginal": {
+       "clopper_pearson95": [
+        0.9239276775,
+        0.9890898135
+       ],
+       "coverage": 0.9666666667,
+       "covered": 145,
+       "high_events": 150
+      },
+      "mondrian": {
+       "clopper_pearson95": [
+        0.88915848,
+        0.9722000222
+       ],
+       "coverage": 0.94,
+       "covered": 141,
+       "high_events": 150
+      }
+     }
+    }
+   },
+   {
+    "guarantee": "no split-conformal guarantee; recorded value, not re-derived",
+    "item": "round 3 cross-conformal sets pooling 66 development high events",
+    "type": "cross-conformal",
+    "values": {
+     "cross_conformal_official_high_coverage": {
+      "clopper_pearson95": [
+       0.8644261098,
+       0.9579797353
+      ],
+      "covered": 138,
+      "of": 150,
+      "share": 0.92
+     },
+     "high_set_width_mean": 5.172143564,
+     "reason": "The per-event arrays of this analysis are not tracked in the repository."
+    }
+   }
+  ],
+  "rule": "Two kinds of evidence are kept apart. (1) Split conformal: a finite-sample coverage guarantee, averaged over calibration draws, for test events exchangeable with a calibration set that no fit used; class-conditional sets need that within each class. (2) Pooled out-of-fold calibration or cross-conformal pooling: an empirical description; it carries no split-conformal guarantee."
+ },
+ "claims": [
+  {
+   "claim": "A tuned cascade lowers pooled ESA loss against persistence.",
+   "evidence": {
+    "ci": [
+     -0.05398702964,
+     0.1301613141
+    ],
+    "estimate": 0.03501976538,
+    "p_holm": 1.0,
+    "p_value": 0.4707529247
+   },
+   "id": "H1",
+   "note": "Prespecified, retrospective. Not supported is not evidence of equivalence.",
+   "one_removal_ends_the_sign": true,
+   "positives": 66,
+   "positives_driving": 5,
+   "removals_to_end_the_sign": 1,
+   "reproduced": true,
+   "round": "4",
+   "status": "inconclusive"
+  },
+  {
+   "claim": "An ordered-history model lowers pooled ESA loss against the tuned cascade.",
+   "evidence": {
+    "ci": [
+     -0.1785990509,
+     0.2504501096
+    ],
+    "estimate": 0.03544270148,
+    "p_holm": 1.0,
+    "p_value": 0.7367263274
+   },
+   "id": "H2",
+   "note": "Prespecified, retrospective. Not supported is not evidence of equivalence.",
+   "one_removal_ends_the_sign": true,
+   "positives": 66,
+   "positives_driving": 23,
+   "removals_to_end_the_sign": 1,
+   "reproduced": true,
+   "round": "4",
+   "status": "inconclusive"
+  },
+  {
+   "claim": "A history-aware ranking finds more high events than latest risk at 5% review.",
+   "evidence": {
+    "ci": [
+     -6.0,
+     3.0
+    ],
+    "estimate": -2.0,
+    "p_holm": 1.0,
+    "p_value": 0.6265373463
+   },
+   "id": "H3",
+   "note": "Prespecified, retrospective. Not supported is not evidence of equivalence.",
+   "one_removal_ends_the_sign": false,
+   "positives": 66,
+   "positives_driving": 4,
+   "removals_to_end_the_sign": 2,
+   "reproduced": true,
+   "round": "4",
+   "status": "inconclusive"
+  },
+  {
+   "claim": "The narrow threshold promotion lowers development loss against persistence.",
+   "evidence": {
+    "ci": [
+     -0.1036061142,
+     0.01031525
+    ],
+    "estimate": -0.03370802338,
+    "p_value": 0.1407859214
+   },
+   "id": "R4-promotion",
+   "note": "Picked out after seeing all families.",
+   "one_removal_ends_the_sign": false,
+   "positives": 66,
+   "positives_driving": 3,
+   "removals_to_end_the_sign": 3,
+   "reproduced": true,
+   "round": "4",
+   "status": "exploratory"
+  },
+  {
+   "claim": "Message order adds loss reduction over order-free history summaries.",
+   "evidence": {
+    "ci": [
+     -0.4785489498,
+     0.2207019062
+    ],
+    "estimate": -0.08571566823,
+    "p_value": 0.604939506
+   },
+   "id": "R4-chronology",
+   "one_removal_ends_the_sign": true,
+   "positives": 66,
+   "positives_driving": 18,
+   "removals_to_end_the_sign": 1,
+   "reproduced": true,
+   "round": "4",
+   "status": "inconclusive"
+  },
+  {
+   "claim": "Shuffling earlier messages (seed 11) raises development loss.",
+   "evidence": {
+    "ci": [
+     -0.6557449179,
+     -0.03700823763
+    ],
+    "estimate": -0.2771899581,
+    "p_value": 0.01239876012
+   },
+   "id": "R4-shuffle-11",
+   "note": "Negative control; it does not by itself show that order helps.",
+   "one_removal_ends_the_sign": false,
+   "positives": 66,
+   "positives_driving": 7,
+   "removals_to_end_the_sign": 5,
+   "reproduced": true,
+   "round": "4",
+   "status": "exploratory"
+  },
+  {
+   "claim": "Shuffling earlier messages (seed 12) raises development loss.",
+   "evidence": {
+    "ci": [
+     -0.1349984062,
+     -0.009558164194
+    ],
+    "estimate": -0.07508342264,
+    "p_value": 0.0301969803
+   },
+   "id": "R4-shuffle-12",
+   "note": "Negative control; it does not by itself show that order helps.",
+   "one_removal_ends_the_sign": false,
+   "positives": 66,
+   "positives_driving": 2,
+   "removals_to_end_the_sign": 28,
+   "reproduced": true,
+   "round": "4",
+   "status": "exploratory"
+  },
+  {
+   "claim": "Shuffling earlier messages (seed 13) raises development loss.",
+   "evidence": {
+    "ci": [
+     -0.5245253765,
+     -0.0206986341
+    ],
+    "estimate": -0.2112290159,
+    "p_value": 0.01919808019
+   },
+   "id": "R4-shuffle-13",
+   "note": "Negative control; it does not by itself show that order helps.",
+   "one_removal_ends_the_sign": false,
+   "positives": 66,
+   "positives_driving": 5,
+   "removals_to_end_the_sign": 27,
+   "reproduced": true,
+   "round": "4",
+   "status": "exploratory"
+  },
+  {
+   "claim": "The rule chosen on all development events lowers official loss.",
+   "evidence": {
+    "ci": [
+     -0.03456263145,
+     0.002292380901
+    ],
+    "estimate": -0.01244374218,
+    "p_value": 0.1185881412
+   },
+   "id": "R4-official-cascade",
+   "note": "Secondary transfer check; below the practical effect of 0.03.",
+   "one_removal_ends_the_sign": false,
+   "positives": 150,
+   "positives_driving": 3,
+   "removals_to_end_the_sign": 3,
+   "reproduced": true,
+   "round": "4",
+   "status": "exploratory"
+  },
+  {
+   "claim": "Ordered history lowers official loss against the tuned cascade.",
+   "evidence": {
+    "ci": [
+     -0.04043528048,
+     0.04317480223
+    ],
+    "estimate": 0.0009458002041,
+    "p_value": 0.9947005299
+   },
+   "id": "R4-official-history-loss",
+   "one_removal_ends_the_sign": true,
+   "positives": 150,
+   "positives_driving": 11,
+   "removals_to_end_the_sign": 1,
+   "reproduced": true,
+   "round": "4",
+   "status": "exploratory"
+  },
+  {
+   "claim": "History ranking finds more official high events than latest risk at 5% review.",
+   "evidence": {
+    "ci": [
+     2.0,
+     21.0
+    ],
+    "estimate": 14.0,
+    "p_value": 0.02099790021
+   },
+   "id": "R4-official-ranking",
+   "note": "Unadjusted; H3 is defined on development. See the weighting and prevalence sensitivity in shift.json.",
+   "one_removal_ends_the_sign": false,
+   "positives": 150,
+   "positives_driving": 62,
+   "removals_to_end_the_sign": 50,
+   "reproduced": true,
+   "round": "4",
+   "status": "exploratory"
+  },
+  {
+   "claim": "Latest-message fields alone find more official high events than latest risk.",
+   "evidence": {
+    "ci": [
+     0.0,
+     15.0
+    ],
+    "estimate": 10.0,
+    "p_value": 0.06459354065
+   },
+   "id": "R4-official-snapshot",
+   "one_removal_ends_the_sign": false,
+   "positives": 150,
+   "positives_driving": 28,
+   "removals_to_end_the_sign": 62,
+   "reproduced": true,
+   "round": "4",
+   "status": "exploratory"
+  },
+  {
+   "claim": "Leaving out any one outer block still leaves the tuned cascade worse.",
+   "evidence": {
+    "delta_without_block": {
+     "0": 0.05582075461,
+     "1": 0.04404355554,
+     "2": 0.02851009334,
+     "3": 0.0008010384117,
+     "4": 0.03789297364
+    }
+   },
+   "id": "R4-block",
+   "reproduced": true,
+   "round": "4",
+   "status": "supported"
+  },
+  {
+   "claim": "The narrow promotion is chosen in 95 of 100 repeated-partition fits of its family.",
+   "evidence": {
+    "fits": 95,
+    "rule": "promote(w=0.05,v=-6)"
+   },
+   "id": "R4-stability",
+   "reproduced": true,
+   "round": "4",
+   "status": "supported"
+  },
+  {
+   "claim": "The shipped seed-42 guarded hurdle ties persistence on official ESA loss with identical high calls.",
+   "evidence": {
+    "guarded_loss": 0.6939612612,
+    "high_calls_that_differ": 0,
+    "persistence_loss": 0.6939612612,
+    "positives": 150
+   },
+   "id": "E-tie",
+   "note": "A tie forced by the guard; it shows no decision value.",
+   "reproduced": true,
+   "round": "1",
+   "status": "supported"
+  },
+  {
+   "claim": "The seed-42 guarded hurdle lowers non-floor MAE on the test events.",
+   "evidence": {
+    "ci": [
+     -1.392715468,
+     -0.174859892
+    ],
+    "difference": -0.7638502421,
+    "nonfloor_events": 307
+   },
+   "id": "E-mae-test",
+   "note": "Diagnostic below the high-risk threshold; depends on the fit and the atom mass.",
+   "reproduced": true,
+   "round": "1",
+   "status": "exploratory"
+  },
+  {
+   "claim": "The seed-42 guarded hurdle lowers non-floor MAE on the official events.",
+   "evidence": {
+    "ci": [
+     -1.57844097,
+     -0.6354602435
+    ],
+    "difference": -1.095142971,
+    "nonfloor_events": 494
+   },
+   "id": "E-mae-official",
+   "note": "Diagnostic below the high-risk threshold; depends on the fit and the atom mass.",
+   "reproduced": true,
+   "round": "1",
+   "status": "exploratory"
+  },
+  {
+   "claim": "Over 20 XGBoost seeds the guarded hurdle is better than persistence on official loss in 2, tied in 7 and worse in 11.",
+   "evidence": {
+    "better": 2,
+    "positives": 150,
+    "tied": 7,
+    "worse": 11
+   },
+   "id": "E-seeds",
+   "reproduced": true,
+   "round": "2",
+   "status": "supported"
+  },
+  {
+   "claim": "The 20-seed ensemble ties persistence on official loss.",
+   "evidence": {
+    "ensemble_loss": 0.6939612612,
+    "persistence_loss": 0.6939612612,
+    "positives": 150
+   },
+   "id": "E-ensemble",
+   "reproduced": true,
+   "round": "2",
+   "status": "supported"
+  },
+  {
+   "claim": "Pooled over the ID blocks the guarded policy has a worse loss and recall than persistence (point estimates).",
+   "evidence": {
+    "ci": [
+     0.08580540675,
+     0.6449984857
+    ],
+    "estimate": 0.3307968069,
+    "high_called": [
+     39.0,
+     47.0
+    ],
+    "p_value": 0.002399760024
+   },
+   "id": "E-blocks",
+   "note": "Descriptive; the interval of the loss difference is given separately.",
+   "one_removal_ends_the_sign": false,
+   "positives": 66,
+   "positives_driving": 8,
+   "removals_to_end_the_sign": 4,
+   "reproduced": true,
+   "round": "2",
+   "status": "supported"
+  },
+  {
+   "claim": "Category-conditional conformal sets raise direct regression's official high-risk coverage from 24.0% to 93.3%.",
+   "evidence": {
+    "marginal": {
+     "clopper_pearson95": [
+      0.1741045473,
+      0.3164547505
+     ],
+     "coverage": 0.24,
+     "covered": 36,
+     "high_events": 150
+    },
+    "mondrian": {
+     "clopper_pearson95": [
+      0.8808160229,
+      0.9675702718
+     ],
+     "coverage": 0.9333333333,
+     "covered": 140,
+     "high_events": 150
+    }
+   },
+   "id": "E-coverage",
+   "note": "An observed coverage, not a guarantee.",
+   "reproduced": true,
+   "round": "1",
+   "status": "supported"
+  },
+  {
+   "claim": "Cross-conformal sets cover 138 of 150 official high events.",
+   "evidence": {
+    "cross_conformal_official_high_coverage": {
+     "clopper_pearson95": [
+      0.8644261098,
+      0.9579797353
+     ],
+     "covered": 138,
+     "of": 150,
+     "share": 0.92
+    },
+    "high_set_width_mean": 5.172143564,
+    "reason": "The per-event arrays of this analysis are not tracked in the repository."
+   },
+   "id": "E-cross",
+   "note": "Not re-checked: arrays not tracked.",
+   "reproduced": null,
+   "round": "3",
+   "status": "exploratory"
+  },
+  {
+   "claim": "Development and official events are exchangeable draws from one population, so a marginal split-conformal guarantee carries over to the official test.",
+   "evidence": {
+    "domain_auc": 0.5210737273,
+    "domain_auc_ci": [
+     0.5076511298,
+     0.5349873095
+    ],
+    "ended_high_given_latest_high": {
+     "development": {
+      "ci95": [
+       0.1143276366,
+       0.1977052463
+      ],
+      "count": 47,
+      "of": 308,
+      "share": 0.1525974026
+     },
+     "official": {
+      "ci95": [
+       0.5710295228,
+       0.7161500131
+      ],
+      "count": 115,
+      "of": 178,
+      "share": 0.6460674157
+     }
+    },
+    "share_ending_high": {
+     "development": {
+      "ci95": [
+       0.006160310762,
+       0.01011420569
+      ],
+      "count": 66,
+      "of": 8293,
+      "share": 0.007958519233
+     },
+     "official": {
+      "ci95": [
+       0.05889064018,
+       0.08073208562
+      ],
+      "count": 150,
+      "of": 2167,
+      "share": 0.06922011998
+     }
+    }
+   },
+   "id": "E-exchangeable",
+   "note": "A premise check added here, not a claim made by an earlier round. Class-conditional exchangeability is a separate question and is not decided.",
+   "reproduced": null,
+   "round": "4",
+   "status": "contradicted"
+  }
+ ],
+ "earlier_rounds": {
+  "ensemble": {
+   "better": 2,
+   "ensemble_loss": 0.6939612612,
+   "note": "One set of official events scored once per seed; seeds are not extra events.",
+   "persistence_loss": 0.6939612612,
+   "positives": 150,
+   "seeds": 20,
+   "tied": 7,
+   "worse": 11
+  },
+  "official": {
+   "events": 2167,
+   "guarded_loss": 0.6939612612,
+   "high_calls_that_differ": 0,
+   "high_risk_coverage": {
+    "decision_hurdle": {
+     "calibration_events_by_category": {
+      "floor": 1039,
+      "high": 11,
+      "nonfloor_low": 194
+     },
+     "marginal": {
+      "clopper_pearson95": [
+       0.9426657777,
+       0.9958563747
+      ],
+      "coverage": 0.98,
+      "covered": 147,
+      "high_events": 150
+     },
+     "mondrian": {
+      "clopper_pearson95": [
+       0.8644261098,
+       0.9579797353
+      ],
+      "coverage": 0.92,
+      "covered": 138,
+      "high_events": 150
+     }
+    },
+    "direct": {
+     "calibration_events_by_category": {
+      "floor": 1039,
+      "high": 11,
+      "nonfloor_low": 194
+     },
+     "marginal": {
+      "clopper_pearson95": [
+       0.1741045473,
+       0.3164547505
+      ],
+      "coverage": 0.24,
+      "covered": 36,
+      "high_events": 150
+     },
+     "mondrian": {
+      "clopper_pearson95": [
+       0.8808160229,
+       0.9675702718
+      ],
+      "coverage": 0.9333333333,
+      "covered": 140,
+      "high_events": 150
+     }
+    },
+    "persistence": {
+     "calibration_events_by_category": {
+      "floor": 1039,
+      "high": 11,
+      "nonfloor_low": 194
+     },
+     "marginal": {
+      "clopper_pearson95": [
+       0.9239276775,
+       0.9890898135
+      ],
+      "coverage": 0.9666666667,
+      "covered": 145,
+      "high_events": 150
+     },
+     "mondrian": {
+      "clopper_pearson95": [
+       0.88915848,
+       0.9722000222
+      ],
+      "coverage": 0.94,
+      "covered": 141,
+      "high_events": 150
+     }
+    }
+   },
+   "nonfloor_events": 494,
+   "nonfloor_mae_difference": -1.095142971,
+   "nonfloor_mae_difference_ci": [
+    -1.57844097,
+    -0.6354602435
+   ],
+   "nonfloor_mae_guarded": 3.192310661,
+   "nonfloor_mae_persistence": 4.287453632,
+   "persistence_loss": 0.6939612612,
+   "positives": 150,
+   "recorded_ci": [
+    -1.550135264,
+    -0.640170489
+   ]
+  },
+  "recorded_not_rechecked": {
+   "cross_conformal_official_high_coverage": {
+    "clopper_pearson95": [
+     0.8644261098,
+     0.9579797353
+    ],
+    "covered": 138,
+    "of": 150,
+    "share": 0.92
+   },
+   "high_set_width_mean": 5.172143564,
+   "reason": "The per-event arrays of this analysis are not tracked in the repository."
+  },
+  "selector_id_blocks": {
+   "contrast": {
+    "estimate": 0.3307968069,
+    "independent_stream": {
+     "ci": [
+      0.09445248843,
+      0.6462065163
+     ],
+     "draws": 10000,
+     "estimate": 0.3307968069,
+     "finite_draws": 10000,
+     "level": 0.95,
+     "negative_infinite_draws": 0,
+     "p_value": 0.002399760024,
+     "positive_infinite_draws": 0,
+     "sd_finite_draws": 0.1417052644,
+     "undefined_draws": 0
+    },
+    "metric": "esa_loss",
+    "stratified": {
+     "ci": [
+      0.08580540675,
+      0.6449984857
+     ],
+     "draws": 10000,
+     "estimate": 0.3307968069,
+     "finite_draws": 10000,
+     "level": 0.95,
+     "negative_infinite_draws": 0,
+     "p_value": 0.002399760024,
+     "positive_infinite_draws": 0,
+     "sd_finite_draws": 0.1438907728,
+     "undefined_draws": 0
+    },
+    "unstratified": {
+     "ci": [
+      0.01746597735,
+      0.8438973832
+     ],
+     "draws": 10000,
+     "estimate": 0.3307968069,
+     "finite_draws": 10000,
+     "level": 0.95,
+     "negative_infinite_draws": 0,
+     "p_value": 0.03479652035,
+     "positive_infinite_draws": 0,
+     "sd_finite_draws": 0.2127253004,
+     "undefined_draws": 0
+    }
+   },
+   "events": 8293,
+   "guarded": {
+    "esa_loss": 1.134549655,
+    "f2": 0.3939393939,
+    "fn": 27.0,
+    "fp": 192.0,
+    "mse_high": 0.4469438034,
+    "positives": 66.0,
+    "precision": 0.1688311688,
+    "recall": 0.5909090909,
+    "tp": 39.0
+   },
+   "influence": {
+    "challenger": "guarded",
+    "changed": {
+     "false_positive_added": 1,
+     "false_positive_removed": 70,
+     "positives_with_changed_error": 8,
+     "true_positive_gained": 0,
+     "true_positive_lost": 8
+    },
+    "comparator": "persistence",
+    "driving_events": [
+     {
+      "challenger_forecast": -6.001,
+      "comparator_forecast": -5.662341109,
+      "event_id": 10982,
+      "final_risk": -5.664542099,
+      "latest_risk": -5.662341109,
+      "outer_fold": 4
+     },
+     {
+      "challenger_forecast": -6.001,
+      "comparator_forecast": -4.362410214,
+      "event_id": 11033,
+      "final_risk": -4.58435902,
+      "latest_risk": -4.362410214,
+      "outer_fold": 4
+     },
+     {
+      "challenger_forecast": -6.001,
+      "comparator_forecast": -5.4867824,
+      "event_id": 11146,
+      "final_risk": -5.428990328,
+      "latest_risk": -5.4867824,
+      "outer_fold": 4
+     },
+     {
+      "challenger_forecast": -6.001,
+      "comparator_forecast": -5.116054805,
+      "event_id": 11180,
+      "final_risk": -3.901702464,
+      "latest_risk": -5.116054805,
+      "outer_fold": 4
+     },
+     {
+      "challenger_forecast": -6.001,
+      "comparator_forecast": -5.888401475,
+      "event_id": 11597,
+      "final_risk": -5.432973634,
+      "latest_risk": -5.888401475,
+      "outer_fold": 4
+     },
+     {
+      "challenger_forecast": -6.001,
+      "comparator_forecast": -4.06945847,
+      "event_id": 11851,
+      "final_risk": -4.674895017,
+      "latest_risk": -4.06945847,
+      "outer_fold": 4
+     },
+     {
+      "challenger_forecast": -6.001,
+      "comparator_forecast": -5.19388789,
+      "event_id": 11876,
+      "final_risk": -5.186152246,
+      "latest_risk": -5.19388789,
+      "outer_fold": 4
+     },
+     {
+      "challenger_forecast": -6.001,
+      "comparator_forecast": -5.667965723,
+      "event_id": 12769,
+      "final_risk": -5.525201181,
+      "latest_risk": -5.667965723,
+      "outer_fold": 4
+     }
+    ],
+    "estimate": 0.3307968069,
+    "leave_one_block_out": {
+     "0": 0.4191062588,
+     "1": 0.3230225016,
+     "2": 0.5053720237,
+     "3": 0.5467310483,
+     "4": 0.001740276455
+    },
+    "leave_one_positive_out": {
+     "events_that_end_the_sign": [],
+     "largest_absolute_shift": 0.1294632669,
+     "max": 0.3438065311,
+     "min": 0.2013335401,
+     "removals_that_end_the_sign": 0
+    },
+    "metric": "esa_loss",
+    "minimum_removals": {
+     "candidate_set": "positives and events with a changed call",
+     "candidates": 137,
+     "estimate": 0.3307968069,
+     "exhaustive_up_to": 3,
+     "removals": 4,
+     "removed_events": [
+      11033,
+      11180,
+      11851,
+      11876
+     ],
+     "removed_positives": 4,
+     "status": "greedy_upper_bound"
+    },
+    "population": "development",
+    "positives": 66,
+    "positives_driving": 8
+   },
+   "persistence": {
+    "esa_loss": 0.8037528478,
+    "f2": 0.4108391608,
+    "fn": 19.0,
+    "fp": 261.0,
+    "mse_high": 0.3302131455,
+    "positives": 66.0,
+    "precision": 0.1525974026,
+    "recall": 0.7121212121,
+    "tp": 47.0
+   },
+   "positives": 66
+  },
+  "test": {
+   "events": 1659,
+   "guarded_loss": 0.1669832238,
+   "high_calls_that_differ": 0,
+   "high_risk_coverage": {
+    "decision_hurdle": {
+     "calibration_events_by_category": {
+      "floor": 1039,
+      "high": 11,
+      "nonfloor_low": 194
+     },
+     "marginal": {
+      "clopper_pearson95": [
+       0.6637328831,
+       1.0
+      ],
+      "coverage": 1.0,
+      "covered": 9,
+      "high_events": 9
+     },
+     "mondrian": {
+      "clopper_pearson95": [
+       0.6637328831,
+       1.0
+      ],
+      "coverage": 1.0,
+      "covered": 9,
+      "high_events": 9
+     }
+    },
+    "direct": {
+     "calibration_events_by_category": {
+      "floor": 1039,
+      "high": 11,
+      "nonfloor_low": 194
+     },
+     "marginal": {
+      "clopper_pearson95": [
+       0.002809136747,
+       0.4824965149
+      ],
+      "coverage": 0.1111111111,
+      "covered": 1,
+      "high_events": 9
+     },
+     "mondrian": {
+      "clopper_pearson95": [
+       0.5175034851,
+       0.9971908633
+      ],
+      "coverage": 0.8888888889,
+      "covered": 8,
+      "high_events": 9
+     }
+    },
+    "persistence": {
+     "calibration_events_by_category": {
+      "floor": 1039,
+      "high": 11,
+      "nonfloor_low": 194
+     },
+     "marginal": {
+      "clopper_pearson95": [
+       0.6637328831,
+       1.0
+      ],
+      "coverage": 1.0,
+      "covered": 9,
+      "high_events": 9
+     },
+     "mondrian": {
+      "clopper_pearson95": [
+       0.6637328831,
+       1.0
+      ],
+      "coverage": 1.0,
+      "covered": 9,
+      "high_events": 9
+     }
+    }
+   },
+   "nonfloor_events": 307,
+   "nonfloor_mae_difference": -0.7638502421,
+   "nonfloor_mae_difference_ci": [
+    -1.392715468,
+    -0.174859892
+   ],
+   "nonfloor_mae_guarded": 3.308681967,
+   "nonfloor_mae_persistence": 4.07253221,
+   "persistence_loss": 0.1669832238,
+   "positives": 9,
+   "recorded_ci": [
+    -1.397154014,
+    -0.193038097
+   ]
+  }
+ },
+ "holm": {
+  "independent_stream": {
+   "H1": {
+    "p": 0.4589541046,
+    "p_holm": 1.0,
+    "reject": false
+   },
+   "H2": {
+    "p": 0.7337266273,
+    "p_holm": 1.0,
+    "reject": false
+   },
+   "H3": {
+    "p": 0.6289371063,
+    "p_holm": 1.0,
+    "reject": false
+   }
+  },
+  "stratified": {
+   "H1": {
+    "p": 0.4707529247,
+    "p_holm": 1.0,
+    "reject": false
+   },
+   "H2": {
+    "p": 0.7367263274,
+    "p_holm": 1.0,
+    "reject": false
+   },
+   "H3": {
+    "p": 0.6265373463,
+    "p_holm": 1.0,
+    "reject": false
+   }
+  },
+  "unstratified": {
+   "H1": {
+    "p": 0.4403559644,
+    "p_holm": 1.0,
+    "reject": false
+   },
+   "H2": {
+    "p": 0.7381261874,
+    "p_holm": 1.0,
+    "reject": false
+   },
+   "H3": {
+    "p": 0.6633336666,
+    "p_holm": 1.0,
+    "reject": false
+   }
+  }
+ },
+ "inputs_sha256": {
+  "ml/artifacts/ensemble/esa_seed42.npz": "98bef77666784baa1ce78b6a44468943ceef7caf84037761952d569015f664e0",
+  "ml/artifacts/fmts_review/esa_seed42_official_predictions.npz": "a14fd517f94d4b642b8f264dd5e6d7e01fecafc6ea6ab707bf6cc27da5590b5a",
+  "ml/artifacts/fmts_review/esa_seed42_test_predictions.npz": "087ebe020e227912e7a706ade2b3980b594291c0ad3ddfc1e98ec7e9ac4f4680",
+  "ml/artifacts/r4/cascade/development.npz": "c9406f8fe35f6245c6d571fe9b80471fc2e454de47daecf7d5feb44640857764",
+  "ml/artifacts/r4/cascade/official.npz": "bf6ebacc04f0d62933e1bc11ebc5ab784867ac343c34da56bba83da3a393f69b",
+  "ml/artifacts/r4/history/predictions.csv.gz": "d1863624f8f72fc4b7c27877583e07dfbc6c14436a694bd539d53a2edc8dd8cd",
+  "ml/artifacts/r4/history/variants.csv.gz": "e95cfbefd76df8928d313de889dd0f3eafa5d706b6e33990d27cb2754c5293f1",
+  "ml/artifacts/r4/inference/labels.npz": "92105250eeb029b335f90dc77b43ab00b6ed1883ee3347c0b2a461cead4b7f63",
+  "ml/artifacts/r4/inference/transport.npz": "8620fe435057c40e760d42ece4d454fafac32aca1966d58e4db63521ea24f18f",
+  "ml/artifacts/selector/id_rotation0.npz": "96795c5d32ee31decd6390b2b2830a52f948069d1263e2b61bf517b964ca6eaa",
+  "ml/artifacts/selector/id_rotation1.npz": "166f944fec299d34899cfced9e3a391e32fd71d995a7b4844e0c77b58eee5ec8",
+  "ml/artifacts/selector/id_rotation2.npz": "3803878c49ac137a312b8590dbeb154225be87671bf86028631f2b03dbdcfab3",
+  "ml/artifacts/selector/id_rotation3.npz": "096a40efc222a9aa84fc23bfdb5b9ab473ebd8e3d9ed6538bd2c35d0000c69dd",
+  "ml/artifacts/selector/id_rotation4.npz": "95819ac1d75c283deb9b6e9df6919c4cb507b891144706dcbdace91bf8a0d597"
+ },
+ "primary": {
+  "H1": {
+   "challenger": "tuned_cascade",
+   "comparator": "persistence",
+   "estimate": 0.03501976538,
+   "events": 8293,
+   "favourable_direction": false,
+   "independent_stream": {
+    "ci": [
+     -0.05012392102,
+     0.1342236832
+    ],
+    "draws": 10000,
+    "estimate": 0.03501976538,
+    "finite_draws": 10000,
+    "level": 0.95,
+    "negative_infinite_draws": 0,
+    "p_value": 0.4589541046,
+    "positive_infinite_draws": 0,
+    "sd_finite_draws": 0.0467742781,
+    "undefined_draws": 0
+   },
+   "levels": {
+    "challenger": 0.8387726132,
+    "comparator": 0.8037528478
+   },
+   "metric": "esa_loss",
+   "p_holm": 1.0,
+   "p_holm_independent_stream": 1.0,
+   "p_holm_unstratified": 1.0,
+   "population": "development",
+   "positives": 66,
+   "practically_relevant": false,
+   "status": "inconclusive",
+   "stratified": {
+    "ci": [
+     -0.05398702964,
+     0.1301613141
+    ],
+    "draws": 10000,
+    "estimate": 0.03501976538,
+    "finite_draws": 10000,
+    "level": 0.95,
+    "negative_infinite_draws": 0,
+    "p_value": 0.4707529247,
+    "positive_infinite_draws": 0,
+    "sd_finite_draws": 0.04676810697,
+    "undefined_draws": 0
+   },
+   "unstratified": {
+    "ci": [
+     -0.05252436032,
+     0.1432957585
+    ],
+    "draws": 10000,
+    "estimate": 0.03501976538,
+    "finite_draws": 10000,
+    "level": 0.95,
+    "negative_infinite_draws": 0,
+    "p_value": 0.4403559644,
+    "positive_infinite_draws": 0,
+    "sd_finite_draws": 0.04848393997,
+    "undefined_draws": 0
+   }
+  },
+  "H2": {
+   "challenger": "ordered_history",
+   "comparator": "tuned_cascade",
+   "estimate": 0.03544270148,
+   "events": 8293,
+   "favourable_direction": false,
+   "independent_stream": {
+    "ci": [
+     -0.175043502,
+     0.2586120328
+    ],
+    "draws": 10000,
+    "estimate": 0.03544270148,
+    "finite_draws": 10000,
+    "level": 0.95,
+    "negative_infinite_draws": 0,
+    "p_value": 0.7337266273,
+    "positive_infinite_draws": 0,
+    "sd_finite_draws": 0.1096425689,
+    "undefined_draws": 0
+   },
+   "levels": {
+    "challenger": 0.8742153147,
+    "comparator": 0.8387726132
+   },
+   "metric": "esa_loss",
+   "p_holm": 1.0,
+   "p_holm_independent_stream": 1.0,
+   "p_holm_unstratified": 1.0,
+   "population": "development",
+   "positives": 66,
+   "practically_relevant": false,
+   "status": "inconclusive",
+   "stratified": {
+    "ci": [
+     -0.1785990509,
+     0.2504501096
+    ],
+    "draws": 10000,
+    "estimate": 0.03544270148,
+    "finite_draws": 10000,
+    "level": 0.95,
+    "negative_infinite_draws": 0,
+    "p_value": 0.7367263274,
+    "positive_infinite_draws": 0,
+    "sd_finite_draws": 0.1080206932,
+    "undefined_draws": 0
+   },
+   "unstratified": {
+    "ci": [
+     -0.186954395,
+     0.2566353053
+    ],
+    "draws": 10000,
+    "estimate": 0.03544270148,
+    "finite_draws": 10000,
+    "level": 0.95,
+    "negative_infinite_draws": 0,
+    "p_value": 0.7381261874,
+    "positive_infinite_draws": 0,
+    "sd_finite_draws": 0.1121459314,
+    "undefined_draws": 0
+   }
+  },
+  "H3": {
+   "challenger": "history_ranking",
+   "comparator": "persistence",
+   "estimate": -2.0,
+   "events": 8293,
+   "favourable_direction": false,
+   "independent_stream": {
+    "ci": [
+     -6.0,
+     3.0
+    ],
+    "draws": 10000,
+    "estimate": -2.0,
+    "finite_draws": 10000,
+    "level": 0.95,
+    "negative_infinite_draws": 0,
+    "p_value": 0.6289371063,
+    "positive_infinite_draws": 0,
+    "sd_finite_draws": 2.113862815,
+    "undefined_draws": 0
+   },
+   "levels": {
+    "challenger": 51.0,
+    "comparator": 53.0
+   },
+   "metric": "high_risk_found",
+   "p_holm": 1.0,
+   "p_holm_independent_stream": 1.0,
+   "p_holm_unstratified": 1.0,
+   "population": "development",
+   "positives": 66,
+   "practically_relevant": false,
+   "status": "inconclusive",
+   "stratified": {
+    "ci": [
+     -6.0,
+     3.0
+    ],
+    "draws": 10000,
+    "estimate": -2.0,
+    "finite_draws": 10000,
+    "level": 0.95,
+    "negative_infinite_draws": 0,
+    "p_value": 0.6265373463,
+    "positive_infinite_draws": 0,
+    "sd_finite_draws": 2.140574119,
+    "undefined_draws": 0
+   },
+   "tie_range": {
+    "challenger": {
+     "fewest": 51,
+     "most": 51
+    },
+    "comparator": {
+     "fewest": 53,
+     "most": 53
+    }
+   },
+   "unstratified": {
+    "ci": [
+     -6.0,
+     3.0
+    ],
+    "draws": 10000,
+    "estimate": -2.0,
+    "finite_draws": 10000,
+    "level": 0.95,
+    "negative_infinite_draws": 0,
+    "p_value": 0.6633336666,
+    "positive_infinite_draws": 0,
+    "sd_finite_draws": 2.193665753,
+    "undefined_draws": 0
+   }
+  }
+ },
+ "protocol_sha256": "ecf63330ccc18cc1b87a0edb75c49f8570c068267ca9684bb89d0c94daee01ee",
+ "reconciliation": {
+  "checked": 138,
+  "mismatches": [],
+  "rows": [
+   {
+    "match": true,
+    "quantity": "development cadence_only loss",
+    "recomputed": 21.31611783,
+    "reported": 21.31611783,
+    "source": "history"
+   },
+   {
+    "match": true,
+    "quantity": "development cadence_only found at 5%",
+    "recomputed": 8.0,
+    "reported": 8.0,
+    "source": "history"
+   },
+   {
+    "match": true,
+    "quantity": "development contextual_cascade loss",
+    "recomputed": 0.841550006,
+    "reported": 0.841550006,
+    "source": "cascade"
+   },
+   {
+    "match": true,
+    "quantity": "development history_ranking loss",
+    "recomputed": 0.8742153147,
+    "reported": 0.8742153147,
+    "source": "history"
+   },
+   {
+    "match": true,
+    "quantity": "development history_ranking found at 5%",
+    "recomputed": 51.0,
+    "reported": 51.0,
+    "source": "history"
+   },
+   {
+    "match": true,
+    "quantity": "development latest_cadence loss",
+    "recomputed": 0.8758007293,
+    "reported": 0.8758007293,
+    "source": "history"
+   },
+   {
+    "match": true,
+    "quantity": "development latest_cadence found at 5%",
+    "recomputed": 52.0,
+    "reported": 52.0,
+    "source": "history"
+   },
+   {
+    "match": true,
+    "quantity": "development latest_risk_model loss",
+    "recomputed": 0.879659012,
+    "reported": 0.879659012,
+    "source": "history"
+   },
+   {
+    "match": true,
+    "quantity": "development latest_risk_model found at 5%",
+    "recomputed": 53.0,
+    "reported": 53.0,
+    "source": "history"
+   },
+   {
+    "match": true,
+    "quantity": "development offset_shift loss",
+    "recomputed": 0.8044128306,
+    "reported": 0.8044128306,
+    "source": "cascade"
+   },
+   {
+    "match": true,
+    "quantity": "development ordered_history loss",
+    "recomputed": 0.8742153147,
+    "reported": 0.8742153147,
+    "source": "history"
+   },
+   {
+    "match": true,
+    "quantity": "development ordered_history found at 5%",
+    "recomputed": 51.0,
+    "reported": 51.0,
+    "source": "history"
+   },
+   {
+    "match": true,
+    "quantity": "development ordered_shuffled_s11 loss",
+    "recomputed": 1.151405273,
+    "reported": 1.151405273,
+    "source": "history"
+   },
+   {
+    "match": true,
+    "quantity": "development ordered_shuffled_s11 found at 5%",
+    "recomputed": 54.0,
+    "reported": 54.0,
+    "source": "history"
+   },
+   {
+    "match": true,
+    "quantity": "development ordered_shuffled_s12 loss",
+    "recomputed": 0.9492987373,
+    "reported": 0.9492987373,
+    "source": "history"
+   },
+   {
+    "match": true,
+    "quantity": "development ordered_shuffled_s12 found at 5%",
+    "recomputed": 53.0,
+    "reported": 53.0,
+    "source": "history"
+   },
+   {
+    "match": true,
+    "quantity": "development ordered_shuffled_s13 loss",
+    "recomputed": 1.085444331,
+    "reported": 1.085444331,
+    "source": "history"
+   },
+   {
+    "match": true,
+    "quantity": "development ordered_shuffled_s13 found at 5%",
+    "recomputed": 53.0,
+    "reported": 53.0,
+    "source": "history"
+   },
+   {
+    "match": true,
+    "quantity": "development persistence loss",
+    "recomputed": 0.8037528478,
+    "reported": 0.8037528478,
+    "source": "cascade"
+   },
+   {
+    "match": true,
+    "quantity": "development persistence loss",
+    "recomputed": 0.8037528478,
+    "reported": 0.8037528478,
+    "source": "history"
+   },
+   {
+    "match": true,
+    "quantity": "development persistence found at 5%",
+    "recomputed": 53.0,
+    "reported": 53.0,
+    "source": "history"
+   },
+   {
+    "match": true,
+    "quantity": "development sequence_model loss",
+    "recomputed": 1.24816612,
+    "reported": 1.24816612,
+    "source": "history"
+   },
+   {
+    "match": true,
+    "quantity": "development sequence_model found at 5%",
+    "recomputed": 48.0,
+    "reported": 48.0,
+    "source": "history"
+   },
+   {
+    "match": true,
+    "quantity": "development snapshot_model loss",
+    "recomputed": 1.043904115,
+    "reported": 1.043904115,
+    "source": "history"
+   },
+   {
+    "match": true,
+    "quantity": "development snapshot_model found at 5%",
+    "recomputed": 50.0,
+    "reported": 50.0,
+    "source": "history"
+   },
+   {
+    "match": true,
+    "quantity": "development staircase loss",
+    "recomputed": 0.9014073781,
+    "reported": 0.9014073781,
+    "source": "cascade"
+   },
+   {
+    "match": true,
+    "quantity": "development standin_threshold loss",
+    "recomputed": 0.7700448244,
+    "reported": 0.7700448244,
+    "source": "history"
+   },
+   {
+    "match": true,
+    "quantity": "development standin_threshold found at 5%",
+    "recomputed": 53.0,
+    "reported": 53.0,
+    "source": "history"
+   },
+   {
+    "match": true,
+    "quantity": "development threshold_promotion loss",
+    "recomputed": 0.7700448244,
+    "reported": 0.7700448244,
+    "source": "cascade"
+   },
+   {
+    "match": true,
+    "quantity": "development tuned_cascade loss",
+    "recomputed": 0.8387726132,
+    "reported": 0.8387726132,
+    "source": "cascade"
+   },
+   {
+    "match": true,
+    "quantity": "development tuned_cascade loss",
+    "recomputed": 0.8387726132,
+    "reported": 0.8387726132,
+    "source": "history"
+   },
+   {
+    "match": true,
+    "quantity": "development tuned_cascade found at 5%",
+    "recomputed": 52.0,
+    "reported": 52.0,
+    "source": "history"
+   },
+   {
+    "match": true,
+    "quantity": "development unordered_history loss",
+    "recomputed": 0.9599309829,
+    "reported": 0.9599309829,
+    "source": "history"
+   },
+   {
+    "match": true,
+    "quantity": "development unordered_history found at 5%",
+    "recomputed": 54.0,
+    "reported": 54.0,
+    "source": "history"
+   },
+   {
+    "match": true,
+    "quantity": "development persistence: history copy equals cascade arrays",
+    "recomputed": true,
+    "reported": true,
+    "source": "history"
+   },
+   {
+    "match": true,
+    "quantity": "development tuned_cascade: history copy equals cascade arrays",
+    "recomputed": true,
+    "reported": true,
+    "source": "history"
+   },
+   {
+    "match": true,
+    "quantity": "official cadence_only loss",
+    "recomputed": 32.19611171,
+    "reported": 32.19611171,
+    "source": "history"
+   },
+   {
+    "match": true,
+    "quantity": "official cadence_only found at 5%",
+    "recomputed": 12.0,
+    "reported": 12.0,
+    "source": "history"
+   },
+   {
+    "match": true,
+    "quantity": "official contextual_cascade loss",
+    "recomputed": 0.6898359481,
+    "reported": 0.6898359481,
+    "source": "cascade"
+   },
+   {
+    "match": true,
+    "quantity": "official history_ranking loss",
+    "recomputed": 0.6824633192,
+    "reported": 0.6824633192,
+    "source": "history"
+   },
+   {
+    "match": true,
+    "quantity": "official history_ranking found at 5%",
+    "recomputed": 84.0,
+    "reported": 84.0,
+    "source": "history"
+   },
+   {
+    "match": true,
+    "quantity": "official latest_cadence loss",
+    "recomputed": 0.71719773,
+    "reported": 0.71719773,
+    "source": "history"
+   },
+   {
+    "match": true,
+    "quantity": "official latest_cadence found at 5%",
+    "recomputed": 72.0,
+    "reported": 72.0,
+    "source": "history"
+   },
+   {
+    "match": true,
+    "quantity": "official latest_risk_model loss",
+    "recomputed": 0.6812483558,
+    "reported": 0.6812483558,
+    "source": "history"
+   },
+   {
+    "match": true,
+    "quantity": "official latest_risk_model found at 5%",
+    "recomputed": 70.0,
+    "reported": 70.0,
+    "source": "history"
+   },
+   {
+    "match": true,
+    "quantity": "official offset_shift loss",
+    "recomputed": 0.6848736147,
+    "reported": 0.6848736147,
+    "source": "cascade"
+   },
+   {
+    "match": true,
+    "quantity": "official ordered_history loss",
+    "recomputed": 0.6824633192,
+    "reported": 0.6824633192,
+    "source": "history"
+   },
+   {
+    "match": true,
+    "quantity": "official ordered_history found at 5%",
+    "recomputed": 84.0,
+    "reported": 84.0,
+    "source": "history"
+   },
+   {
+    "match": true,
+    "quantity": "official ordered_shuffled_s11 loss",
+    "recomputed": 0.7432146205,
+    "reported": 0.7432146205,
+    "source": "history"
+   },
+   {
+    "match": true,
+    "quantity": "official ordered_shuffled_s11 found at 5%",
+    "recomputed": 79.0,
+    "reported": 79.0,
+    "source": "history"
+   },
+   {
+    "match": true,
+    "quantity": "official ordered_shuffled_s12 loss",
+    "recomputed": 0.7538713246,
+    "reported": 0.7538713246,
+    "source": "history"
+   },
+   {
+    "match": true,
+    "quantity": "official ordered_shuffled_s12 found at 5%",
+    "recomputed": 78.0,
+    "reported": 78.0,
+    "source": "history"
+   },
+   {
+    "match": true,
+    "quantity": "official ordered_shuffled_s13 loss",
+    "recomputed": 0.7124757674,
+    "reported": 0.7124757674,
+    "source": "history"
+   },
+   {
+    "match": true,
+    "quantity": "official ordered_shuffled_s13 found at 5%",
+    "recomputed": 79.0,
+    "reported": 79.0,
+    "source": "history"
+   },
+   {
+    "match": true,
+    "quantity": "official persistence loss",
+    "recomputed": 0.6939612612,
+    "reported": 0.6939612612,
+    "source": "cascade"
+   },
+   {
+    "match": true,
+    "quantity": "official persistence loss",
+    "recomputed": 0.6939612612,
+    "reported": 0.6939612612,
+    "source": "history"
+   },
+   {
+    "match": true,
+    "quantity": "official persistence found at 5%",
+    "recomputed": 70.0,
+    "reported": 70.0,
+    "source": "history"
+   },
+   {
+    "match": true,
+    "quantity": "official sequence_model loss",
+    "recomputed": 0.6738737831,
+    "reported": 0.6738737831,
+    "source": "history"
+   },
+   {
+    "match": true,
+    "quantity": "official sequence_model found at 5%",
+    "recomputed": 79.0,
+    "reported": 79.0,
+    "source": "history"
+   },
+   {
+    "match": true,
+    "quantity": "official snapshot_model loss",
+    "recomputed": 0.6830609523,
+    "reported": 0.6830609523,
+    "source": "history"
+   },
+   {
+    "match": true,
+    "quantity": "official snapshot_model found at 5%",
+    "recomputed": 80.0,
+    "reported": 80.0,
+    "source": "history"
+   },
+   {
+    "match": true,
+    "quantity": "official staircase loss",
+    "recomputed": 0.6939612612,
+    "reported": 0.6939612612,
+    "source": "cascade"
+   },
+   {
+    "match": true,
+    "quantity": "official standin_threshold loss",
+    "recomputed": 0.681517519,
+    "reported": 0.681517519,
+    "source": "history"
+   },
+   {
+    "match": true,
+    "quantity": "official standin_threshold found at 5%",
+    "recomputed": 70.0,
+    "reported": 70.0,
+    "source": "history"
+   },
+   {
+    "match": true,
+    "quantity": "official threshold_promotion loss",
+    "recomputed": 0.681517519,
+    "reported": 0.681517519,
+    "source": "cascade"
+   },
+   {
+    "match": true,
+    "quantity": "official tuned_cascade loss",
+    "recomputed": 0.681517519,
+    "reported": 0.681517519,
+    "source": "cascade"
+   },
+   {
+    "match": true,
+    "quantity": "official tuned_cascade loss",
+    "recomputed": 0.681517519,
+    "reported": 0.681517519,
+    "source": "history"
+   },
+   {
+    "match": true,
+    "quantity": "official tuned_cascade found at 5%",
+    "recomputed": 70.0,
+    "reported": 70.0,
+    "source": "history"
+   },
+   {
+    "match": true,
+    "quantity": "official unordered_history loss",
+    "recomputed": 0.7524597568,
+    "reported": 0.7524597568,
+    "source": "history"
+   },
+   {
+    "match": true,
+    "quantity": "official unordered_history found at 5%",
+    "recomputed": 80.0,
+    "reported": 80.0,
+    "source": "history"
+   },
+   {
+    "match": true,
+    "quantity": "official persistence: history copy equals cascade arrays",
+    "recomputed": true,
+    "reported": true,
+    "source": "history"
+   },
+   {
+    "match": true,
+    "quantity": "official tuned_cascade: history copy equals cascade arrays",
+    "recomputed": true,
+    "reported": true,
+    "source": "history"
+   },
+   {
+    "match": true,
+    "quantity": "development persistence loss (3 dp)",
+    "recomputed": 0.804,
+    "reported": 0.804,
+    "source": "protocol"
+   },
+   {
+    "match": true,
+    "quantity": "official persistence loss (3 dp)",
+    "recomputed": 0.694,
+    "reported": 0.694,
+    "source": "protocol"
+   },
+   {
+    "match": true,
+    "quantity": "H1 estimate",
+    "recomputed": 0.03501976538,
+    "reported": 0.03501976538,
+    "source": "cascade"
+   },
+   {
+    "match": true,
+    "quantity": "H1 interval",
+    "recomputed": [
+     -0.05398702964,
+     0.1301613141
+    ],
+    "reported": [
+     -0.05398702964,
+     0.1301613141
+    ],
+    "source": "cascade"
+   },
+   {
+    "match": true,
+    "quantity": "H1 p-value",
+    "recomputed": 0.4707529247,
+    "reported": 0.4707529247,
+    "source": "cascade"
+   },
+   {
+    "match": true,
+    "quantity": "H2 estimate",
+    "recomputed": 0.03544270148,
+    "reported": 0.03544270148,
+    "source": "history"
+   },
+   {
+    "match": true,
+    "quantity": "H2 interval",
+    "recomputed": [
+     -0.1785990509,
+     0.2504501096
+    ],
+    "reported": [
+     -0.1785990509,
+     0.2504501096
+    ],
+    "source": "history"
+   },
+   {
+    "match": true,
+    "quantity": "H2 p-value",
+    "recomputed": 0.7367263274,
+    "reported": 0.7367263274,
+    "source": "history"
+   },
+   {
+    "match": true,
+    "quantity": "H3 estimate",
+    "recomputed": -2.0,
+    "reported": -2.0,
+    "source": "history"
+   },
+   {
+    "match": true,
+    "quantity": "H3 interval",
+    "recomputed": [
+     -6.0,
+     3.0
+    ],
+    "reported": [
+     -6.0,
+     3.0
+    ],
+    "source": "history"
+   },
+   {
+    "match": true,
+    "quantity": "H3 p-value",
+    "recomputed": 0.6265373463,
+    "reported": 0.6265373463,
+    "source": "history"
+   },
+   {
+    "match": true,
+    "quantity": "H1 verdict estimate",
+    "recomputed": 0.03501976538,
+    "reported": 0.03501976538,
+    "source": "cascade"
+   },
+   {
+    "match": true,
+    "quantity": "H1 verdict p",
+    "recomputed": 0.4707529247,
+    "reported": 0.4707529247,
+    "source": "cascade"
+   },
+   {
+    "match": true,
+    "quantity": "H2 verdict estimate",
+    "recomputed": 0.03544270148,
+    "reported": 0.03544270148,
+    "source": "history"
+   },
+   {
+    "match": true,
+    "quantity": "H2 verdict p",
+    "recomputed": 0.7367263274,
+    "reported": 0.7367263274,
+    "source": "history"
+   },
+   {
+    "match": true,
+    "quantity": "H3 verdict estimate",
+    "recomputed": -2.0,
+    "reported": -2.0,
+    "source": "history"
+   },
+   {
+    "match": true,
+    "quantity": "H3 verdict p",
+    "recomputed": 0.6265373463,
+    "reported": 0.6265373463,
+    "source": "history"
+   },
+   {
+    "match": true,
+    "quantity": "dev_promotion estimate",
+    "recomputed": -0.03370802338,
+    "reported": -0.03370802338,
+    "source": "cascade"
+   },
+   {
+    "match": true,
+    "quantity": "dev_promotion interval",
+    "recomputed": [
+     -0.1036061142,
+     0.01031525
+    ],
+    "reported": [
+     -0.1036061142,
+     0.01031525
+    ],
+    "source": "cascade"
+   },
+   {
+    "match": true,
+    "quantity": "dev_promotion p-value",
+    "recomputed": 0.1407859214,
+    "reported": 0.1407859214,
+    "source": "cascade"
+   },
+   {
+    "match": true,
+    "quantity": "dev_order_vs_unordered estimate",
+    "recomputed": -0.08571566823,
+    "reported": -0.08571566823,
+    "source": "history"
+   },
+   {
+    "match": true,
+    "quantity": "dev_order_vs_unordered interval",
+    "recomputed": [
+     -0.4785489498,
+     0.2207019062
+    ],
+    "reported": [
+     -0.4785489498,
+     0.2207019062
+    ],
+    "source": "history"
+   },
+   {
+    "match": true,
+    "quantity": "dev_order_vs_unordered p-value",
+    "recomputed": 0.604939506,
+    "reported": 0.604939506,
+    "source": "history"
+   },
+   {
+    "match": true,
+    "quantity": "dev_ordered_shuffled_s11 estimate",
+    "recomputed": -0.2771899581,
+    "reported": -0.2771899581,
+    "source": "history"
+   },
+   {
+    "match": true,
+    "quantity": "dev_ordered_shuffled_s11 interval",
+    "recomputed": [
+     -0.6557449179,
+     -0.03700823763
+    ],
+    "reported": [
+     -0.6557449179,
+     -0.03700823763
+    ],
+    "source": "history"
+   },
+   {
+    "match": true,
+    "quantity": "dev_ordered_shuffled_s11 p-value",
+    "recomputed": 0.01239876012,
+    "reported": 0.01239876012,
+    "source": "history"
+   },
+   {
+    "match": true,
+    "quantity": "dev_ordered_shuffled_s12 estimate",
+    "recomputed": -0.07508342264,
+    "reported": -0.07508342264,
+    "source": "history"
+   },
+   {
+    "match": true,
+    "quantity": "dev_ordered_shuffled_s12 interval",
+    "recomputed": [
+     -0.1349984062,
+     -0.009558164194
+    ],
+    "reported": [
+     -0.1349984062,
+     -0.009558164194
+    ],
+    "source": "history"
+   },
+   {
+    "match": true,
+    "quantity": "dev_ordered_shuffled_s12 p-value",
+    "recomputed": 0.0301969803,
+    "reported": 0.0301969803,
+    "source": "history"
+   },
+   {
+    "match": true,
+    "quantity": "dev_ordered_shuffled_s13 estimate",
+    "recomputed": -0.2112290159,
+    "reported": -0.2112290159,
+    "source": "history"
+   },
+   {
+    "match": true,
+    "quantity": "dev_ordered_shuffled_s13 interval",
+    "recomputed": [
+     -0.5245253765,
+     -0.0206986341
+    ],
+    "reported": [
+     -0.5245253765,
+     -0.0206986341
+    ],
+    "source": "history"
+   },
+   {
+    "match": true,
+    "quantity": "dev_ordered_shuffled_s13 p-value",
+    "recomputed": 0.01919808019,
+    "reported": 0.01919808019,
+    "source": "history"
+   },
+   {
+    "match": true,
+    "quantity": "official_cascade estimate",
+    "recomputed": -0.01244374218,
+    "reported": -0.01244374218,
+    "source": "cascade"
+   },
+   {
+    "match": true,
+    "quantity": "official_cascade interval",
+    "recomputed": [
+     -0.03456263145,
+     0.002292380901
+    ],
+    "reported": [
+     -0.03456263145,
+     0.002292380901
+    ],
+    "source": "cascade"
+   },
+   {
+    "match": true,
+    "quantity": "official_cascade p-value",
+    "recomputed": 0.1185881412,
+    "reported": 0.1185881412,
+    "source": "cascade"
+   },
+   {
+    "match": true,
+    "quantity": "official_history_loss estimate",
+    "recomputed": 0.0009458002041,
+    "reported": 0.0009458002041,
+    "source": "history"
+   },
+   {
+    "match": true,
+    "quantity": "official_history_loss interval",
+    "recomputed": [
+     -0.04043528048,
+     0.04317480223
+    ],
+    "reported": [
+     -0.04043528048,
+     0.04317480223
+    ],
+    "source": "history"
+   },
+   {
+    "match": true,
+    "quantity": "official_history_loss p-value",
+    "recomputed": 0.9947005299,
+    "reported": 0.9947005299,
+    "source": "history"
+   },
+   {
+    "match": true,
+    "quantity": "official_history_ranking estimate",
+    "recomputed": 14.0,
+    "reported": 14.0,
+    "source": "history"
+   },
+   {
+    "match": true,
+    "quantity": "official_history_ranking interval",
+    "recomputed": [
+     2.0,
+     21.0
+    ],
+    "reported": [
+     2.0,
+     21.0
+    ],
+    "source": "history"
+   },
+   {
+    "match": true,
+    "quantity": "official_history_ranking p-value",
+    "recomputed": 0.02099790021,
+    "reported": 0.02099790021,
+    "source": "history"
+   },
+   {
+    "match": true,
+    "quantity": "repeated partitions offset_shift losses",
+    "recomputed": [
+     0.783917815,
+     0.8734659508,
+     0.913357409,
+     0.8128189769,
+     0.8610961629,
+     0.8657242237,
+     0.8065310493,
+     0.8288499461,
+     0.8047452027,
+     0.8119635346,
+     0.8082920184,
+     0.8310320306,
+     0.8584978303,
+     0.783917815,
+     0.8118614672,
+     0.8056773428,
+     0.8709610937,
+     0.8180597759,
+     0.8077062522,
+     0.783917815
+    ],
+    "reported": [
+     0.783917815,
+     0.8734659508,
+     0.913357409,
+     0.8128189769,
+     0.8610961629,
+     0.8657242237,
+     0.8065310493,
+     0.8288499461,
+     0.8047452027,
+     0.8119635346,
+     0.8082920184,
+     0.8310320306,
+     0.8584978303,
+     0.783917815,
+     0.8118614672,
+     0.8056773428,
+     0.8709610937,
+     0.8180597759,
+     0.8077062522,
+     0.783917815
+    ],
+    "source": "cascade"
+   },
+   {
+    "match": true,
+    "quantity": "repeated partitions threshold_promotion losses",
+    "recomputed": [
+     0.7700448244,
+     0.7700448244,
+     0.7700448244,
+     0.7700448244,
+     0.7700448244,
+     0.7700448244,
+     0.7700448244,
+     0.7700448244,
+     0.7700448244,
+     0.8276276535,
+     0.7720569068,
+     0.8240043535,
+     0.7700448244,
+     0.7700448244,
+     0.7700448244,
+     0.7700448244,
+     0.7700448244,
+     0.7720569068,
+     0.7700448244,
+     0.7700448244
+    ],
+    "reported": [
+     0.7700448244,
+     0.7700448244,
+     0.7700448244,
+     0.7700448244,
+     0.7700448244,
+     0.7700448244,
+     0.7700448244,
+     0.7700448244,
+     0.7700448244,
+     0.8276276535,
+     0.7720569068,
+     0.8240043535,
+     0.7700448244,
+     0.7700448244,
+     0.7700448244,
+     0.7700448244,
+     0.7700448244,
+     0.7720569068,
+     0.7700448244,
+     0.7700448244
+    ],
+    "source": "cascade"
+   },
+   {
+    "match": true,
+    "quantity": "repeated partitions staircase losses",
+    "recomputed": [
+     0.9742854462,
+     0.9258719179,
+     0.9188776729,
+     0.9475367269,
+     0.9023184435,
+     0.838835302,
+     0.9516520907,
+     0.8037528478,
+     0.9450790738,
+     0.9375885628,
+     0.9229294787,
+     0.9638488472,
+     0.9976603211,
+     0.8876088933,
+     0.9575607611,
+     0.8447541154,
+     0.8950617598,
+     0.9670961961,
+     0.991388841,
+     0.934039373
+    ],
+    "reported": [
+     0.9742854462,
+     0.9258719179,
+     0.9188776729,
+     0.9475367269,
+     0.9023184435,
+     0.838835302,
+     0.9516520907,
+     0.8037528478,
+     0.9450790738,
+     0.9375885628,
+     0.9229294787,
+     0.9638488472,
+     0.9976603211,
+     0.8876088933,
+     0.9575607611,
+     0.8447541154,
+     0.8950617598,
+     0.9670961961,
+     0.991388841,
+     0.934039373
+    ],
+    "source": "cascade"
+   },
+   {
+    "match": true,
+    "quantity": "repeated partitions contextual_cascade losses",
+    "recomputed": [
+     0.8997628605,
+     0.8506651739,
+     0.8377528999,
+     0.8477389084,
+     0.8158401321,
+     1.012401581,
+     0.839030593,
+     0.8115444297,
+     0.8452581783,
+     0.8637479637,
+     0.8369362102,
+     0.8871799509,
+     0.8681656355,
+     0.8130693335,
+     0.8520757155,
+     0.7991780214,
+     0.8636079169,
+     0.8408770654,
+     0.9985990872,
+     0.8270509217
+    ],
+    "reported": [
+     0.8997628605,
+     0.8506651739,
+     0.8377528999,
+     0.8477389084,
+     0.8158401321,
+     1.012401581,
+     0.839030593,
+     0.8115444297,
+     0.8452581783,
+     0.8637479637,
+     0.8369362102,
+     0.8871799509,
+     0.8681656355,
+     0.8130693335,
+     0.8520757155,
+     0.7991780214,
+     0.8636079169,
+     0.8408770654,
+     0.9985990872,
+     0.8270509217
+    ],
+    "source": "cascade"
+   },
+   {
+    "match": true,
+    "quantity": "repeated partitions tuned_cascade losses",
+    "recomputed": [
+     0.9956865879,
+     0.9028423469,
+     0.9588129894,
+     0.8532347846,
+     0.8626364316,
+     1.033487339,
+     0.8347205043,
+     0.8002594402,
+     0.8523373925,
+     0.8637479637,
+     0.8457306362,
+     0.8886415324,
+     1.001181576,
+     0.8168204417,
+     0.8548512064,
+     0.7991780214,
+     0.856540749,
+     0.9687026682,
+     0.9920720522,
+     0.8270509217
+    ],
+    "reported": [
+     0.9956865879,
+     0.9028423469,
+     0.9588129894,
+     0.8532347846,
+     0.8626364316,
+     1.033487339,
+     0.8347205043,
+     0.8002594402,
+     0.8523373925,
+     0.8637479637,
+     0.8457306362,
+     0.8886415324,
+     1.001181576,
+     0.8168204417,
+     0.8548512064,
+     0.7991780214,
+     0.856540749,
+     0.9687026682,
+     0.9920720522,
+     0.8270509217
+    ],
+    "source": "cascade"
+   },
+   {
+    "match": true,
+    "quantity": "round 1 test non-floor MAE difference",
+    "recomputed": -0.7638502421,
+    "reported": -0.7638502421,
+    "source": "paired_strata.json"
+   },
+   {
+    "match": true,
+    "quantity": "round 1 test persistence marginal high-risk sets covering",
+    "recomputed": 9,
+    "reported": 9,
+    "source": "esa_seed42.json"
+   },
+   {
+    "match": true,
+    "quantity": "round 1 test persistence mondrian high-risk sets covering",
+    "recomputed": 9,
+    "reported": 9,
+    "source": "esa_seed42.json"
+   },
+   {
+    "match": true,
+    "quantity": "round 1 test direct marginal high-risk sets covering",
+    "recomputed": 1,
+    "reported": 1,
+    "source": "esa_seed42.json"
+   },
+   {
+    "match": true,
+    "quantity": "round 1 test direct mondrian high-risk sets covering",
+    "recomputed": 8,
+    "reported": 8,
+    "source": "esa_seed42.json"
+   },
+   {
+    "match": true,
+    "quantity": "round 1 test decision_hurdle marginal high-risk sets covering",
+    "recomputed": 9,
+    "reported": 9,
+    "source": "esa_seed42.json"
+   },
+   {
+    "match": true,
+    "quantity": "round 1 test decision_hurdle mondrian high-risk sets covering",
+    "recomputed": 9,
+    "reported": 9,
+    "source": "esa_seed42.json"
+   },
+   {
+    "match": true,
+    "quantity": "round 1 official non-floor MAE difference",
+    "recomputed": -1.095142971,
+    "reported": -1.095142971,
+    "source": "paired_strata.json"
+   },
+   {
+    "match": true,
+    "quantity": "round 1 official persistence marginal high-risk sets covering",
+    "recomputed": 145,
+    "reported": 145,
+    "source": "esa_seed42.json"
+   },
+   {
+    "match": true,
+    "quantity": "round 1 official persistence mondrian high-risk sets covering",
+    "recomputed": 141,
+    "reported": 141,
+    "source": "esa_seed42.json"
+   },
+   {
+    "match": true,
+    "quantity": "round 1 official direct marginal high-risk sets covering",
+    "recomputed": 36,
+    "reported": 36,
+    "source": "esa_seed42.json"
+   },
+   {
+    "match": true,
+    "quantity": "round 1 official direct mondrian high-risk sets covering",
+    "recomputed": 140,
+    "reported": 140,
+    "source": "esa_seed42.json"
+   },
+   {
+    "match": true,
+    "quantity": "round 1 official decision_hurdle marginal high-risk sets covering",
+    "recomputed": 147,
+    "reported": 147,
+    "source": "esa_seed42.json"
+   },
+   {
+    "match": true,
+    "quantity": "round 1 official decision_hurdle mondrian high-risk sets covering",
+    "recomputed": 138,
+    "reported": 138,
+    "source": "esa_seed42.json"
+   },
+   {
+    "match": true,
+    "quantity": "round 1 official persistence loss (3 dp)",
+    "recomputed": 0.694,
+    "reported": 0.694,
+    "source": "README"
+   },
+   {
+    "match": true,
+    "quantity": "round 2 seeds better/tied/worse than persistence",
+    "recomputed": [
+     2,
+     7,
+     11
+    ],
+    "reported": [
+     2,
+     7,
+     11
+    ],
+    "source": "README"
+   },
+   {
+    "match": true,
+    "quantity": "round 2 20-seed ensemble loss equals persistence",
+    "recomputed": 0.6939612612,
+    "reported": 0.6939612612,
+    "source": "README"
+   },
+   {
+    "match": true,
+    "quantity": "round 2 ID-block guarded and persistence loss (3 dp)",
+    "recomputed": [
+     1.135,
+     0.804
+    ],
+    "reported": [
+     1.135,
+     0.804
+    ],
+    "source": "README"
+   },
+   {
+    "match": true,
+    "quantity": "round 2 ID-block high events called",
+    "recomputed": [
+     39.0,
+     47.0
+    ],
+    "reported": [
+     39,
+     47
+    ],
+    "source": "README"
+   },
+   {
+    "match": true,
+    "quantity": "H1 leave-one-block-out",
+    "recomputed": [
+     0.05582075461,
+     0.04404355554,
+     0.02851009334,
+     0.0008010384117,
+     0.03789297364
+    ],
+    "reported": [
+     0.05582075461,
+     0.04404355554,
+     0.02851009334,
+     0.0008010384117,
+     0.03789297364
+    ],
+    "source": "cascade"
+   }
+  ]
+ },
+ "schema": 1,
+ "secondary_exploratory": {
+  "dev_order_vs_unordered": {
+   "challenger": "ordered_history",
+   "comparator": "unordered_history",
+   "estimate": -0.08571566823,
+   "events": 8293,
+   "independent_stream": {
+    "ci": [
+     -0.4743744987,
+     0.2293638523
+    ],
+    "draws": 10000,
+    "estimate": -0.08571566823,
+    "finite_draws": 10000,
+    "level": 0.95,
+    "negative_infinite_draws": 0,
+    "p_value": 0.6147385261,
+    "positive_infinite_draws": 0,
+    "sd_finite_draws": 0.1761912094,
+    "undefined_draws": 0
+   },
+   "levels": {
+    "challenger": 0.8742153147,
+    "comparator": 0.9599309829
+   },
+   "metric": "esa_loss",
+   "population": "development",
+   "positives": 66,
+   "stratified": {
+    "ci": [
+     -0.4785489498,
+     0.2207019062
+    ],
+    "draws": 10000,
+    "estimate": -0.08571566823,
+    "finite_draws": 10000,
+    "level": 0.95,
+    "negative_infinite_draws": 0,
+    "p_value": 0.604939506,
+    "positive_infinite_draws": 0,
+    "sd_finite_draws": 0.1755716922,
+    "undefined_draws": 0
+   },
+   "unstratified": {
+    "ci": [
+     -0.4887301783,
+     0.2308057936
+    ],
+    "draws": 10000,
+    "estimate": -0.08571566823,
+    "finite_draws": 10000,
+    "level": 0.95,
+    "negative_infinite_draws": 0,
+    "p_value": 0.6177382262,
+    "positive_infinite_draws": 0,
+    "sd_finite_draws": 0.1808802919,
+    "undefined_draws": 0
+   }
+  },
+  "dev_ordered_shuffled_s11": {
+   "challenger": "ordered_history",
+   "comparator": "ordered_shuffled_s11",
+   "estimate": -0.2771899581,
+   "events": 8293,
+   "independent_stream": {
+    "ci": [
+     -0.672986137,
+     -0.0404304096
+    ],
+    "draws": 10000,
+    "estimate": -0.2771899581,
+    "finite_draws": 10000,
+    "level": 0.95,
+    "negative_infinite_draws": 0,
+    "p_value": 0.01239876012,
+    "positive_infinite_draws": 0,
+    "sd_finite_draws": 0.1637823587,
+    "undefined_draws": 0
+   },
+   "levels": {
+    "challenger": 0.8742153147,
+    "comparator": 1.151405273
+   },
+   "metric": "esa_loss",
+   "population": "development",
+   "positives": 66,
+   "stratified": {
+    "ci": [
+     -0.6557449179,
+     -0.03700823763
+    ],
+    "draws": 10000,
+    "estimate": -0.2771899581,
+    "finite_draws": 10000,
+    "level": 0.95,
+    "negative_infinite_draws": 0,
+    "p_value": 0.01239876012,
+    "positive_infinite_draws": 0,
+    "sd_finite_draws": 0.162779187,
+    "undefined_draws": 0
+   },
+   "unstratified": {
+    "ci": [
+     -0.6799930784,
+     -0.03558482521
+    ],
+    "draws": 10000,
+    "estimate": -0.2771899581,
+    "finite_draws": 10000,
+    "level": 0.95,
+    "negative_infinite_draws": 0,
+    "p_value": 0.01419858014,
+    "positive_infinite_draws": 0,
+    "sd_finite_draws": 0.1646823941,
+    "undefined_draws": 0
+   }
+  },
+  "dev_ordered_shuffled_s12": {
+   "challenger": "ordered_history",
+   "comparator": "ordered_shuffled_s12",
+   "estimate": -0.07508342264,
+   "events": 8293,
+   "independent_stream": {
+    "ci": [
+     -0.1365476803,
+     -0.008435713677
+    ],
+    "draws": 10000,
+    "estimate": -0.07508342264,
+    "finite_draws": 10000,
+    "level": 0.95,
+    "negative_infinite_draws": 0,
+    "p_value": 0.03379662034,
+    "positive_infinite_draws": 0,
+    "sd_finite_draws": 0.03224087533,
+    "undefined_draws": 0
+   },
+   "levels": {
+    "challenger": 0.8742153147,
+    "comparator": 0.9492987373
+   },
+   "metric": "esa_loss",
+   "population": "development",
+   "positives": 66,
+   "stratified": {
+    "ci": [
+     -0.1349984062,
+     -0.009558164194
+    ],
+    "draws": 10000,
+    "estimate": -0.07508342264,
+    "finite_draws": 10000,
+    "level": 0.95,
+    "negative_infinite_draws": 0,
+    "p_value": 0.0301969803,
+    "positive_infinite_draws": 0,
+    "sd_finite_draws": 0.03166102322,
+    "undefined_draws": 0
+   },
+   "unstratified": {
+    "ci": [
+     -0.1510960838,
+     -0.004026102383
+    ],
+    "draws": 10000,
+    "estimate": -0.07508342264,
+    "finite_draws": 10000,
+    "level": 0.95,
+    "negative_infinite_draws": 0,
+    "p_value": 0.0399960004,
+    "positive_infinite_draws": 0,
+    "sd_finite_draws": 0.03680961176,
+    "undefined_draws": 0
+   }
+  },
+  "dev_ordered_shuffled_s13": {
+   "challenger": "ordered_history",
+   "comparator": "ordered_shuffled_s13",
+   "estimate": -0.2112290159,
+   "events": 8293,
+   "independent_stream": {
+    "ci": [
+     -0.536541959,
+     -0.01969321232
+    ],
+    "draws": 10000,
+    "estimate": -0.2112290159,
+    "finite_draws": 10000,
+    "level": 0.95,
+    "negative_infinite_draws": 0,
+    "p_value": 0.0197980202,
+    "positive_infinite_draws": 0,
+    "sd_finite_draws": 0.1366067518,
+    "undefined_draws": 0
+   },
+   "levels": {
+    "challenger": 0.8742153147,
+    "comparator": 1.085444331
+   },
+   "metric": "esa_loss",
+   "population": "development",
+   "positives": 66,
+   "stratified": {
+    "ci": [
+     -0.5245253765,
+     -0.0206986341
+    ],
+    "draws": 10000,
+    "estimate": -0.2112290159,
+    "finite_draws": 10000,
+    "level": 0.95,
+    "negative_infinite_draws": 0,
+    "p_value": 0.01919808019,
+    "positive_infinite_draws": 0,
+    "sd_finite_draws": 0.1352642613,
+    "undefined_draws": 0
+   },
+   "unstratified": {
+    "ci": [
+     -0.552876659,
+     -0.01395655488
+    ],
+    "draws": 10000,
+    "estimate": -0.2112290159,
+    "finite_draws": 10000,
+    "level": 0.95,
+    "negative_infinite_draws": 0,
+    "p_value": 0.02819718028,
+    "positive_infinite_draws": 0,
+    "sd_finite_draws": 0.1416569528,
+    "undefined_draws": 0
+   }
+  },
+  "dev_promotion": {
+   "challenger": "threshold_promotion",
+   "comparator": "persistence",
+   "estimate": -0.03370802338,
+   "events": 8293,
+   "independent_stream": {
+    "ci": [
+     -0.100418557,
+     0.009969291031
+    ],
+    "draws": 10000,
+    "estimate": -0.03370802338,
+    "finite_draws": 10000,
+    "level": 0.95,
+    "negative_infinite_draws": 0,
+    "p_value": 0.1309869013,
+    "positive_infinite_draws": 0,
+    "sd_finite_draws": 0.02816691044,
+    "undefined_draws": 0
+   },
+   "levels": {
+    "challenger": 0.7700448244,
+    "comparator": 0.8037528478
+   },
+   "metric": "esa_loss",
+   "population": "development",
+   "positives": 66,
+   "stratified": {
+    "ci": [
+     -0.1036061142,
+     0.01031525
+    ],
+    "draws": 10000,
+    "estimate": -0.03370802338,
+    "finite_draws": 10000,
+    "level": 0.95,
+    "negative_infinite_draws": 0,
+    "p_value": 0.1407859214,
+    "positive_infinite_draws": 0,
+    "sd_finite_draws": 0.02891544101,
+    "undefined_draws": 0
+   },
+   "unstratified": {
+    "ci": [
+     -0.1079643122,
+     0.01103617009
+    ],
+    "draws": 10000,
+    "estimate": -0.03370802338,
+    "finite_draws": 10000,
+    "level": 0.95,
+    "negative_infinite_draws": 0,
+    "p_value": 0.1433856614,
+    "positive_infinite_draws": 0,
+    "sd_finite_draws": 0.03004214887,
+    "undefined_draws": 0
+   }
+  },
+  "official_cascade": {
+   "challenger": "tuned_cascade",
+   "comparator": "persistence",
+   "estimate": -0.01244374218,
+   "events": 2167,
+   "independent_stream": {
+    "ci": [
+     -0.03413231728,
+     0.002568201433
+    ],
+    "draws": 10000,
+    "estimate": -0.01244374218,
+    "finite_draws": 10000,
+    "level": 0.95,
+    "negative_infinite_draws": 0,
+    "p_value": 0.1255874413,
+    "positive_infinite_draws": 0,
+    "sd_finite_draws": 0.009451821587,
+    "undefined_draws": 0
+   },
+   "levels": {
+    "challenger": 0.681517519,
+    "comparator": 0.6939612612
+   },
+   "metric": "esa_loss",
+   "population": "official",
+   "positives": 150,
+   "stratified": {
+    "ci": [
+     -0.03456263145,
+     0.002292380901
+    ],
+    "draws": 10000,
+    "estimate": -0.01244374218,
+    "finite_draws": 10000,
+    "level": 0.95,
+    "negative_infinite_draws": 0,
+    "p_value": 0.1185881412,
+    "positive_infinite_draws": 0,
+    "sd_finite_draws": 0.009490287199,
+    "undefined_draws": 0
+   },
+   "unstratified": {
+    "ci": [
+     -0.03434792685,
+     0.002523593754
+    ],
+    "draws": 10000,
+    "estimate": -0.01244374218,
+    "finite_draws": 10000,
+    "level": 0.95,
+    "negative_infinite_draws": 0,
+    "p_value": 0.1189881012,
+    "positive_infinite_draws": 0,
+    "sd_finite_draws": 0.009475341354,
+    "undefined_draws": 0
+   }
+  },
+  "official_history_loss": {
+   "challenger": "ordered_history",
+   "comparator": "tuned_cascade",
+   "estimate": 0.0009458002041,
+   "events": 2167,
+   "independent_stream": {
+    "ci": [
+     -0.03982520884,
+     0.04186193904
+    ],
+    "draws": 10000,
+    "estimate": 0.0009458002041,
+    "finite_draws": 10000,
+    "level": 0.95,
+    "negative_infinite_draws": 0,
+    "p_value": 0.9805019498,
+    "positive_infinite_draws": 0,
+    "sd_finite_draws": 0.02067848805,
+    "undefined_draws": 0
+   },
+   "levels": {
+    "challenger": 0.6824633192,
+    "comparator": 0.681517519
+   },
+   "metric": "esa_loss",
+   "population": "official",
+   "positives": 150,
+   "stratified": {
+    "ci": [
+     -0.04043528048,
+     0.04317480223
+    ],
+    "draws": 10000,
+    "estimate": 0.0009458002041,
+    "finite_draws": 10000,
+    "level": 0.95,
+    "negative_infinite_draws": 0,
+    "p_value": 0.9947005299,
+    "positive_infinite_draws": 0,
+    "sd_finite_draws": 0.02076079056,
+    "undefined_draws": 0
+   },
+   "unstratified": {
+    "ci": [
+     -0.04058475552,
+     0.04323990454
+    ],
+    "draws": 10000,
+    "estimate": 0.0009458002041,
+    "finite_draws": 10000,
+    "level": 0.95,
+    "negative_infinite_draws": 0,
+    "p_value": 0.9813018698,
+    "positive_infinite_draws": 0,
+    "sd_finite_draws": 0.02095085828,
+    "undefined_draws": 0
+   }
+  },
+  "official_history_ranking": {
+   "challenger": "history_ranking",
+   "comparator": "persistence",
+   "estimate": 14.0,
+   "events": 2167,
+   "independent_stream": {
+    "ci": [
+     2.0,
+     21.0
+    ],
+    "draws": 10000,
+    "estimate": 14.0,
+    "finite_draws": 10000,
+    "level": 0.95,
+    "negative_infinite_draws": 0,
+    "p_value": 0.02319768023,
+    "positive_infinite_draws": 0,
+    "sd_finite_draws": 4.842041957,
+    "undefined_draws": 0
+   },
+   "levels": {
+    "challenger": 84.0,
+    "comparator": 70.0
+   },
+   "metric": "high_risk_found",
+   "population": "official",
+   "positives": 150,
+   "stratified": {
+    "ci": [
+     2.0,
+     21.0
+    ],
+    "draws": 10000,
+    "estimate": 14.0,
+    "finite_draws": 10000,
+    "level": 0.95,
+    "negative_infinite_draws": 0,
+    "p_value": 0.02099790021,
+    "positive_infinite_draws": 0,
+    "sd_finite_draws": 4.831418442,
+    "undefined_draws": 0
+   },
+   "tie_range": {
+    "challenger": {
+     "fewest": 84,
+     "most": 84
+    },
+    "comparator": {
+     "fewest": 70,
+     "most": 70
+    }
+   },
+   "unstratified": {
+    "ci": [
+     1.0,
+     21.0
+    ],
+    "draws": 10000,
+    "estimate": 14.0,
+    "finite_draws": 10000,
+    "level": 0.95,
+    "negative_infinite_draws": 0,
+    "p_value": 0.03359664034,
+    "positive_infinite_draws": 0,
+    "sd_finite_draws": 4.969930929,
+    "undefined_draws": 0
+   }
+  },
+  "official_snapshot_ranking": {
+   "challenger": "snapshot_model",
+   "comparator": "persistence",
+   "estimate": 10.0,
+   "events": 2167,
+   "independent_stream": {
+    "ci": [
+     0.0,
+     15.0
+    ],
+    "draws": 10000,
+    "estimate": 10.0,
+    "finite_draws": 10000,
+    "level": 0.95,
+    "negative_infinite_draws": 0,
+    "p_value": 0.06259374063,
+    "positive_infinite_draws": 0,
+    "sd_finite_draws": 3.861636439,
+    "undefined_draws": 0
+   },
+   "levels": {
+    "challenger": 80.0,
+    "comparator": 70.0
+   },
+   "metric": "high_risk_found",
+   "population": "official",
+   "positives": 150,
+   "stratified": {
+    "ci": [
+     0.0,
+     15.0
+    ],
+    "draws": 10000,
+    "estimate": 10.0,
+    "finite_draws": 10000,
+    "level": 0.95,
+    "negative_infinite_draws": 0,
+    "p_value": 0.06459354065,
+    "positive_infinite_draws": 0,
+    "sd_finite_draws": 3.893744613,
+    "undefined_draws": 0
+   },
+   "tie_range": {
+    "challenger": {
+     "fewest": 80,
+     "most": 80
+    },
+    "comparator": {
+     "fewest": 70,
+     "most": 70
+    }
+   },
+   "unstratified": {
+    "ci": [
+     -1.0,
+     15.0
+    ],
+    "draws": 10000,
+    "estimate": 10.0,
+    "finite_draws": 10000,
+    "level": 0.95,
+    "negative_infinite_draws": 0,
+    "p_value": 0.08879112089,
+    "positive_infinite_draws": 0,
+    "sd_finite_draws": 3.977625422,
+    "undefined_draws": 0
+   }
+  }
+ },
+ "status": "retrospective; every evaluation label was examined in earlier rounds",
+ "unit": "event; repeated predictions of an event are never counted as further events",
+ "variation": {
+  "H1_partitions": {
+   "distinct_rules_over_fits": 17,
+   "favourable": 2,
+   "finite": 20,
+   "max_delta": 0.2297344911,
+   "mean_delta": 0.08667393145,
+   "median_delta": 0.05583574247,
+   "min_delta": -0.004574826363,
+   "partitions": 20,
+   "sd_delta": 0.07356674869,
+   "sd_partition_over_sd_conditional": 1.573011042,
+   "unfavourable": 18
+  },
+  "H2_comparator_only_range": {
+   "max": 0.07503729322,
+   "min": -0.1592720242,
+   "note": "Ordered history stays on the five ID blocks while the cascade loss comes from the 20 partitions. This is not a paired contrast; it shows the comparator alone can move the H2 estimate across zero."
+  },
+  "cascade_partitions": {
+   "contextual_cascade": {
+    "distinct_rules_over_fits": 14,
+    "favourable": 1,
+    "finite": 20,
+    "loss_by_partition": [
+     0.8997628605,
+     0.8506651739,
+     0.8377528999,
+     0.8477389084,
+     0.8158401321,
+     1.012401581,
+     0.839030593,
+     0.8115444297,
+     0.8452581783,
+     0.8637479637,
+     0.8369362102,
+     0.8871799509,
+     0.8681656355,
+     0.8130693335,
+     0.8520757155,
+     0.7991780214,
+     0.8636079169,
+     0.8408770654,
+     0.9985990872,
+     0.8270509217
+    ],
+    "max_delta": 0.2086487328,
+    "mean_delta": 0.05677128111,
+    "median_delta": 0.04274569555,
+    "min_delta": -0.004574826363,
+    "partitions": 20,
+    "sd_delta": 0.05547848004,
+    "unfavourable": 19
+   },
+   "offset_shift": {
+    "distinct_rules_over_fits": 6,
+    "favourable": 3,
+    "finite": 20,
+    "loss_by_partition": [
+     0.783917815,
+     0.8734659508,
+     0.913357409,
+     0.8128189769,
+     0.8610961629,
+     0.8657242237,
+     0.8065310493,
+     0.8288499461,
+     0.8047452027,
+     0.8119635346,
+     0.8082920184,
+     0.8310320306,
+     0.8584978303,
+     0.783917815,
+     0.8118614672,
+     0.8056773428,
+     0.8709610937,
+     0.8180597759,
+     0.8077062522,
+     0.783917815
+    ],
+    "max_delta": 0.1096045612,
+    "mean_delta": 0.02336683779,
+    "median_delta": 0.008638407956,
+    "min_delta": -0.01983503286,
+    "partitions": 20,
+    "sd_delta": 0.03525736585,
+    "unfavourable": 17
+   },
+   "staircase": {
+    "distinct_rules_over_fits": 7,
+    "favourable": 0,
+    "finite": 20,
+    "loss_by_partition": [
+     0.9742854462,
+     0.9258719179,
+     0.9188776729,
+     0.9475367269,
+     0.9023184435,
+     0.838835302,
+     0.9516520907,
+     0.8037528478,
+     0.9450790738,
+     0.9375885628,
+     0.9229294787,
+     0.9638488472,
+     0.9976603211,
+     0.8876088933,
+     0.9575607611,
+     0.8447541154,
+     0.8950617598,
+     0.9670961961,
+     0.991388841,
+     0.934039373
+    ],
+    "max_delta": 0.1939074733,
+    "mean_delta": 0.1216344857,
+    "median_delta": 0.1320611201,
+    "min_delta": 0.0,
+    "partitions": 20,
+    "sd_delta": 0.05116134216,
+    "unfavourable": 19
+   },
+   "threshold_promotion": {
+    "distinct_rules_over_fits": 4,
+    "favourable": 18,
+    "finite": 20,
+    "loss_by_partition": [
+     0.7700448244,
+     0.7700448244,
+     0.7700448244,
+     0.7700448244,
+     0.7700448244,
+     0.7700448244,
+     0.7700448244,
+     0.7700448244,
+     0.7700448244,
+     0.8276276535,
+     0.7720569068,
+     0.8240043535,
+     0.7700448244,
+     0.7700448244,
+     0.7700448244,
+     0.7700448244,
+     0.7700448244,
+     0.7720569068,
+     0.7700448244,
+     0.7700448244
+    ],
+    "max_delta": 0.02387480569,
+    "mean_delta": -0.02792969723,
+    "median_delta": -0.03370802338,
+    "min_delta": -0.03370802338,
+    "partitions": 20,
+    "sd_delta": 0.0171183633,
+    "unfavourable": 2
+   },
+   "tuned_cascade": {
+    "distinct_rules_over_fits": 17,
+    "favourable": 2,
+    "finite": 20,
+    "loss_by_partition": [
+     0.9956865879,
+     0.9028423469,
+     0.9588129894,
+     0.8532347846,
+     0.8626364316,
+     1.033487339,
+     0.8347205043,
+     0.8002594402,
+     0.8523373925,
+     0.8637479637,
+     0.8457306362,
+     0.8886415324,
+     1.001181576,
+     0.8168204417,
+     0.8548512064,
+     0.7991780214,
+     0.856540749,
+     0.9687026682,
+     0.9920720522,
+     0.8270509217
+    ],
+    "max_delta": 0.2297344911,
+    "mean_delta": 0.08667393145,
+    "median_delta": 0.05583574247,
+    "min_delta": -0.004574826363,
+    "partitions": 20,
+    "sd_delta": 0.07356674869,
+    "unfavourable": 18
+   }
+  },
+  "conditional_sd": {
+   "H1": 0.04676810697,
+   "H2": 0.1080206932,
+   "H3": 2.140574119
+  },
+  "missing": [
+   "No repeated-partition fits of ordered_history or history_ranking were recorded, so fitting variation of H2 and H3 is not estimated.",
+   "Per-event predictions of the cascade's repeated partitions were not saved (only sufficient statistics), so no paired bootstrap per partition is possible.",
+   "No run resamples the training data, so intervals omit refit variation and are likely too narrow as statements about the procedure."
+  ],
+  "note": "Conditional uncertainty resamples events with every fit held fixed. Partition variation refits and reselects on other outer splits of the same events. They measure different things, are not added, and neither covers a new draw of training data.",
+  "selection_across_outer_folds": {
+   "ordered_history": [
+    {
+     "learner": "hgb_d3",
+     "outer_fold": 0,
+     "ranking_learner": "hgb_d2",
+     "rate": 0.035,
+     "severity": "latest"
+    },
+    {
+     "learner": "hgb_d3",
+     "outer_fold": 1,
+     "ranking_learner": "logistic_c0.01",
+     "rate": 0.025,
+     "severity": "latest"
+    },
+    {
+     "learner": "logistic_c0.01",
+     "outer_fold": 2,
+     "ranking_learner": "logistic_c0.01",
+     "rate": 0.025,
+     "severity": "latest"
+    },
+    {
+     "learner": "hgb_d2",
+     "outer_fold": 3,
+     "ranking_learner": "hgb_d2",
+     "rate": 0.05,
+     "severity": "blend"
+    },
+    {
+     "learner": "hgb_d2",
+     "outer_fold": 4,
+     "ranking_learner": "hgb_d2",
+     "rate": 0.035,
+     "severity": "latest"
+    },
+    {
+     "learner": "logistic_c0.001",
+     "outer_fold": -1,
+     "ranking_learner": "hgb_d2",
+     "rate": 0.04,
+     "severity": "latest"
+    }
+   ],
+   "tuned_cascade": [
+    "cascade(w=0.2,v=-5.8,cap=none,veto=miss>20000:called)",
+    "cascade(w=0,cap=none,veto=miss>20000:called)",
+    "cascade(w=0.2,v=-5.8,cap=none,veto=miss>20000:called)",
+    "cascade(w=0.5,v=-5.6,cap=-4,veto=miss>20000:called)",
+    "promote(w=0.05,v=-6)"
+   ]
+  },
+  "specification_sensitivity_ordered_history": {
+   "hgb": {
+    "H2_estimate": 0.03855680174,
+    "H3_estimate": -2.0
+   },
+   "logistic": {
+    "H2_estimate": 0.02271127358,
+    "H3_estimate": -1.0
+   }
+  },
+  "threshold_promotion_most_selected": [
+   "promote(w=0.05,v=-6)",
+   95
+  ]
+ }
+}

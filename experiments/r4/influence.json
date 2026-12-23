@@ -1,0 +1,2069 @@
+{
+ "contrasts": {
+  "H1": {
+   "challenger": "tuned_cascade",
+   "changed": {
+    "false_positive_added": 47,
+    "false_positive_removed": 17,
+    "positives_with_changed_error": 5,
+    "true_positive_gained": 2,
+    "true_positive_lost": 0
+   },
+   "comparator": "persistence",
+   "driving_events": [
+    {
+     "challenger_forecast": -5.8,
+     "comparator_forecast": -6.001,
+     "event_id": 2548,
+     "final_risk": -5.95939766,
+     "latest_risk": -6.039576793,
+     "outer_fold": 0
+    },
+    {
+     "challenger_forecast": -4.0,
+     "comparator_forecast": -3.580539927,
+     "event_id": 8664,
+     "final_risk": -4.452348342,
+     "latest_risk": -3.580539927,
+     "outer_fold": 3
+    },
+    {
+     "challenger_forecast": -4.0,
+     "comparator_forecast": -3.572189427,
+     "event_id": 8767,
+     "final_risk": -2.68803434,
+     "latest_risk": -3.572189427,
+     "outer_fold": 3
+    },
+    {
+     "challenger_forecast": -5.6,
+     "comparator_forecast": -6.001,
+     "event_id": 8776,
+     "final_risk": -5.982966661,
+     "latest_risk": -6.017774008,
+     "outer_fold": 3
+    },
+    {
+     "challenger_forecast": -4.0,
+     "comparator_forecast": -3.877456476,
+     "event_id": 9383,
+     "final_risk": -3.501965276,
+     "latest_risk": -3.877456476,
+     "outer_fold": 3
+    }
+   ],
+   "estimate": 0.03501976538,
+   "leave_one_block_out": {
+    "0": 0.05582075461,
+    "1": 0.04404355554,
+    "2": 0.02851009334,
+    "3": 0.0008010384117,
+    "4": 0.03789297364
+   },
+   "leave_one_positive_out": {
+    "events_that_end_the_sign": [
+     8767
+    ],
+    "largest_absolute_shift": 0.03581137578,
+    "max": 0.05662102339,
+    "min": -0.0007916104013,
+    "removals_that_end_the_sign": 1
+   },
+   "metric": "esa_loss",
+   "minimum_removals": {
+    "candidate_set": "positives and events with a changed call",
+    "candidates": 130,
+    "estimate": 0.03501976538,
+    "exhaustive_up_to": 1,
+    "removals": 1,
+    "removed_events": [
+     8767
+    ],
+    "removed_positives": 1,
+    "status": "exact_minimum"
+   },
+   "population": "development",
+   "positives": 66,
+   "positives_driving": 5
+  },
+  "H2": {
+   "challenger": "ordered_history",
+   "changed": {
+    "false_positive_added": 67,
+    "false_positive_removed": 102,
+    "positives_with_changed_error": 23,
+    "true_positive_gained": 2,
+    "true_positive_lost": 4
+   },
+   "comparator": "tuned_cascade",
+   "driving_events": [
+    {
+     "challenger_forecast": -6.001,
+     "comparator_forecast": -5.013676223,
+     "event_id": 225,
+     "final_risk": -5.432268037,
+     "latest_risk": -5.013676223,
+     "outer_fold": 0
+    },
+    {
+     "challenger_forecast": -6.0,
+     "comparator_forecast": -5.8,
+     "event_id": 2548,
+     "final_risk": -5.95939766,
+     "latest_risk": -6.039576793,
+     "outer_fold": 0
+    },
+    {
+     "challenger_forecast": -6.001,
+     "comparator_forecast": -5.595337299,
+     "event_id": 4942,
+     "final_risk": -5.992252222,
+     "latest_risk": -5.595337299,
+     "outer_fold": 1
+    },
+    {
+     "challenger_forecast": -6.001,
+     "comparator_forecast": -4.762456262,
+     "event_id": 6552,
+     "final_risk": -5.062081097,
+     "latest_risk": -4.762456262,
+     "outer_fold": 2
+    },
+    {
+     "challenger_forecast": -5.13341496,
+     "comparator_forecast": -5.04885684,
+     "event_id": 7888,
+     "final_risk": -5.26744542,
+     "latest_risk": -5.04885684,
+     "outer_fold": 3
+    },
+    {
+     "challenger_forecast": -5.538732518,
+     "comparator_forecast": -5.859491957,
+     "event_id": 8449,
+     "final_risk": -5.6181632,
+     "latest_risk": -5.859491957,
+     "outer_fold": 3
+    },
+    {
+     "challenger_forecast": -4.81920906,
+     "comparator_forecast": -4.42044504,
+     "event_id": 8550,
+     "final_risk": -4.407601154,
+     "latest_risk": -4.42044504,
+     "outer_fold": 3
+    },
+    {
+     "challenger_forecast": -5.22304588,
+     "comparator_forecast": -5.22811868,
+     "event_id": 8583,
+     "final_risk": -5.077637903,
+     "latest_risk": -5.22811868,
+     "outer_fold": 3
+    },
+    {
+     "challenger_forecast": -4.399256503,
+     "comparator_forecast": -4.0,
+     "event_id": 8664,
+     "final_risk": -4.452348342,
+     "latest_risk": -3.580539927,
+     "outer_fold": 3
+    },
+    {
+     "challenger_forecast": -4.900416835,
+     "comparator_forecast": -4.58286059,
+     "event_id": 8758,
+     "final_risk": -4.557677044,
+     "latest_risk": -4.58286059,
+     "outer_fold": 3
+    },
+    {
+     "challenger_forecast": -4.395081253,
+     "comparator_forecast": -4.0,
+     "event_id": 8767,
+     "final_risk": -2.68803434,
+     "latest_risk": -3.572189427,
+     "outer_fold": 3
+    },
+    {
+     "challenger_forecast": -5.60898654,
+     "comparator_forecast": -5.6,
+     "event_id": 8776,
+     "final_risk": -5.982966661,
+     "latest_risk": -6.017774008,
+     "outer_fold": 3
+    },
+    {
+     "challenger_forecast": -4.620261926,
+     "comparator_forecast": -4.022550773,
+     "event_id": 8851,
+     "final_risk": -5.600153287,
+     "latest_risk": -4.022550773,
+     "outer_fold": 3
+    },
+    {
+     "challenger_forecast": -5.142040522,
+     "comparator_forecast": -5.066107964,
+     "event_id": 8887,
+     "final_risk": -5.767512134,
+     "latest_risk": -5.066107964,
+     "outer_fold": 3
+    },
+    {
+     "challenger_forecast": -4.904358214,
+     "comparator_forecast": -4.590743348,
+     "event_id": 8972,
+     "final_risk": -5.639595945,
+     "latest_risk": -4.590743348,
+     "outer_fold": 3
+    },
+    {
+     "challenger_forecast": -4.83726295,
+     "comparator_forecast": -4.45655282,
+     "event_id": 9051,
+     "final_risk": -3.753994096,
+     "latest_risk": -4.45655282,
+     "outer_fold": 3
+    },
+    {
+     "challenger_forecast": -4.547714778,
+     "comparator_forecast": -4.0,
+     "event_id": 9383,
+     "final_risk": -3.501965276,
+     "latest_risk": -3.877456476,
+     "outer_fold": 3
+    },
+    {
+     "challenger_forecast": -4.908458677,
+     "comparator_forecast": -4.598944274,
+     "event_id": 9411,
+     "final_risk": -4.713094647,
+     "latest_risk": -4.598944274,
+     "outer_fold": 3
+    },
+    {
+     "challenger_forecast": -5.60898654,
+     "comparator_forecast": -6.001,
+     "event_id": 9657,
+     "final_risk": -5.48399377,
+     "latest_risk": -6.350081281,
+     "outer_fold": 3
+    },
+    {
+     "challenger_forecast": -4.863095652,
+     "comparator_forecast": -4.508218224,
+     "event_id": 10184,
+     "final_risk": -4.503623946,
+     "latest_risk": -4.508218224,
+     "outer_fold": 3
+    },
+    {
+     "challenger_forecast": -4.786619576,
+     "comparator_forecast": -4.355266073,
+     "event_id": 10510,
+     "final_risk": -4.387110231,
+     "latest_risk": -4.355266073,
+     "outer_fold": 3
+    },
+    {
+     "challenger_forecast": -6.001,
+     "comparator_forecast": -5.888401475,
+     "event_id": 11597,
+     "final_risk": -5.432973634,
+     "latest_risk": -5.888401475,
+     "outer_fold": 4
+    },
+    {
+     "challenger_forecast": -6.0,
+     "comparator_forecast": -6.001,
+     "event_id": 12992,
+     "final_risk": -5.838931615,
+     "latest_risk": -6.35369432,
+     "outer_fold": 4
+    }
+   ],
+   "estimate": 0.03544270148,
+   "leave_one_block_out": {
+    "0": 0.03557055755,
+    "1": 0.05276350479,
+    "2": 0.0256439884,
+    "3": 0.03104623209,
+    "4": 0.03080426293
+   },
+   "leave_one_positive_out": {
+    "events_that_end_the_sign": [
+     6552,
+     8767
+    ],
+    "largest_absolute_shift": 0.06076770381,
+    "max": 0.09621040529,
+    "min": -0.009865676912,
+    "removals_that_end_the_sign": 2
+   },
+   "metric": "esa_loss",
+   "minimum_removals": {
+    "candidate_set": "positives and events with a changed call",
+    "candidates": 235,
+    "estimate": 0.03544270148,
+    "exhaustive_up_to": 1,
+    "removals": 1,
+    "removed_events": [
+     6552
+    ],
+    "removed_positives": 1,
+    "status": "exact_minimum"
+   },
+   "population": "development",
+   "positives": 66,
+   "positives_driving": 23
+  },
+  "H3": {
+   "challenger": "history_ranking",
+   "changed": {
+    "positives_favouring_challenger": 1,
+    "positives_favouring_comparator": 3,
+    "review_set_events_that_differ_expected": 106.0
+   },
+   "comparator": "persistence",
+   "driving_events": [
+    {
+     "challenger_forecast": -6.001,
+     "comparator_forecast": -6.001,
+     "event_id": 4284,
+     "final_risk": -5.453951134,
+     "latest_risk": -6.173601218,
+     "outer_fold": 1
+    },
+    {
+     "challenger_forecast": -5.22304588,
+     "comparator_forecast": -5.22811868,
+     "event_id": 8583,
+     "final_risk": -5.077637903,
+     "latest_risk": -5.22811868,
+     "outer_fold": 3
+    },
+    {
+     "challenger_forecast": -6.001,
+     "comparator_forecast": -5.888401475,
+     "event_id": 11597,
+     "final_risk": -5.432973634,
+     "latest_risk": -5.888401475,
+     "outer_fold": 4
+    },
+    {
+     "challenger_forecast": -6.0,
+     "comparator_forecast": -6.001,
+     "event_id": 12992,
+     "final_risk": -5.838931615,
+     "latest_risk": -6.35369432,
+     "outer_fold": 4
+    }
+   ],
+   "estimate": -2.0,
+   "leave_one_block_out": {
+    "0": -2.0,
+    "1": -1.0,
+    "2": -2.0,
+    "3": -1.0,
+    "4": -2.0
+   },
+   "leave_one_positive_out": {
+    "events_that_end_the_sign": [],
+    "largest_absolute_shift": 1.0,
+    "max": -1.0,
+    "min": -3.0,
+    "removals_that_end_the_sign": 0
+   },
+   "metric": "high_risk_found",
+   "minimum_removals": {
+    "candidate_set": "positives",
+    "candidates": 66,
+    "estimate": -2.0,
+    "exhaustive_up_to": 2,
+    "removals": 2,
+    "removed_events": [
+     4284,
+     8583
+    ],
+    "removed_positives": 2,
+    "status": "exact_minimum"
+   },
+   "population": "development",
+   "positives": 66,
+   "positives_driving": 4
+  },
+  "dev_order_vs_unordered": {
+   "challenger": "ordered_history",
+   "changed": {
+    "false_positive_added": 51,
+    "false_positive_removed": 39,
+    "positives_with_changed_error": 18,
+    "true_positive_gained": 5,
+    "true_positive_lost": 0
+   },
+   "comparator": "unordered_history",
+   "driving_events": [
+    {
+     "challenger_forecast": -6.0,
+     "comparator_forecast": -6.001,
+     "event_id": 2548,
+     "final_risk": -5.95939766,
+     "latest_risk": -6.039576793,
+     "outer_fold": 0
+    },
+    {
+     "challenger_forecast": -5.13341496,
+     "comparator_forecast": -5.04885684,
+     "event_id": 7888,
+     "final_risk": -5.26744542,
+     "latest_risk": -5.04885684,
+     "outer_fold": 3
+    },
+    {
+     "challenger_forecast": -5.538732518,
+     "comparator_forecast": -5.859491957,
+     "event_id": 8449,
+     "final_risk": -5.6181632,
+     "latest_risk": -5.859491957,
+     "outer_fold": 3
+    },
+    {
+     "challenger_forecast": -4.81920906,
+     "comparator_forecast": -4.42044504,
+     "event_id": 8550,
+     "final_risk": -4.407601154,
+     "latest_risk": -4.42044504,
+     "outer_fold": 3
+    },
+    {
+     "challenger_forecast": -5.22304588,
+     "comparator_forecast": -6.001,
+     "event_id": 8583,
+     "final_risk": -5.077637903,
+     "latest_risk": -5.22811868,
+     "outer_fold": 3
+    },
+    {
+     "challenger_forecast": -4.399256503,
+     "comparator_forecast": -6.001,
+     "event_id": 8664,
+     "final_risk": -4.452348342,
+     "latest_risk": -3.580539927,
+     "outer_fold": 3
+    },
+    {
+     "challenger_forecast": -4.900416835,
+     "comparator_forecast": -4.58286059,
+     "event_id": 8758,
+     "final_risk": -4.557677044,
+     "latest_risk": -4.58286059,
+     "outer_fold": 3
+    },
+    {
+     "challenger_forecast": -4.395081253,
+     "comparator_forecast": -3.572189427,
+     "event_id": 8767,
+     "final_risk": -2.68803434,
+     "latest_risk": -3.572189427,
+     "outer_fold": 3
+    },
+    {
+     "challenger_forecast": -5.60898654,
+     "comparator_forecast": -6.0,
+     "event_id": 8776,
+     "final_risk": -5.982966661,
+     "latest_risk": -6.017774008,
+     "outer_fold": 3
+    },
+    {
+     "challenger_forecast": -4.620261926,
+     "comparator_forecast": -4.022550773,
+     "event_id": 8851,
+     "final_risk": -5.600153287,
+     "latest_risk": -4.022550773,
+     "outer_fold": 3
+    },
+    {
+     "challenger_forecast": -5.142040522,
+     "comparator_forecast": -5.066107964,
+     "event_id": 8887,
+     "final_risk": -5.767512134,
+     "latest_risk": -5.066107964,
+     "outer_fold": 3
+    },
+    {
+     "challenger_forecast": -4.904358214,
+     "comparator_forecast": -6.001,
+     "event_id": 8972,
+     "final_risk": -5.639595945,
+     "latest_risk": -4.590743348,
+     "outer_fold": 3
+    },
+    {
+     "challenger_forecast": -4.83726295,
+     "comparator_forecast": -4.45655282,
+     "event_id": 9051,
+     "final_risk": -3.753994096,
+     "latest_risk": -4.45655282,
+     "outer_fold": 3
+    },
+    {
+     "challenger_forecast": -4.547714778,
+     "comparator_forecast": -3.877456476,
+     "event_id": 9383,
+     "final_risk": -3.501965276,
+     "latest_risk": -3.877456476,
+     "outer_fold": 3
+    },
+    {
+     "challenger_forecast": -4.908458677,
+     "comparator_forecast": -4.598944274,
+     "event_id": 9411,
+     "final_risk": -4.713094647,
+     "latest_risk": -4.598944274,
+     "outer_fold": 3
+    },
+    {
+     "challenger_forecast": -5.60898654,
+     "comparator_forecast": -6.001,
+     "event_id": 9657,
+     "final_risk": -5.48399377,
+     "latest_risk": -6.350081281,
+     "outer_fold": 3
+    },
+    {
+     "challenger_forecast": -4.863095652,
+     "comparator_forecast": -4.508218224,
+     "event_id": 10184,
+     "final_risk": -4.503623946,
+     "latest_risk": -4.508218224,
+     "outer_fold": 3
+    },
+    {
+     "challenger_forecast": -4.786619576,
+     "comparator_forecast": -4.355266073,
+     "event_id": 10510,
+     "final_risk": -4.387110231,
+     "latest_risk": -4.355266073,
+     "outer_fold": 3
+    }
+   ],
+   "estimate": -0.08571566823,
+   "leave_one_block_out": {
+    "0": -0.08141995733,
+    "1": -0.0813334167,
+    "2": -0.1000164686,
+    "3": -0.06077120558,
+    "4": -0.1002575336
+   },
+   "leave_one_positive_out": {
+    "events_that_end_the_sign": [
+     8664
+    ],
+    "largest_absolute_shift": 0.1128960954,
+    "max": 0.02718042714,
+    "min": -0.168001488,
+    "removals_that_end_the_sign": 1
+   },
+   "metric": "esa_loss",
+   "minimum_removals": {
+    "candidate_set": "positives and events with a changed call",
+    "candidates": 156,
+    "estimate": -0.08571566823,
+    "exhaustive_up_to": 1,
+    "removals": 1,
+    "removed_events": [
+     8664
+    ],
+    "removed_positives": 1,
+    "status": "exact_minimum"
+   },
+   "population": "development",
+   "positives": 66,
+   "positives_driving": 18
+  },
+  "dev_ordered_shuffled_s11": {
+   "challenger": "ordered_history",
+   "changed": {
+    "false_positive_added": 39,
+    "false_positive_removed": 38,
+    "positives_with_changed_error": 7,
+    "true_positive_gained": 6,
+    "true_positive_lost": 1
+   },
+   "comparator": "ordered_shuffled_s11",
+   "driving_events": [
+    {
+     "challenger_forecast": -5.419075024,
+     "comparator_forecast": -6.001,
+     "event_id": 197,
+     "final_risk": -5.423773863,
+     "latest_risk": -5.419075024,
+     "outer_fold": 0
+    },
+    {
+     "challenger_forecast": -5.545460015,
+     "comparator_forecast": -6.001,
+     "event_id": 559,
+     "final_risk": -5.232028279,
+     "latest_risk": -5.545460015,
+     "outer_fold": 0
+    },
+    {
+     "challenger_forecast": -6.001,
+     "comparator_forecast": -6.0,
+     "event_id": 3590,
+     "final_risk": -5.991399828,
+     "latest_risk": -6.220475657,
+     "outer_fold": 1
+    },
+    {
+     "challenger_forecast": -5.916855857,
+     "comparator_forecast": -6.001,
+     "event_id": 4720,
+     "final_risk": -5.830031826,
+     "latest_risk": -5.916855857,
+     "outer_fold": 1
+    },
+    {
+     "challenger_forecast": -4.795337488,
+     "comparator_forecast": -6.001,
+     "event_id": 5462,
+     "final_risk": -4.319211388,
+     "latest_risk": -4.795337488,
+     "outer_fold": 2
+    },
+    {
+     "challenger_forecast": -5.22304588,
+     "comparator_forecast": -6.001,
+     "event_id": 8583,
+     "final_risk": -5.077637903,
+     "latest_risk": -5.22811868,
+     "outer_fold": 3
+    },
+    {
+     "challenger_forecast": -5.60898654,
+     "comparator_forecast": -6.001,
+     "event_id": 9657,
+     "final_risk": -5.48399377,
+     "latest_risk": -6.350081281,
+     "outer_fold": 3
+    }
+   ],
+   "estimate": -0.2771899581,
+   "leave_one_block_out": {
+    "0": -0.3003413862,
+    "1": -0.2727510566,
+    "2": -0.1871336989,
+    "3": -0.2914250971,
+    "4": -0.3260669569
+   },
+   "leave_one_positive_out": {
+    "events_that_end_the_sign": [],
+    "largest_absolute_shift": 0.1222645377,
+    "max": -0.1549254204,
+    "min": -0.305557915,
+    "removals_that_end_the_sign": 0
+   },
+   "metric": "esa_loss",
+   "minimum_removals": {
+    "candidate_set": "positives and events with a changed call",
+    "candidates": 143,
+    "estimate": -0.2771899581,
+    "exhaustive_up_to": 3,
+    "removals": 5,
+    "removed_events": [
+     197,
+     559,
+     5462,
+     8583,
+     9657
+    ],
+    "removed_positives": 5,
+    "status": "greedy_upper_bound"
+   },
+   "population": "development",
+   "positives": 66,
+   "positives_driving": 7
+  },
+  "dev_ordered_shuffled_s12": {
+   "challenger": "ordered_history",
+   "changed": {
+    "false_positive_added": 5,
+    "false_positive_removed": 82,
+    "positives_with_changed_error": 2,
+    "true_positive_gained": 0,
+    "true_positive_lost": 2
+   },
+   "comparator": "ordered_shuffled_s12",
+   "driving_events": [
+    {
+     "challenger_forecast": -6.001,
+     "comparator_forecast": -5.013676223,
+     "event_id": 225,
+     "final_risk": -5.432268037,
+     "latest_risk": -5.013676223,
+     "outer_fold": 0
+    },
+    {
+     "challenger_forecast": -6.001,
+     "comparator_forecast": -6.0,
+     "event_id": 2563,
+     "final_risk": -4.187956102,
+     "latest_risk": -6.322940823,
+     "outer_fold": 0
+    }
+   ],
+   "estimate": -0.07508342264,
+   "leave_one_block_out": {
+    "0": -0.08724396479,
+    "1": -0.06731706892,
+    "2": -0.07180427752,
+    "3": -0.05359796159,
+    "4": -0.09261288058
+   },
+   "leave_one_positive_out": {
+    "events_that_end_the_sign": [],
+    "largest_absolute_shift": 0.02460476288,
+    "max": -0.06721219591,
+    "min": -0.09968818552,
+    "removals_that_end_the_sign": 0
+   },
+   "metric": "esa_loss",
+   "minimum_removals": {
+    "candidate_set": "positives and events with a changed call",
+    "candidates": 153,
+    "estimate": -0.07508342264,
+    "exhaustive_up_to": 3,
+    "removals": 28,
+    "removed_events": [
+     1414,
+     1545,
+     2115,
+     2563,
+     2958,
+     3615,
+     4284,
+     5253,
+     5462,
+     5863,
+     6552,
+     6980,
+     7629,
+     8550,
+     8661,
+     8767,
+     8776,
+     8851,
+     8887,
+     8972,
+     9051,
+     9383,
+     9851,
+     10510,
+     11180,
+     11597,
+     11795,
+     11851
+    ],
+    "removed_positives": 28,
+    "status": "greedy_upper_bound"
+   },
+   "population": "development",
+   "positives": 66,
+   "positives_driving": 2
+  },
+  "dev_ordered_shuffled_s13": {
+   "challenger": "ordered_history",
+   "changed": {
+    "false_positive_added": 9,
+    "false_positive_removed": 87,
+    "positives_with_changed_error": 5,
+    "true_positive_gained": 2,
+    "true_positive_lost": 3
+   },
+   "comparator": "ordered_shuffled_s13",
+   "driving_events": [
+    {
+     "challenger_forecast": -6.001,
+     "comparator_forecast": -5.013676223,
+     "event_id": 225,
+     "final_risk": -5.432268037,
+     "latest_risk": -5.013676223,
+     "outer_fold": 0
+    },
+    {
+     "challenger_forecast": -6.001,
+     "comparator_forecast": -6.0,
+     "event_id": 2563,
+     "final_risk": -4.187956102,
+     "latest_risk": -6.322940823,
+     "outer_fold": 0
+    },
+    {
+     "challenger_forecast": -6.001,
+     "comparator_forecast": -6.0,
+     "event_id": 3590,
+     "final_risk": -5.991399828,
+     "latest_risk": -6.220475657,
+     "outer_fold": 1
+    },
+    {
+     "challenger_forecast": -4.795337488,
+     "comparator_forecast": -6.001,
+     "event_id": 5462,
+     "final_risk": -4.319211388,
+     "latest_risk": -4.795337488,
+     "outer_fold": 2
+    },
+    {
+     "challenger_forecast": -5.60898654,
+     "comparator_forecast": -6.001,
+     "event_id": 9657,
+     "final_risk": -5.48399377,
+     "latest_risk": -6.350081281,
+     "outer_fold": 3
+    }
+   ],
+   "estimate": -0.2112290159,
+   "leave_one_block_out": {
+    "0": -0.2605067147,
+    "1": -0.2363602414,
+    "2": -0.08755687699,
+    "3": -0.2089387466,
+    "4": -0.2466017515
+   },
+   "leave_one_positive_out": {
+    "events_that_end_the_sign": [],
+    "largest_absolute_shift": 0.1227520197,
+    "max": -0.08847699628,
+    "min": -0.2400476404,
+    "removals_that_end_the_sign": 0
+   },
+   "metric": "esa_loss",
+   "minimum_removals": {
+    "candidate_set": "positives and events with a changed call",
+    "candidates": 162,
+    "estimate": -0.2112290159,
+    "exhaustive_up_to": 3,
+    "removals": 27,
+    "removed_events": [
+     1414,
+     1545,
+     2115,
+     2563,
+     2958,
+     4284,
+     5253,
+     5462,
+     5863,
+     6552,
+     6980,
+     7629,
+     8550,
+     8661,
+     8767,
+     8851,
+     8887,
+     8972,
+     9051,
+     9383,
+     9657,
+     9851,
+     10510,
+     11180,
+     11597,
+     11795,
+     11851
+    ],
+    "removed_positives": 27,
+    "status": "greedy_upper_bound"
+   },
+   "population": "development",
+   "positives": 66,
+   "positives_driving": 5
+  },
+  "dev_promotion": {
+   "challenger": "threshold_promotion",
+   "changed": {
+    "false_positive_added": 8,
+    "false_positive_removed": 0,
+    "positives_with_changed_error": 3,
+    "true_positive_gained": 3,
+    "true_positive_lost": 0
+   },
+   "comparator": "persistence",
+   "driving_events": [
+    {
+     "challenger_forecast": -6.0,
+     "comparator_forecast": -6.001,
+     "event_id": 2548,
+     "final_risk": -5.95939766,
+     "latest_risk": -6.039576793,
+     "outer_fold": 0
+    },
+    {
+     "challenger_forecast": -6.0,
+     "comparator_forecast": -6.001,
+     "event_id": 4104,
+     "final_risk": -5.886056648,
+     "latest_risk": -6.024798038,
+     "outer_fold": 1
+    },
+    {
+     "challenger_forecast": -6.0,
+     "comparator_forecast": -6.001,
+     "event_id": 8776,
+     "final_risk": -5.982966661,
+     "latest_risk": -6.017774008,
+     "outer_fold": 3
+    }
+   ],
+   "estimate": -0.03370802338,
+   "leave_one_block_out": {
+    "0": -0.0249695221,
+    "1": -0.01872078709,
+    "2": -0.05764517993,
+    "3": -0.0312124504,
+    "4": -0.04302341598
+   },
+   "leave_one_positive_out": {
+    "events_that_end_the_sign": [],
+    "largest_absolute_shift": 0.01432295956,
+    "max": -0.01938506382,
+    "min": -0.03556495618,
+    "removals_that_end_the_sign": 0
+   },
+   "metric": "esa_loss",
+   "minimum_removals": {
+    "candidate_set": "positives and events with a changed call",
+    "candidates": 74,
+    "estimate": -0.03370802338,
+    "exhaustive_up_to": 3,
+    "removals": 3,
+    "removed_events": [
+     2548,
+     4104,
+     8776
+    ],
+    "removed_positives": 3,
+    "status": "exact_minimum"
+   },
+   "population": "development",
+   "positives": 66,
+   "positives_driving": 3
+  },
+  "official_cascade": {
+   "challenger": "tuned_cascade",
+   "changed": {
+    "false_positive_added": 3,
+    "false_positive_removed": 0,
+    "positives_with_changed_error": 3,
+    "true_positive_gained": 3,
+    "true_positive_lost": 0
+   },
+   "comparator": "persistence",
+   "driving_events": [
+    {
+     "challenger_forecast": -6.0,
+     "comparator_forecast": -6.001,
+     "event_id": 108,
+     "final_risk": -5.271646218,
+     "latest_risk": -6.037157319,
+     "outer_fold": -1
+    },
+    {
+     "challenger_forecast": -6.0,
+     "comparator_forecast": -6.001,
+     "event_id": 193,
+     "final_risk": -5.904830649,
+     "latest_risk": -6.032920266,
+     "outer_fold": -1
+    },
+    {
+     "challenger_forecast": -6.0,
+     "comparator_forecast": -6.001,
+     "event_id": 873,
+     "final_risk": -5.894830572,
+     "latest_risk": -6.011619435,
+     "outer_fold": -1
+    }
+   ],
+   "estimate": -0.01244374218,
+   "leave_one_block_out": {
+    "-1": "nan"
+   },
+   "leave_one_positive_out": {
+    "events_that_end_the_sign": [],
+    "largest_absolute_shift": 0.005024066366,
+    "max": -0.007419675819,
+    "min": -0.01267522141,
+    "removals_that_end_the_sign": 0
+   },
+   "metric": "esa_loss",
+   "minimum_removals": {
+    "candidate_set": "positives and events with a changed call",
+    "candidates": 153,
+    "estimate": -0.01244374218,
+    "exhaustive_up_to": 3,
+    "removals": 3,
+    "removed_events": [
+     108,
+     193,
+     873
+    ],
+    "removed_positives": 3,
+    "status": "exact_minimum"
+   },
+   "population": "official",
+   "positives": 150,
+   "positives_driving": 3
+  },
+  "official_history_loss": {
+   "challenger": "ordered_history",
+   "changed": {
+    "false_positive_added": 12,
+    "false_positive_removed": 3,
+    "positives_with_changed_error": 11,
+    "true_positive_gained": 7,
+    "true_positive_lost": 4
+   },
+   "comparator": "tuned_cascade",
+   "driving_events": [
+    {
+     "challenger_forecast": -6.0,
+     "comparator_forecast": -6.001,
+     "event_id": 8,
+     "final_risk": -5.776244546,
+     "latest_risk": -6.375717904,
+     "outer_fold": -1
+    },
+    {
+     "challenger_forecast": -6.001,
+     "comparator_forecast": -6.0,
+     "event_id": 108,
+     "final_risk": -5.271646218,
+     "latest_risk": -6.037157319,
+     "outer_fold": -1
+    },
+    {
+     "challenger_forecast": -6.001,
+     "comparator_forecast": -6.0,
+     "event_id": 193,
+     "final_risk": -5.904830649,
+     "latest_risk": -6.032920266,
+     "outer_fold": -1
+    },
+    {
+     "challenger_forecast": -6.001,
+     "comparator_forecast": -5.809388202,
+     "event_id": 316,
+     "final_risk": -5.831502516,
+     "latest_risk": -5.809388202,
+     "outer_fold": -1
+    },
+    {
+     "challenger_forecast": -6.001,
+     "comparator_forecast": -4.844967771,
+     "event_id": 418,
+     "final_risk": -5.053302163,
+     "latest_risk": -4.844967771,
+     "outer_fold": -1
+    },
+    {
+     "challenger_forecast": -6.0,
+     "comparator_forecast": -6.001,
+     "event_id": 679,
+     "final_risk": -4.475214551,
+     "latest_risk": -7.05843888,
+     "outer_fold": -1
+    },
+    {
+     "challenger_forecast": -6.0,
+     "comparator_forecast": -6.001,
+     "event_id": 735,
+     "final_risk": -5.854803594,
+     "latest_risk": -6.052370253,
+     "outer_fold": -1
+    },
+    {
+     "challenger_forecast": -6.0,
+     "comparator_forecast": -6.001,
+     "event_id": 1051,
+     "final_risk": -5.280088936,
+     "latest_risk": -6.230401152,
+     "outer_fold": -1
+    },
+    {
+     "challenger_forecast": -6.0,
+     "comparator_forecast": -6.001,
+     "event_id": 1197,
+     "final_risk": -5.197157887,
+     "latest_risk": -6.236871623,
+     "outer_fold": -1
+    },
+    {
+     "challenger_forecast": -6.0,
+     "comparator_forecast": -6.001,
+     "event_id": 1573,
+     "final_risk": -4.855114582,
+     "latest_risk": -6.167938385,
+     "outer_fold": -1
+    },
+    {
+     "challenger_forecast": -6.0,
+     "comparator_forecast": -6.001,
+     "event_id": 1615,
+     "final_risk": -5.484656107,
+     "latest_risk": -6.360912129,
+     "outer_fold": -1
+    }
+   ],
+   "estimate": 0.0009458002041,
+   "leave_one_block_out": {
+    "-1": "nan"
+   },
+   "leave_one_positive_out": {
+    "events_that_end_the_sign": [
+     108,
+     193,
+     316,
+     418
+    ],
+    "largest_absolute_shift": 0.01240012464,
+    "max": 0.005911223833,
+    "min": -0.01145432444,
+    "removals_that_end_the_sign": 4
+   },
+   "metric": "esa_loss",
+   "minimum_removals": {
+    "candidate_set": "positives and events with a changed call",
+    "candidates": 165,
+    "estimate": 0.0009458002041,
+    "exhaustive_up_to": 1,
+    "removals": 1,
+    "removed_events": [
+     108
+    ],
+    "removed_positives": 1,
+    "status": "exact_minimum"
+   },
+   "population": "official",
+   "positives": 150,
+   "positives_driving": 11
+  },
+  "official_history_ranking": {
+   "challenger": "history_ranking",
+   "changed": {
+    "positives_favouring_challenger": 38,
+    "positives_favouring_comparator": 24,
+    "review_set_events_that_differ_expected": 46.0
+   },
+   "comparator": "persistence",
+   "driving_events": [
+    {
+     "challenger_forecast": -5.162348442,
+     "comparator_forecast": -5.162348442,
+     "event_id": 70,
+     "final_risk": -5.170953663,
+     "latest_risk": -5.162348442,
+     "outer_fold": -1
+    },
+    {
+     "challenger_forecast": -5.647046088,
+     "comparator_forecast": -5.647046088,
+     "event_id": 75,
+     "final_risk": -5.715118285,
+     "latest_risk": -5.647046088,
+     "outer_fold": -1
+    },
+    {
+     "challenger_forecast": -5.726304412,
+     "comparator_forecast": -5.726304412,
+     "event_id": 98,
+     "final_risk": -5.726304412,
+     "latest_risk": -5.726304412,
+     "outer_fold": -1
+    },
+    {
+     "challenger_forecast": -4.553773598,
+     "comparator_forecast": -4.553773598,
+     "event_id": 155,
+     "final_risk": -4.71489297,
+     "latest_risk": -4.553773598,
+     "outer_fold": -1
+    },
+    {
+     "challenger_forecast": -5.715343717,
+     "comparator_forecast": -5.715343717,
+     "event_id": 180,
+     "final_risk": -5.731656086,
+     "latest_risk": -5.715343717,
+     "outer_fold": -1
+    },
+    {
+     "challenger_forecast": -5.807711387,
+     "comparator_forecast": -5.807711387,
+     "event_id": 214,
+     "final_risk": -5.808269607,
+     "latest_risk": -5.807711387,
+     "outer_fold": -1
+    },
+    {
+     "challenger_forecast": -5.450261269,
+     "comparator_forecast": -5.450261269,
+     "event_id": 234,
+     "final_risk": -5.336110701,
+     "latest_risk": -5.450261269,
+     "outer_fold": -1
+    },
+    {
+     "challenger_forecast": -5.651889932,
+     "comparator_forecast": -5.651889932,
+     "event_id": 261,
+     "final_risk": -5.640354207,
+     "latest_risk": -5.651889932,
+     "outer_fold": -1
+    },
+    {
+     "challenger_forecast": -5.09685573,
+     "comparator_forecast": -5.09685573,
+     "event_id": 276,
+     "final_risk": -5.067830754,
+     "latest_risk": -5.09685573,
+     "outer_fold": -1
+    },
+    {
+     "challenger_forecast": -6.001,
+     "comparator_forecast": -5.809388202,
+     "event_id": 316,
+     "final_risk": -5.831502516,
+     "latest_risk": -5.809388202,
+     "outer_fold": -1
+    },
+    {
+     "challenger_forecast": -5.729787145,
+     "comparator_forecast": -5.729787145,
+     "event_id": 384,
+     "final_risk": -5.737311656,
+     "latest_risk": -5.729787145,
+     "outer_fold": -1
+    },
+    {
+     "challenger_forecast": -4.999132278,
+     "comparator_forecast": -4.999132278,
+     "event_id": 386,
+     "final_risk": -4.107126593,
+     "latest_risk": -4.999132278,
+     "outer_fold": -1
+    },
+    {
+     "challenger_forecast": -6.001,
+     "comparator_forecast": -4.844967771,
+     "event_id": 418,
+     "final_risk": -5.053302163,
+     "latest_risk": -4.844967771,
+     "outer_fold": -1
+    },
+    {
+     "challenger_forecast": -5.546987609,
+     "comparator_forecast": -5.546987609,
+     "event_id": 419,
+     "final_risk": -5.572351629,
+     "latest_risk": -5.546987609,
+     "outer_fold": -1
+    },
+    {
+     "challenger_forecast": -5.223371447,
+     "comparator_forecast": -5.223371447,
+     "event_id": 466,
+     "final_risk": -5.227531597,
+     "latest_risk": -5.223371447,
+     "outer_fold": -1
+    },
+    {
+     "challenger_forecast": -5.50237935,
+     "comparator_forecast": -5.50237935,
+     "event_id": 582,
+     "final_risk": -5.424581209,
+     "latest_risk": -5.50237935,
+     "outer_fold": -1
+    },
+    {
+     "challenger_forecast": -5.292514988,
+     "comparator_forecast": -5.292514988,
+     "event_id": 585,
+     "final_risk": -5.726304412,
+     "latest_risk": -5.292514988,
+     "outer_fold": -1
+    },
+    {
+     "challenger_forecast": -5.581864502,
+     "comparator_forecast": -5.581864502,
+     "event_id": 621,
+     "final_risk": -5.60119227,
+     "latest_risk": -5.581864502,
+     "outer_fold": -1
+    },
+    {
+     "challenger_forecast": -5.605548319,
+     "comparator_forecast": -5.605548319,
+     "event_id": 676,
+     "final_risk": -5.615467385,
+     "latest_risk": -5.605548319,
+     "outer_fold": -1
+    },
+    {
+     "challenger_forecast": -5.256020135,
+     "comparator_forecast": -5.256020135,
+     "event_id": 729,
+     "final_risk": -5.365724305,
+     "latest_risk": -5.256020135,
+     "outer_fold": -1
+    },
+    {
+     "challenger_forecast": -6.0,
+     "comparator_forecast": -6.001,
+     "event_id": 735,
+     "final_risk": -5.854803594,
+     "latest_risk": -6.052370253,
+     "outer_fold": -1
+    },
+    {
+     "challenger_forecast": -5.869666232,
+     "comparator_forecast": -5.869666232,
+     "event_id": 738,
+     "final_risk": -5.886056648,
+     "latest_risk": -5.869666232,
+     "outer_fold": -1
+    },
+    {
+     "challenger_forecast": -5.466609292,
+     "comparator_forecast": -5.466609292,
+     "event_id": 772,
+     "final_risk": -5.421017157,
+     "latest_risk": -5.466609292,
+     "outer_fold": -1
+    },
+    {
+     "challenger_forecast": -4.080242219,
+     "comparator_forecast": -4.080242219,
+     "event_id": 801,
+     "final_risk": -3.958212681,
+     "latest_risk": -4.080242219,
+     "outer_fold": -1
+    },
+    {
+     "challenger_forecast": -4.170246081,
+     "comparator_forecast": -4.170246081,
+     "event_id": 802,
+     "final_risk": -4.395665927,
+     "latest_risk": -4.170246081,
+     "outer_fold": -1
+    },
+    {
+     "challenger_forecast": -6.0,
+     "comparator_forecast": -6.001,
+     "event_id": 873,
+     "final_risk": -5.894830572,
+     "latest_risk": -6.011619435,
+     "outer_fold": -1
+    },
+    {
+     "challenger_forecast": -2.892111975,
+     "comparator_forecast": -2.892111975,
+     "event_id": 891,
+     "final_risk": -2.635261445,
+     "latest_risk": -2.892111975,
+     "outer_fold": -1
+    },
+    {
+     "challenger_forecast": -5.772627558,
+     "comparator_forecast": -5.772627558,
+     "event_id": 917,
+     "final_risk": -5.388595362,
+     "latest_risk": -5.772627558,
+     "outer_fold": -1
+    },
+    {
+     "challenger_forecast": -5.548520595,
+     "comparator_forecast": -5.548520595,
+     "event_id": 922,
+     "final_risk": -5.550830268,
+     "latest_risk": -5.548520595,
+     "outer_fold": -1
+    },
+    {
+     "challenger_forecast": -5.406049705,
+     "comparator_forecast": -5.406049705,
+     "event_id": 968,
+     "final_risk": -5.411392195,
+     "latest_risk": -5.406049705,
+     "outer_fold": -1
+    },
+    {
+     "challenger_forecast": -5.829444941,
+     "comparator_forecast": -5.829444941,
+     "event_id": 1001,
+     "final_risk": -5.772113295,
+     "latest_risk": -5.829444941,
+     "outer_fold": -1
+    },
+    {
+     "challenger_forecast": -5.844967771,
+     "comparator_forecast": -5.844967771,
+     "event_id": 1036,
+     "final_risk": -5.845576027,
+     "latest_risk": -5.844967771,
+     "outer_fold": -1
+    },
+    {
+     "challenger_forecast": -4.216310764,
+     "comparator_forecast": -4.216310764,
+     "event_id": 1085,
+     "final_risk": -5.52929557,
+     "latest_risk": -4.216310764,
+     "outer_fold": -1
+    },
+    {
+     "challenger_forecast": -5.849857838,
+     "comparator_forecast": -5.849857838,
+     "event_id": 1098,
+     "final_risk": -5.773400095,
+     "latest_risk": -5.849857838,
+     "outer_fold": -1
+    },
+    {
+     "challenger_forecast": -5.546834607,
+     "comparator_forecast": -5.546834607,
+     "event_id": 1174,
+     "final_risk": -5.530767257,
+     "latest_risk": -5.546834607,
+     "outer_fold": -1
+    },
+    {
+     "challenger_forecast": -6.0,
+     "comparator_forecast": -6.001,
+     "event_id": 1197,
+     "final_risk": -5.197157887,
+     "latest_risk": -6.236871623,
+     "outer_fold": -1
+    },
+    {
+     "challenger_forecast": -5.552997102,
+     "comparator_forecast": -5.552997102,
+     "event_id": 1280,
+     "final_risk": -5.627272059,
+     "latest_risk": -5.552997102,
+     "outer_fold": -1
+    },
+    {
+     "challenger_forecast": -4.445995679,
+     "comparator_forecast": -4.445995679,
+     "event_id": 1346,
+     "final_risk": -5.973058372,
+     "latest_risk": -4.445995679,
+     "outer_fold": -1
+    },
+    {
+     "challenger_forecast": -5.137093786,
+     "comparator_forecast": -5.137093786,
+     "event_id": 1348,
+     "final_risk": -5.146788665,
+     "latest_risk": -5.137093786,
+     "outer_fold": -1
+    },
+    {
+     "challenger_forecast": -5.121478204,
+     "comparator_forecast": -5.121478204,
+     "event_id": 1464,
+     "final_risk": -5.950781977,
+     "latest_risk": -5.121478204,
+     "outer_fold": -1
+    },
+    {
+     "challenger_forecast": -4.691435586,
+     "comparator_forecast": -4.691435586,
+     "event_id": 1480,
+     "final_risk": -4.076911485,
+     "latest_risk": -4.691435586,
+     "outer_fold": -1
+    },
+    {
+     "challenger_forecast": -5.830913643,
+     "comparator_forecast": -5.830913643,
+     "event_id": 1492,
+     "final_risk": -5.865504144,
+     "latest_risk": -5.830913643,
+     "outer_fold": -1
+    },
+    {
+     "challenger_forecast": -5.703993331,
+     "comparator_forecast": -5.703993331,
+     "event_id": 1499,
+     "final_risk": -5.694004117,
+     "latest_risk": -5.703993331,
+     "outer_fold": -1
+    },
+    {
+     "challenger_forecast": -5.877456476,
+     "comparator_forecast": -5.877456476,
+     "event_id": 1526,
+     "final_risk": -3.814457845,
+     "latest_risk": -5.877456476,
+     "outer_fold": -1
+    },
+    {
+     "challenger_forecast": -2.987584625,
+     "comparator_forecast": -2.987584625,
+     "event_id": 1568,
+     "final_risk": -2.128018646,
+     "latest_risk": -2.987584625,
+     "outer_fold": -1
+    },
+    {
+     "challenger_forecast": -5.297828049,
+     "comparator_forecast": -5.297828049,
+     "event_id": 1622,
+     "final_risk": -4.124186611,
+     "latest_risk": -5.297828049,
+     "outer_fold": -1
+    },
+    {
+     "challenger_forecast": -5.35971737,
+     "comparator_forecast": -5.35971737,
+     "event_id": 1658,
+     "final_risk": -5.37716452,
+     "latest_risk": -5.35971737,
+     "outer_fold": -1
+    },
+    {
+     "challenger_forecast": -3.904830649,
+     "comparator_forecast": -3.904830649,
+     "event_id": 1719,
+     "final_risk": -3.905528871,
+     "latest_risk": -3.904830649,
+     "outer_fold": -1
+    },
+    {
+     "challenger_forecast": -5.144299169,
+     "comparator_forecast": -5.144299169,
+     "event_id": 1783,
+     "final_risk": -5.148802824,
+     "latest_risk": -5.144299169,
+     "outer_fold": -1
+    },
+    {
+     "challenger_forecast": -3.383209514,
+     "comparator_forecast": -3.383209514,
+     "event_id": 1792,
+     "final_risk": -3.457299031,
+     "latest_risk": -3.383209514,
+     "outer_fold": -1
+    },
+    {
+     "challenger_forecast": -4.766242637,
+     "comparator_forecast": -4.766242637,
+     "event_id": 1813,
+     "final_risk": -5.040005162,
+     "latest_risk": -4.766242637,
+     "outer_fold": -1
+    },
+    {
+     "challenger_forecast": -5.511731385,
+     "comparator_forecast": -5.511731385,
+     "event_id": 1835,
+     "final_risk": -5.503901008,
+     "latest_risk": -5.511731385,
+     "outer_fold": -1
+    },
+    {
+     "challenger_forecast": -5.786216701,
+     "comparator_forecast": -5.786216701,
+     "event_id": 1843,
+     "final_risk": -5.803271277,
+     "latest_risk": -5.786216701,
+     "outer_fold": -1
+    },
+    {
+     "challenger_forecast": -5.579384229,
+     "comparator_forecast": -5.579384229,
+     "event_id": 1859,
+     "final_risk": -5.354086725,
+     "latest_risk": -5.579384229,
+     "outer_fold": -1
+    },
+    {
+     "challenger_forecast": -5.647238808,
+     "comparator_forecast": -5.647238808,
+     "event_id": 1892,
+     "final_risk": -5.430041182,
+     "latest_risk": -5.647238808,
+     "outer_fold": -1
+    },
+    {
+     "challenger_forecast": -5.778846678,
+     "comparator_forecast": -5.778846678,
+     "event_id": 1894,
+     "final_risk": -5.775208044,
+     "latest_risk": -5.778846678,
+     "outer_fold": -1
+    },
+    {
+     "challenger_forecast": -5.879097182,
+     "comparator_forecast": -5.879097182,
+     "event_id": 1895,
+     "final_risk": -5.871923987,
+     "latest_risk": -5.879097182,
+     "outer_fold": -1
+    },
+    {
+     "challenger_forecast": -3.212043877,
+     "comparator_forecast": -3.212043877,
+     "event_id": 1984,
+     "final_risk": -5.108964585,
+     "latest_risk": -3.212043877,
+     "outer_fold": -1
+    },
+    {
+     "challenger_forecast": -5.601018933,
+     "comparator_forecast": -5.601018933,
+     "event_id": 2021,
+     "final_risk": -5.667965723,
+     "latest_risk": -5.601018933,
+     "outer_fold": -1
+    },
+    {
+     "challenger_forecast": -5.921180817,
+     "comparator_forecast": -5.921180817,
+     "event_id": 2048,
+     "final_risk": -5.852632892,
+     "latest_risk": -5.921180817,
+     "outer_fold": -1
+    },
+    {
+     "challenger_forecast": -5.891096872,
+     "comparator_forecast": -5.891096872,
+     "event_id": 2093,
+     "final_risk": -5.890759031,
+     "latest_risk": -5.891096872,
+     "outer_fold": -1
+    },
+    {
+     "challenger_forecast": -4.603626272,
+     "comparator_forecast": -4.603626272,
+     "event_id": 2156,
+     "final_risk": -4.464452721,
+     "latest_risk": -4.603626272,
+     "outer_fold": -1
+    }
+   ],
+   "estimate": 14.0,
+   "leave_one_block_out": {
+    "-1": 0.0
+   },
+   "leave_one_positive_out": {
+    "events_that_end_the_sign": [],
+    "largest_absolute_shift": 1.0,
+    "max": 15.0,
+    "min": 14.0,
+    "removals_that_end_the_sign": 0
+   },
+   "metric": "high_risk_found",
+   "minimum_removals": {
+    "candidate_set": "positives",
+    "candidates": 150,
+    "estimate": 14.0,
+    "exhaustive_up_to": 2,
+    "removals": 50,
+    "removed_events": [
+     8,
+     21,
+     42,
+     70,
+     75,
+     77,
+     93,
+     98,
+     108,
+     117,
+     146,
+     180,
+     193,
+     214,
+     234,
+     253,
+     261,
+     280,
+     316,
+     384,
+     401,
+     406,
+     419,
+     421,
+     463,
+     582,
+     587,
+     621,
+     641,
+     676,
+     679,
+     689,
+     709,
+     735,
+     738,
+     772,
+     873,
+     917,
+     922,
+     936,
+     968,
+     1001,
+     1036,
+     1047,
+     1051,
+     1098,
+     1174,
+     1184,
+     1197,
+     1280
+    ],
+    "removed_positives": 50,
+    "status": "greedy_upper_bound"
+   },
+   "population": "official",
+   "positives": 150,
+   "positives_driving": 62
+  },
+  "official_snapshot_ranking": {
+   "challenger": "snapshot_model",
+   "changed": {
+    "positives_favouring_challenger": 19,
+    "positives_favouring_comparator": 9,
+    "review_set_events_that_differ_expected": 25.0
+   },
+   "comparator": "persistence",
+   "driving_events": [
+    {
+     "challenger_forecast": -5.162348442,
+     "comparator_forecast": -5.162348442,
+     "event_id": 70,
+     "final_risk": -5.170953663,
+     "latest_risk": -5.162348442,
+     "outer_fold": -1
+    },
+    {
+     "challenger_forecast": -5.647046088,
+     "comparator_forecast": -5.647046088,
+     "event_id": 75,
+     "final_risk": -5.715118285,
+     "latest_risk": -5.647046088,
+     "outer_fold": -1
+    },
+    {
+     "challenger_forecast": -5.715343717,
+     "comparator_forecast": -5.715343717,
+     "event_id": 180,
+     "final_risk": -5.731656086,
+     "latest_risk": -5.715343717,
+     "outer_fold": -1
+    },
+    {
+     "challenger_forecast": -5.807711387,
+     "comparator_forecast": -5.807711387,
+     "event_id": 214,
+     "final_risk": -5.808269607,
+     "latest_risk": -5.807711387,
+     "outer_fold": -1
+    },
+    {
+     "challenger_forecast": -5.651889932,
+     "comparator_forecast": -5.651889932,
+     "event_id": 261,
+     "final_risk": -5.640354207,
+     "latest_risk": -5.651889932,
+     "outer_fold": -1
+    },
+    {
+     "challenger_forecast": -5.809388202,
+     "comparator_forecast": -5.809388202,
+     "event_id": 316,
+     "final_risk": -5.831502516,
+     "latest_risk": -5.809388202,
+     "outer_fold": -1
+    },
+    {
+     "challenger_forecast": -4.999132278,
+     "comparator_forecast": -4.999132278,
+     "event_id": 386,
+     "final_risk": -4.107126593,
+     "latest_risk": -4.999132278,
+     "outer_fold": -1
+    },
+    {
+     "challenger_forecast": -4.844967771,
+     "comparator_forecast": -4.844967771,
+     "event_id": 418,
+     "final_risk": -5.053302163,
+     "latest_risk": -4.844967771,
+     "outer_fold": -1
+    },
+    {
+     "challenger_forecast": -5.546987609,
+     "comparator_forecast": -5.546987609,
+     "event_id": 419,
+     "final_risk": -5.572351629,
+     "latest_risk": -5.546987609,
+     "outer_fold": -1
+    },
+    {
+     "challenger_forecast": -5.292514988,
+     "comparator_forecast": -5.292514988,
+     "event_id": 585,
+     "final_risk": -5.726304412,
+     "latest_risk": -5.292514988,
+     "outer_fold": -1
+    },
+    {
+     "challenger_forecast": -5.581864502,
+     "comparator_forecast": -5.581864502,
+     "event_id": 621,
+     "final_risk": -5.60119227,
+     "latest_risk": -5.581864502,
+     "outer_fold": -1
+    },
+    {
+     "challenger_forecast": -5.605548319,
+     "comparator_forecast": -5.605548319,
+     "event_id": 676,
+     "final_risk": -5.615467385,
+     "latest_risk": -5.605548319,
+     "outer_fold": -1
+    },
+    {
+     "challenger_forecast": -5.466609292,
+     "comparator_forecast": -5.466609292,
+     "event_id": 772,
+     "final_risk": -5.421017157,
+     "latest_risk": -5.466609292,
+     "outer_fold": -1
+    },
+    {
+     "challenger_forecast": -5.406049705,
+     "comparator_forecast": -5.406049705,
+     "event_id": 968,
+     "final_risk": -5.411392195,
+     "latest_risk": -5.406049705,
+     "outer_fold": -1
+    },
+    {
+     "challenger_forecast": -5.546834607,
+     "comparator_forecast": -5.546834607,
+     "event_id": 1174,
+     "final_risk": -5.530767257,
+     "latest_risk": -5.546834607,
+     "outer_fold": -1
+    },
+    {
+     "challenger_forecast": -5.552997102,
+     "comparator_forecast": -5.552997102,
+     "event_id": 1280,
+     "final_risk": -5.627272059,
+     "latest_risk": -5.552997102,
+     "outer_fold": -1
+    },
+    {
+     "challenger_forecast": -5.703993331,
+     "comparator_forecast": -5.703993331,
+     "event_id": 1499,
+     "final_risk": -5.694004117,
+     "latest_risk": -5.703993331,
+     "outer_fold": -1
+    },
+    {
+     "challenger_forecast": -5.877456476,
+     "comparator_forecast": -5.877456476,
+     "event_id": 1526,
+     "final_risk": -3.814457845,
+     "latest_risk": -5.877456476,
+     "outer_fold": -1
+    },
+    {
+     "challenger_forecast": -5.297828049,
+     "comparator_forecast": -5.297828049,
+     "event_id": 1622,
+     "final_risk": -4.124186611,
+     "latest_risk": -5.297828049,
+     "outer_fold": -1
+    },
+    {
+     "challenger_forecast": -5.314347816,
+     "comparator_forecast": -5.314347816,
+     "event_id": 1688,
+     "final_risk": -5.307770164,
+     "latest_risk": -5.314347816,
+     "outer_fold": -1
+    },
+    {
+     "challenger_forecast": -4.601712695,
+     "comparator_forecast": -4.601712695,
+     "event_id": 1752,
+     "final_risk": -5.050414849,
+     "latest_risk": -4.601712695,
+     "outer_fold": -1
+    },
+    {
+     "challenger_forecast": -5.144299169,
+     "comparator_forecast": -5.144299169,
+     "event_id": 1783,
+     "final_risk": -5.148802824,
+     "latest_risk": -5.144299169,
+     "outer_fold": -1
+    },
+    {
+     "challenger_forecast": -5.679645967,
+     "comparator_forecast": -5.679645967,
+     "event_id": 1791,
+     "final_risk": -5.743522794,
+     "latest_risk": -5.679645967,
+     "outer_fold": -1
+    },
+    {
+     "challenger_forecast": -5.786216701,
+     "comparator_forecast": -5.786216701,
+     "event_id": 1843,
+     "final_risk": -5.803271277,
+     "latest_risk": -5.786216701,
+     "outer_fold": -1
+    },
+    {
+     "challenger_forecast": -5.579384229,
+     "comparator_forecast": -5.579384229,
+     "event_id": 1859,
+     "final_risk": -5.354086725,
+     "latest_risk": -5.579384229,
+     "outer_fold": -1
+    },
+    {
+     "challenger_forecast": -5.647238808,
+     "comparator_forecast": -5.647238808,
+     "event_id": 1892,
+     "final_risk": -5.430041182,
+     "latest_risk": -5.647238808,
+     "outer_fold": -1
+    },
+    {
+     "challenger_forecast": -6.001,
+     "comparator_forecast": -3.212043877,
+     "event_id": 1984,
+     "final_risk": -5.108964585,
+     "latest_risk": -3.212043877,
+     "outer_fold": -1
+    },
+    {
+     "challenger_forecast": -5.891096872,
+     "comparator_forecast": -5.891096872,
+     "event_id": 2093,
+     "final_risk": -5.890759031,
+     "latest_risk": -5.891096872,
+     "outer_fold": -1
+    }
+   ],
+   "estimate": 10.0,
+   "leave_one_block_out": {
+    "-1": 0.0
+   },
+   "leave_one_positive_out": {
+    "events_that_end_the_sign": [],
+    "largest_absolute_shift": 1.0,
+    "max": 11.0,
+    "min": 9.0,
+    "removals_that_end_the_sign": 0
+   },
+   "metric": "high_risk_found",
+   "minimum_removals": {
+    "candidate_set": "positives",
+    "candidates": 150,
+    "estimate": 10.0,
+    "exhaustive_up_to": 2,
+    "removals": 62,
+    "removed_events": [
+     8,
+     21,
+     42,
+     70,
+     75,
+     77,
+     93,
+     98,
+     108,
+     117,
+     146,
+     180,
+     193,
+     214,
+     234,
+     253,
+     261,
+     280,
+     316,
+     384,
+     401,
+     406,
+     419,
+     421,
+     463,
+     582,
+     587,
+     621,
+     641,
+     676,
+     679,
+     689,
+     709,
+     735,
+     738,
+     772,
+     873,
+     917,
+     922,
+     936,
+     968,
+     1001,
+     1036,
+     1047,
+     1051,
+     1098,
+     1174,
+     1184,
+     1197,
+     1253,
+     1280,
+     1335,
+     1362,
+     1372,
+     1385,
+     1460,
+     1471,
+     1492,
+     1499,
+     1526,
+     1791,
+     1843
+    ],
+    "removed_positives": 62,
+    "status": "greedy_upper_bound"
+   },
+   "population": "official",
+   "positives": 150,
+   "positives_driving": 28
+  }
+ },
+ "max_exhaustive_removals": {
+  "esa_loss": 3,
+  "high_risk_found": 2
+ },
+ "schema": 1,
+ "status": "retrospective; diagnostic",
+ "unit": "event"
+}
