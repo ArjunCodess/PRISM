@@ -1,4 +1,5 @@
 import copy
+import json
 import re
 import shutil
 import sys
@@ -13,7 +14,15 @@ import render_r4 as r4  # noqa: E402
 
 REPORTS = r4.load_reports()
 DATA = r4.figure_data(REPORTS, r4.load_development())
-DOCUMENTS = ("main.tex", "supplement.tex", "workshop4.tex")
+DOCUMENTS = ("main.tex", "supplement.tex", "workshop4.tex", "conference.tex")
+# Versions that state the release hash count or compare with published scores.
+VERSIONS = ("main.tex", "workshop4.tex", "conference.tex")
+# Nothing that names the author or the repository may reach an anonymous version.
+IDENTIFYING = re.compile(
+    r"arjun|prakash|montessori|lucknow|kanpur|india\b|github|prism|fmts|docs/|scripts/"
+    r"|experiments/|users\b|commit [0-9a-f]{7}",
+    re.I,
+)
 
 
 def definitions(text):
@@ -106,3 +115,67 @@ def test_facts_reject_names_that_latex_cannot_define():
         facts.add("Alpha", "2", "source", "note")
     with pytest.raises(ValueError):
         facts.add("Alpha2", "2", "source", "note")
+
+
+def paper(name):
+    return (ROOT / "paper" / name).read_text(encoding="utf-8")
+
+
+@pytest.mark.parametrize("name", ["workshop4.tex", "conference.tex", "tmlr.tex"])
+def test_anonymous_sources_name_nobody(name):
+    assert IDENTIFYING.findall(paper(name)) == []
+
+
+def test_tmlr_build_only_switches_the_main_source_to_anonymous():
+    lines = [line for line in paper("tmlr.tex").splitlines() if not line.startswith("%")]
+    assert lines == [r"\def\AnonBuild{}", r"\input{main}"]
+
+
+def test_main_keeps_identifying_text_out_of_the_anonymous_branch():
+    # Resolve the source's \ifanon switches as the anonymous build does.
+    text = re.sub(r"(?<!\\)%[^\n]*", "", paper("main.tex").replace("\r\n", "\n"))
+    text = text.replace(r"\newif\ifanon", "").replace(r"\ifdefined\AnonBuild\anontrue\fi", "")
+    kept, stack = [], []
+    for token in re.split(r"(\\ifanon\b|\\else\b|\\fi\b)", text):
+        if token == r"\ifanon":
+            stack.append(True)
+        elif token == r"\else" and stack:
+            stack[-1] = not stack[-1]
+        elif token == r"\fi" and stack:
+            stack.pop()
+        elif all(stack):
+            kept.append(token)
+    assert not stack
+    # File names of generated inputs are not printed.
+    printed = re.sub(r"\\input\{[^}]*\}", "", "".join(kept))
+    assert IDENTIFYING.findall(printed) == []
+
+
+def test_side_by_side_scores_share_metric_and_events_with_the_published_baseline():
+    # Uriot et al. 2022: training events 0.330/0.411/0.804 on 8,293; test 0.513/0.739/0.694.
+    summaries = REPORTS["history"]["summaries"]
+    for split, published, events in (
+        ("development", (0.330, 0.411, 0.804), (8293, 66)),
+        ("official", (0.513, 0.739, 0.694), (2167, 150)),
+    ):
+        ours = summaries[split]["persistence"]
+        assert tuple(round(ours[key], 3) for key in ("mse_hr", "f2", "esa_loss")) == published
+        assert (ours["n"], ours["positives"]) == events
+    for name in VERSIONS:
+        assert r"\FourDevPersistLoss{} & \FourOffPersistLoss{}\\" in paper(name)
+
+
+def test_stated_release_hash_count_is_the_current_one():
+    def load(rel):
+        return json.loads((ROOT / rel).read_text(encoding="utf-8"))
+
+    build = load("paper/build_manifest.json")
+    count = (
+        len(load("experiments/release_manifest.json")["files"])
+        + len(load("ml/artifacts/fmts_review/artifact_hashes.json"))
+        + 3  # table_manifest.json records a report, a table and a figure
+        + len(build["artifacts"])
+        + len(build["figures"])
+    )
+    for name in VERSIONS:
+        assert rf"\newcommand{{\ReleaseHashes}}{{{count}}}" in paper(name), (name, count)

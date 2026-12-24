@@ -62,6 +62,10 @@ def repo(tmp_path: Path) -> Path:
     put(tmp_path, "paper/supplement.pdf", b"%PDF-1.5\r\nbinary\r\n")
     put(tmp_path, "paper/workshop4.tex", b"% workshop\r\n")
     put(tmp_path, "paper/workshop4.pdf", b"%PDF-1.5\r\nworkshop\r\n")
+    put(tmp_path, "paper/conference.tex", b"% conference\r\n")
+    put(tmp_path, "paper/conference.pdf", b"%PDF-1.5\r\nconference\r\n")
+    put(tmp_path, "paper/tmlr.tex", b"% tmlr\r\n")
+    put(tmp_path, "paper/tmlr.pdf", b"%PDF-1.5\r\ntmlr\r\n")
     put(tmp_path, "docs/figures/fmts-remedy-decomposition.png", b"\x89PNG\r\n\x1a\nbinary")
     table = {
         "source_sha256": sha(tmp_path, f"{OUT}/esa_seed42.json"),
@@ -85,6 +89,10 @@ def repo(tmp_path: Path) -> Path:
                 "supplement.pdf",
                 "workshop4.tex",
                 "workshop4.pdf",
+                "conference.tex",
+                "conference.pdf",
+                "tmlr.tex",
+                "tmlr.pdf",
                 "audit_results.tex",
             )
         },

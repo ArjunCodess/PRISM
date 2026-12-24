@@ -25,6 +25,9 @@ def repo(tmp_path):
         "paper/main.tex": "\\input{audit_results}\\includegraphics[a]{../docs/figures/f.png}",
         "paper/supplement.tex": "\\input{audit_results.tex}",
         "paper/workshop4.tex": "\\input{audit_results}\\bibliography{references}",
+        "paper/conference.tex": "\\usepackage{venue}\\bibliographystyle{plain}",
+        "paper/tmlr.tex": "\\def\\AnonBuild{}\\input{main}",
+        "paper/venue.sty": "% style",
         "paper/references.bib": "@misc{x}",
         "paper/audit_results.tex": "%",
         "paper/fmts_review_numbers.tex": "%",
@@ -51,6 +54,11 @@ def test_clean_build_is_recorded(repo):
     assert set(manifest["figures"]) == {"docs/figures/f.png"}
     assert manifest["artifacts"]["workshop4.pdf"]["pages"] == 12
     assert "references.bib" in manifest["artifacts"]
+    assert manifest["artifacts"]["conference.pdf"]["pages"] == 12
+    assert manifest["artifacts"]["tmlr.pdf"]["pages"] == 12
+    # Local style files are inputs; those of the TeX distribution are not.
+    assert "venue.sty" in manifest["artifacts"]
+    assert "plain.bst" not in manifest["artifacts"]
 
 
 @pytest.mark.parametrize(
@@ -109,3 +117,26 @@ def test_nested_tex_inputs_and_figures_are_recorded(repo):
     manifest = wb.build_manifest(repo)
     assert "nested.tex" in manifest["artifacts"]
     assert "docs/figures/r2.png" in manifest["figures"]
+
+
+def test_undistributed_style_is_never_recorded_or_needed(repo, capsys):
+    source = repo / "paper/conference.tex"
+    source.write_text("\\usepackage{IAAConference}", encoding="utf-8")
+    style = repo / "paper/IAAConference.sty"
+    style.write_text("% third party", encoding="utf-8")
+    for path in (source, style):
+        os.utime(path, (1000, 1000))
+    assert wb.main(["--root", str(repo)]) == 0
+    first = json.loads((repo / "paper/build_manifest.json").read_text())
+    assert "IAAConference.sty" not in first["artifacts"]
+
+    # Without the style, conference.pdf is not rebuilt and its entry is kept.
+    style.unlink()
+    (repo / "paper/conference.log").unlink()
+    assert wb.main(["--root", str(repo)]) == 0
+    assert json.loads((repo / "paper/build_manifest.json").read_text()) == first
+
+    # A changed source cannot be recorded without rebuilding.
+    source.write_text("\\usepackage{IAAConference} changed", encoding="utf-8")
+    assert wb.main(["--root", str(repo)]) == 1
+    assert "paper/IAAConference.sty" in capsys.readouterr().err

@@ -1,5 +1,5 @@
-# Rebuild the main manuscript and supplement using an existing TeX installation.
-# The revised manuscript embeds its bibliography; archived sources remain separate.
+# Rebuild every manuscript version with an existing TeX installation: the extended paper and
+# supplement, the workshop and conference versions, and the anonymised TMLR-format build.
 
 $ErrorActionPreference = "Stop"
 $paper = Join-Path (Split-Path $PSScriptRoot -Parent) "paper"
@@ -61,18 +61,24 @@ if (Test-Path (Join-Path $paper "supplement.tex")) {
     Write-Host "Wrote $(Join-Path $paper 'supplement.pdf')"
 }
 
-# Four-page workshop version: same bibliography, so pdflatex + bibtex + two passes.
-if (Test-Path (Join-Path $paper "workshop4.tex")) {
-    Write-Host "pdflatex workshop4"
-    & pdflatex -interaction=nonstopmode -halt-on-error workshop4.tex
-    if ($LASTEXITCODE -ne 0) { throw "workshop4 pdflatex failed" }
-    & bibtex workshop4
-    if ($LASTEXITCODE -ne 0) { throw "workshop4 bibtex failed. See paper/workshop4.blg." }
-    & pdflatex -interaction=nonstopmode -halt-on-error workshop4.tex
-    if ($LASTEXITCODE -ne 0) { throw "workshop4 pdflatex failed" }
-    & pdflatex -interaction=nonstopmode -halt-on-error workshop4.tex
-    if ($LASTEXITCODE -ne 0) { throw "workshop4 pdflatex failed" }
-    Write-Host "Wrote $(Join-Path $paper 'workshop4.pdf')"
+# Workshop, conference and TMLR versions: pdflatex + bibtex + two passes each.
+foreach ($name in "workshop4", "conference", "tmlr") {
+    if (-not (Test-Path (Join-Path $paper "$name.tex"))) { throw "paper/$name.tex is missing" }
+    if ($name -eq "conference" -and -not (Test-Path (Join-Path $paper "IAAConference.sty"))) {
+        Write-Host ("Skipping conference.tex: paper/IAAConference.sty is not in the repository " +
+            "(no stated licence). The README says where to get it. Keeping the tracked conference.pdf.")
+        continue
+    }
+    Write-Host "pdflatex $name"
+    & pdflatex -interaction=nonstopmode -halt-on-error "$name.tex"
+    if ($LASTEXITCODE -ne 0) { throw "$name pdflatex failed. See paper/$name.log." }
+    & bibtex $name
+    if ($LASTEXITCODE -ne 0) { throw "$name bibtex failed. See paper/$name.blg." }
+    foreach ($pass in 1, 2, 3) {
+        & pdflatex -interaction=nonstopmode -halt-on-error "$name.tex"
+        if ($LASTEXITCODE -ne 0) { throw "$name pdflatex failed. See paper/$name.log." }
+    }
+    Write-Host "Wrote $(Join-Path $paper "$name.pdf")"
 }
 
 # Record source, figure and PDF hashes. This step fails on layout or reference warnings.

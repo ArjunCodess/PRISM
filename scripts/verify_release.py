@@ -10,7 +10,8 @@ reports, their saved arrays and tables, and the documents that state their resul
 required evidence too, as are the round 4 reports, saved arrays and documents (their replay
 is ``scripts/r4_reproduce.py --check``), and the paper build manifest must record every TeX
 document
-(main, supplement and the four-page workshop version) with its inputs and BibTeX database.
+(the extended paper and its supplement, the workshop and conference versions, and the
+TMLR-format build) with its inputs, BibTeX database and local style files.
 
 Line endings: text files are hashed after normalising CRLF to LF, so a Git
 checkout with either ending gives the same digest. Manifests recorded on Windows
@@ -51,8 +52,18 @@ FIT_SENSITIVITY = "experiments/fit_sensitivity.json"
 FLOOR_AUDIT = "experiments/floor_audit.json"
 SCHEMA = 1
 TEXT_SUFFIXES = {".json", ".tex", ".bib", ".py", ".md", ".txt", ".yml", ".yaml", ".toml", ".tsv"}
-PAPER_SOURCES = ("paper/main.tex", "paper/supplement.tex", "paper/workshop4.tex")
+TEXT_SUFFIXES |= {".sty", ".bst"}
+PAPER_SOURCES = (
+    "paper/main.tex",
+    "paper/supplement.tex",
+    "paper/workshop4.tex",
+    "paper/conference.tex",
+    "paper/tmlr.tex",
+)
 PAPER_PDFS = tuple(source.removesuffix(".tex") + ".pdf" for source in PAPER_SOURCES)
+# Third-party style files with no stated licence, keyed by the document that needs them. They
+# are git-ignored and never recorded, so a checkout without them verifies.
+UNDISTRIBUTED_STYLES = {"conference": "paper/IAAConference.sty"}
 ANALYSIS_REPORTS = (
     "experiments/atom_shift.json",
     "experiments/review_budget.json",
@@ -297,10 +308,12 @@ def check_release_manifest(root: Path, errors: list[str], warnings: list[str]) -
     return len(files)
 
 
-def paper_inputs(root: Path) -> tuple[set[str], set[str]]:
+def paper_inputs(
+    root: Path, documents: tuple[str, ...] = PAPER_SOURCES
+) -> tuple[set[str], set[str]]:
     """Find TeX inputs transitively, using the paper directory as the TeX working directory."""
-    pending = list(PAPER_SOURCES)
-    visited = set(PAPER_SOURCES)
+    pending = list(documents)
+    visited = set(documents)
     inputs, figures = set(), set()
     while pending:
         source = pending.pop()
@@ -323,7 +336,13 @@ def paper_inputs(root: Path) -> tuple[set[str], set[str]]:
         for name in re.findall(r"\\includegraphics(?:\[[^\]]*\])?\{([^}]+)\}", text):
             path = (root / "paper" / name).resolve()
             figures.add(path.relative_to(root.resolve()).as_posix())
-    return inputs, figures
+        # Style files kept in paper/ (not those of the TeX distribution) shape the PDF too.
+        styles = ((r"\\usepackage(?:\[[^\]]*\])?", ".sty"), (r"\\bibliographystyle", ".bst"))
+        for command, suffix in styles:
+            for name in re.findall(command + r"\{([^}]+)\}", text):
+                if (root / "paper" / f"{name}{suffix}").is_file():
+                    inputs.add(f"paper/{name}{suffix}")
+    return inputs - set(UNDISTRIBUTED_STYLES.values()), figures
 
 
 def match(root: Path, rel: str, recorded, source: str, errors: list[str]) -> bool:
