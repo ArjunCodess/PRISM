@@ -67,5 +67,5 @@ H1 to H3, their comparators, metrics, populations, outer blocks, review budget, 
 - No run that resamples the training data.
 - The round 4 replay is not fully offline. The landmark check refits from the development archive, so an offline `r4_reproduce.py --check` lists it as not replayed; it needs `--allow-raw`.
 - The challenge winner's cascade was not reproduced. The threshold families are reconstructions.
-- Byte-identical replay of the round 4 reports was checked on one Windows machine. The round 4 workflows (`r4-research.yml`, `r4-refit.yml`) have no recorded hosted run.
+- Byte-identical replay of the round 4 reports was checked on one Windows machine. Hosted runs of `r4-research.yml` replay the history and utility reports within 1e-9, not byte for byte ([R4_REPRODUCTION.md](R4_REPRODUCTION.md)); `r4-refit.yml` has no recorded hosted run.
 - The cross-conformal figure of round 3 (138 of 150) is quoted from its report. Its arrays are not tracked, so round 4 did not recheck it.

@@ -1,6 +1,6 @@
 # Novelty statement and open limitations
 
-Written 22 December 2026, rewritten on 23 December 2026 after round 4. It describes `paper/main.tex` (9 pages with references), `paper/supplement.tex` (33 pages) and `paper/workshop4.tex` (4 pages in total). It answers `docs/RED_TEAM_R3.md` and applies `docs/BIBLIOGRAPHY_CHECK.md` and `docs/LITERATURE_R3.md`. Round 4 numbers are quoted from `experiments/r4/*.json` and the `docs/R4_*.md` records, with sources per value in `docs/R4_RESULTS.md`.
+Written 22 December 2026, rewritten on 23 December 2026 after round 4, and updated on 24 December 2026 for the submission versions. It describes `paper/main.tex` (11 pages with references), `paper/supplement.tex` (33 pages), `paper/workshop4.tex` (4 pages in total), `paper/conference.tex` (4 pages in total) and `paper/tmlr.tex` (17 pages with appendix). It answers `docs/RED_TEAM_R3.md` and applies `docs/BIBLIOGRAPHY_CHECK.md` and `docs/LITERATURE_R3.md`. Round 4 numbers are quoted from `experiments/r4/*.json` and the `docs/R4_*.md` records, with sources per value in `docs/R4_RESULTS.md`.
 
 ## One-sentence message
 
@@ -36,7 +36,7 @@ Boosted trees, logistic regression, two-part, mixture and hurdle models, Tobit, 
 | Point | Status now |
 |---|---|
 | No threshold cascade or sequence model was run (#1) | Cascade reconstructions and a fixed-kernel sequence model were run. Post-challenge methods from the literature are still not run. |
-| Unclear contribution; too long (#7) | One question, three experiments. The full version is 9 pages; earlier rounds moved to the supplement, and the prose-guard tests were adapted to match. |
+| Unclear contribution; too long (#7) | One question, three experiments. The full version is 11 pages; earlier rounds moved to the supplement, and the prose-guard tests were adapted to match. |
 | Intervals ignore refit variance (#5) | Partition variation is reported for H1 only. It is not estimated for H2 and H3. |
 | No multiplicity control, one archive (#10) | H1 to H3 form a Holm family. Other contrasts are unadjusted, and a second archive is still missing. |
 
@@ -46,8 +46,8 @@ Boosted trees, logistic regression, two-part, mixture and hurdle models, Tobit, 
 2. **Fitting variation.** No run resamples the training data, and the history models have no repeated-partition fits.
 3. **No post-challenge method** was run.
 4. **Producer not asked** whether −30 is a numerical floor.
-5. **Platforms.** The round 4 and native Linux workflows have no recorded hosted run.
-6. **Author-side blockers.** Author approval and independent verification are pending. The main manuscript is not anonymised. File names such as `docs/FMTS_REVIEW_RESPONSE_MATRIX.md` and `submissions/fmts_2026` reveal an earlier venue. The workshop version carries no AI-use statement; the author must add whatever the venue requires. The existing AI-use statements in the main text, supplement and README do not describe round 4.
+5. **Platforms.** Hosted runs replay the round 4 history and utility reports within 1e-9, not byte for byte. `r4-refit.yml` has no recorded hosted run. A native `refit.yml` run on 23 December 2026 ([run 51303430896](https://github.com/ArjunCodess/PRISM/actions/runs/51303430896)) differed on all 66 archives; its report is not tracked.
+6. **Author-side blockers.** Author approval and independent verification are pending. `paper/main.tex` keeps author details; `workshop4.tex`, `conference.tex` and `tmlr.tex` are anonymised, but the public repository carries the same title. The anonymised versions carry no AI-use statement; the author must add whatever each venue requires. TMLR does not accept expanded versions of the authors' conference papers, so an archival conference paper and a TMLR submission on this content conflict. The existing AI-use statements in the main text, supplement and README do not describe round 4.
 
 ## TODO-VERIFY: candidate citations not checked and not cited
 

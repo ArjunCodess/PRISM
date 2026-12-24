@@ -10,10 +10,10 @@
       "sha256": "fc07c4bbd7022191210b11cb5a6e71118b11f3954f02514cbe7f65730ffd9fdd"
     },
     "docs/LITERATURE_R3.md": {
-      "sha256": "dce3a550f461374901bd66a54c088f9f44635c8bce8c6b502891b9680e74508c"
+      "sha256": "41bcbcaa1c9f7f736ae1e8c532b7372c04b2fbe6b288047b21d2b43981d63335"
     },
     "docs/NOVELTY.md": {
-      "sha256": "8d94c1d6618de82870f11d31ee66c8efc86b6ef19f937884df7263715e175c6c"
+      "sha256": "539d1b9a8358f7f65057ca41624cbedbcefa5e9c6b5fae4e945c218f4e24a55a"
     },
     "docs/PLATFORM_DETERMINISM.md": {
       "sha256": "42545bdfc7993f03e7b41f516f80398b8172626f71ff75813416689159c5c91b"
@@ -22,7 +22,7 @@
       "sha256": "fabb7ddc44ab14125d0c77b5ce99c0ffae510132fc71c6e80d57827c66d04c74"
     },
     "docs/R4_DEVIATIONS.md": {
-      "sha256": "d54ee1714c3b661b4a9ef5007c85dd0f609cac027c175c3ce4858f486205e345"
+      "sha256": "e3cfc62fee5e58a6c990c404427f48e584b56cc6675035892aca4037f674e4f6"
     },
     "docs/R4_HISTORY.md": {
       "sha256": "551858fda277c0fc08fce9e13df9f63417ebdaa694672b260ebc7441a569f2d8"
@@ -37,7 +37,7 @@
       "sha256": "fa65377331f167afb889b595f1053fd483783a57090faaa34cb4335d17e35e0f"
     },
     "docs/R4_REPRODUCTION.md": {
-      "sha256": "b448c1e4f7b8b1bdbaf50a45c3881be9fbdfbfb96bac34e70d49192129b6a08e"
+      "sha256": "af67670c02f2a9e4bd6eecd405655365ac51ad9e9ee9ca8fb8875b49849da795"
     },
     "docs/R4_RESULTS.md": {
       "sha256": "e884c9879bc1ef576880fd6bab09ddb05d1586041bf0cbf0b84c1a14b546b215"
@@ -709,6 +709,6 @@
       "sha256": "850a6d8deff8d3ef63bbed89f80719fc56e3dd38f9d2b4675189c7ba7f39fb75"
     }
   },
-  "hash_policy": "sha256; text files (.bib .json .md .py .tex .toml .tsv .txt .yaml .yml) are hashed after CRLF to LF normalisation, all other files byte for byte",
+  "hash_policy": "sha256; text files (.bib .bst .json .md .py .sty .tex .toml .tsv .txt .yaml .yml) are hashed after CRLF to LF normalisation, all other files byte for byte",
   "schema": 1
 }

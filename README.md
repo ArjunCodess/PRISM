@@ -25,7 +25,18 @@ Numbers and their sources are in [R4_RESULTS.md](docs/R4_RESULTS.md); later choi
 
 ## Papers
 
-[Main paper](paper/main.pdf) ([source](paper/main.tex)), [supplement](paper/supplement.pdf) and a four-page [workshop version](paper/workshop4.pdf). The exact FMTS submission is commit `091d7c49fa74d28405c4cb1c9cfff4b9ab793712`, preserved by annotated tag `fmts-2026-submitted` and the package in `submissions/fmts_2026`.
+| Version | Files | For |
+|---|---|---|
+| Extended paper and supplement, with author details | [main.pdf](paper/main.pdf) ([source](paper/main.tex)), [supplement.pdf](paper/supplement.pdf) | Full account |
+| Workshop, anonymised, four pages of main text at most | [workshop4.pdf](paper/workshop4.pdf) ([source](paper/workshop4.tex)) | ML workshop; no venue or style file chosen |
+| Conference, anonymised, IAA SpaceAI short-paper format | [conference.pdf](paper/conference.pdf) ([source](paper/conference.tex)) | Space conference |
+| Extended paper, anonymised, TMLR format | [tmlr.pdf](paper/tmlr.pdf) ([source](paper/tmlr.tex), built from `main.tex`) | TMLR; [style file licence](paper/tmlr_LICENSE.txt) |
+
+The anonymised versions withhold the repository link; this public repository still carries the same title, which a double-blind venue may care about. Published challenge scores appear beside these only where loss and events match, and the protocols differ.
+
+`conference.tex` uses `IAAConference.sty`, the organisers' style file. It states no licence, so it is not in this repository. To rebuild `conference.pdf`, download the [LaTeX template and style guide](https://www.iaa-spaceai.org/downloads/iaa-conference-latex-template-and-style-guide.zip) from the [conference call for papers](https://www.iaa-spaceai.org/call-for-papers/) and copy `IAAConference.sty` into `paper/` (the build here used SHA-256 `34dbc42f9936728fe916e8929ebeca4cec5435ac37ac8648b65435bea8669709`). Without it, `compile-paper.ps1` skips the conference version and keeps the tracked PDF.
+
+The exact FMTS submission is commit `091d7c49fa74d28405c4cb1c9cfff4b9ab793712`, preserved by annotated tag `fmts-2026-submitted` and the package in `submissions/fmts_2026`.
 
 ## Quickstart
 
@@ -55,7 +66,7 @@ To cite this software, see [CITATION.cff](CITATION.cff).
 | `python scripts/r4_refit.py --smoke` | Exercise the round 4 packages on synthetic data |
 | `python scripts/r4_refit.py --local` | Refit round 4 from `data/raw` and compare with the saved outputs |
 | `python scripts/render_r4.py` | Write `paper/r4_results.tex`, the four figures and `docs/R4_RESULTS.md` (`--check` compares only) |
-| `./scripts/compile-paper.ps1` | Build the three PDFs and refresh `paper/build_manifest.json` |
+| `./scripts/compile-paper.ps1` | Build the five PDFs and refresh `paper/build_manifest.json` |
 | `python scripts/verify_release.py --strict` | Check every recorded evidence, document, figure and PDF hash |
 | `python scripts/reproduce.py` | Replay the earlier rounds' audits from saved predictions |
 
