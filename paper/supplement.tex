@@ -11,7 +11,7 @@
 \setlength{\emergencystretch}{1em}
 \title{Supplementary material: round 4 tables, earlier analyses, and provenance}
 \author{Arjun Vijay Prakash}
-\date{23 December 2026}
+\date{24 December 2026}
 \renewcommand{\thetable}{S\arabic{table}}
 \renewcommand{\thefigure}{S\arabic{figure}}
 \renewcommand{\thesection}{S\arabic{section}}
@@ -637,7 +637,7 @@ python scripts/r4_verify.py --strict     # artifact hashes
 python scripts/r4_refit.py --local       # full refit, needs data/raw
 python scripts/render_r4.py --check      # macros, tables, figure data
 \end{verbatim}
-docs/R4\_REPRODUCTION.md gives the contract. The landmark replay (second line) refits from the raw files, so the offline run lists it as not replayed. Byte-identical replay was checked on one Windows machine only, and no hosted run of the round 4 workflows is recorded.
+docs/R4\_REPRODUCTION.md gives the contract. The landmark replay (second line) refits from the raw files, so the offline run lists it as not replayed. Byte-identical replay was checked on one Windows machine only. A hosted run of the research workflow on Windows and Ubuntu (run 51311019864, commit 4396970) replayed the history and utility reports within $10^{-9}$ but not byte for byte; its largest float difference was below $10^{-13}$. The full-refit workflow has no recorded hosted run.
 
 \section{Provenance}
 \begin{sloppypar}PRISM code is MIT licensed at \url{https://github.com/ArjunCodess/PRISM}. The benchmark analyses were merged into the public main branch on 2 October 2026 (commit 19f3a4f). The workload and prevalence audits, release checks, and offline replay followed on 21 December 2026 (commit 0f09786). The floor audit, selector test, refit comparison, and Tables~S8--S12 were added on 22 December 2026. The seed-ensemble, platform, alert-layer, and temporal-proxy records were committed on 22 December 2026 on top of commit 4910f23. The cross-platform variant (commits 7b59b18 to c35a4f1), the further analyses (dd6014d), and the round-3 literature check (ccade6f) were committed on 22 December 2026 and described in the manuscripts on 23 December 2026. Rerunning the floor audit and the selector report on 22 December 2026 reproduced both files byte for byte. The Windows refits reproduced every archive first under the original NumPy pin and then under NumPy \RoundRefitNumpy{}. Simulation uses MIT-licensed code. Round 4 (protocol frozen on 23 December 2026) is described from Section~\ref{sec:rfour}; its records are docs/R4\_*.md and experiments/r4.\end{sloppypar}

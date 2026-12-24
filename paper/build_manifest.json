@@ -4,25 +4,39 @@
   "exit_status": 0,
   "artifacts": {
     "main.tex": {
-      "sha256": "f56c0cbeade28848f876c1ec7a491bae1389c612afe72519ea64bab50c22332b"
+      "sha256": "bb3091c6c29efa918770df2d285f6352b0aef26426214bf495f1fb94cdab3db5"
     },
     "main.pdf": {
-      "sha256": "e481ad8e57966c35f2efc3efed71fb27453638a9e69d9ad204ec4946e5ba9053",
-      "pages": 9
+      "sha256": "a14a9c785ea182f583d95854cdbb88eb25f4405215aabae7645d40cec55273eb",
+      "pages": 11
     },
     "supplement.tex": {
-      "sha256": "a37b2c63e9c6977c6c6625327970f58cf0d7903368fe041e973bf7236b1b827f"
+      "sha256": "11d361cd9cef9d844f2342703208670d0cf92c12d272d332dd853327d723d4be"
     },
     "supplement.pdf": {
-      "sha256": "99efcd30dbe4c1a6bf94be2be92240b0f873ba36161c69d509e1b4f63dfdb696",
+      "sha256": "5a12d5765b9e21e970067808eeb5c5323458ab2898a35020762380493f00b363",
       "pages": 33
     },
     "workshop4.tex": {
-      "sha256": "63c738bfc720943c9332c2b2a6f94b2e8681b39c6131ebf6525155b2151c9a8c"
+      "sha256": "50f4a6f318ed1cfb65b5639e7141cff09c4e1d30311922f5b96353cbb448f673"
     },
     "workshop4.pdf": {
-      "sha256": "6cf54d2d50eb4483f2294c0645e1da7bcca8b3e9f9657d23ee33e1b0f1c83399",
+      "sha256": "e49342482867057869d90b864ecf7ce5269f2b91c8621c6c072648222d72e46a",
       "pages": 4
+    },
+    "conference.tex": {
+      "sha256": "853bdd1438c72a8dc20a998a129b3de870396078d57388e64a88e6686281d699"
+    },
+    "conference.pdf": {
+      "sha256": "635d2089299c2863d35af7094b87c8903d97887f3971705585f9beb41184bf07",
+      "pages": 4
+    },
+    "tmlr.tex": {
+      "sha256": "525e5bcf283557e126acdbb88c32c8e25df6bba512dfe5f485b3d007adad978f"
+    },
+    "tmlr.pdf": {
+      "sha256": "7cd04566fadaba13f045cce24ef83fcfa50ad1181c9e476ae826e1abf8506f08",
+      "pages": 17
     },
     "audit_results.tex": {
       "sha256": "26db9528eb04a5b76ccd5bbe13aab9be38b39ea696a9a440d026c351578892c8"
@@ -37,10 +51,16 @@
       "sha256": "9ce0995ed2f897f9abb93871f6554de95c661a45f47d0d29daf7b2f2cedc8c23"
     },
     "references.bib": {
-      "sha256": "32c23f41f620644d5214cc7a2e1a0aac6d3736cf4bc9134bac4f7721f32c5980"
+      "sha256": "b478aa75843a8a686597d6b9d981e416cc73ca8141982106f978c8f62ec2e4a1"
     },
     "round2_results.tex": {
       "sha256": "3c7034552248f954dce1da735173e3c2788caaf6c8139ba6c5f6a456510b6f46"
+    },
+    "tmlr.bst": {
+      "sha256": "306fd454cf40771bee01293eeb98d2c1cd5f4e11ed0cd7296b335f354fc45206"
+    },
+    "tmlr.sty": {
+      "sha256": "816214ff5919aa457b6b443bee52b15d9561421417b7f8a50cc84651519f0002"
     }
   },
   "figures": {
@@ -72,6 +92,8 @@
   "layout_and_reference_warnings": {
     "main.log": [],
     "supplement.log": [],
-    "workshop4.log": []
+    "workshop4.log": [],
+    "conference.log": [],
+    "tmlr.log": []
   }
 }

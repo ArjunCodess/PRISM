@@ -1,0 +1,134 @@
+\documentclass[a4paper,10pt,fleqn]{article}
+% Conference-length version in the IAA SpaceAI short-paper format, anonymised. Rules checked
+% on 24 December 2026 at the conference call for papers: at most four pages excluding references
+% and the data and ethics statements; Abstract (200 words), Introduction, Results, Discussion;
+% no page numbers, headers or footnotes. IAAConference.sty is the organisers' style file.
+% Numbers of this study come from the generated macros; published numbers are quoted.
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{graphicx,fancyhdr,titlesec,setspace,amsmath,amssymb,enumitem,hyperref,totpages,caption,float,booktabs}
+\usepackage{IAAConference}
+\usepackage[numbers,sort&compress]{natbib}
+\hypersetup{hidelinks}
+\pagestyle{empty}
+\pdfsuppressptexinfo=-1
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\setlength{\emergencystretch}{2em}
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\bibsep}{1pt}
+\input{round2_results}
+\input{r4_results}
+% Number of recorded SHA-256 comparisons; a test keeps it current.
+\newcommand{\ReleaseHashes}{341}
+\begin{document}
+\begin{center}
+\textbf{\large Does conjunction history add predictive value beyond persistence?}\\[0.8em]
+\textbf{Anonymous authors}
+\end{center}
+\begin{center}\textbf{Abstract}\end{center}
+\noindent Conjunction Data Messages revise collision risk until closest approach. We ask whether their history predicts the final report better than the last value seen two days ahead (persistence). We give a reusable evaluation contract and a reproducibility protocol with measured limits, and apply them to ESA's Collision Avoidance Challenge archive. Persistence is a hard benchmark there. Three frozen hypotheses are not supported: a tuned cascade on the latest message did not lower the challenge loss (\FourHOneChallenger{} against \FourHOneComparator{}); an ordered-history model did not improve on that cascade; and a history ranking found \FourHThreeChallenger{} high-risk events at a 5\% review budget against \FourHThreeComparator{}. No history model showed a demonstrated advantage from four days to one. Published competition entries did beat persistence on the official test, under a different protocol. Stored fits replay byte for byte on one pinned Windows stack but not on Linux. The study is retrospective; no demonstrated advantage is not equivalence.
+
+\vspace{0.6em}
+\noindent\textbf{Keywords:} collision avoidance, conjunction data messages, persistence baseline, reproducibility, evaluation protocol, space debris
+
+\section{Introduction}
+Operators receive a sequence of Conjunction Data Messages (CDMs) for each close approach, each with an updated estimate of collision risk~\cite{ccsdsCdm}, and must decide about two days ahead whether to act. ESA's Collision Avoidance Challenge asks for the last reported base-10 log probability from the messages available by then~\cite{uriot2021,esaKelvins}. The target is a later estimate, not a collision. The challenge paper names the use of temporal information as one of its main scientific questions, and reports that 65\% of surveyed teams framed the problem as static~\cite{uriot2021}. The last-known-risk baseline scores 0.694 on the challenge loss, 12 of 97 teams improved on it, and the winner, a hand-set cascade on the latest message, scored 0.556.
+
+We ask whether history adds value beyond \emph{optimised} persistence. The contribution is an evaluation contract, a measured reproducibility protocol, and a benchmark result; we introduce no estimator or metric.
+
+\subsection{Data and evaluation contract}
+There are \FourDevEvents{} eligible development events, \FourDevHigh{} of them high risk (final risk at least $-6$), and \FourOffEvents{} official test events, \FourOffHigh{} high. A forecast reads only messages at least two days before closest approach. The loss is $L=\mathrm{MSE}_{y\geq-6}/F_2$, with forecasts below $-6$ set to $-6.001$, computed once from pooled counts and errors. Five disjoint event-ID blocks are the outer test sets, and every choice is made on four inner folds of the other blocks. The comparator is the last value and its best validation-tuned transformation. Candidate families are nested by inputs and share learners and search. Contrasts are paired over events with 95\% bootstrap intervals and fits held fixed. Review budgets take the same number of events from every ranking. Official labels are read only for evaluation. Three contrasts were frozen before the runs as one Holm family (Table~\ref{tab:hyp}). The protocol was frozen on previously examined data and was not preregistered; settings chosen after results were seen are marked below.
+
+\begin{table}[H]
+\centering\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\caption{The three frozen contrasts on the development events; Holm-adjusted $p$ in parentheses. ``Not supported'' means no demonstrated advantage, not equivalence.}
+\label{tab:hyp}
+\resizebox{\linewidth}{!}{\FourHypothesisTable}
+\end{table}
+
+\section{Results}
+\subsection{The latest message and its history}
+\begin{table}[H]
+\centering\scriptsize
+\setlength{\tabcolsep}{4pt}
+\caption{Optimising the latest message. $L$ is the pooled challenge loss on the development events and on the official test; $\Delta$ is the difference from persistence with its 95\% interval; TP/FP are development counts.}
+\label{tab:cascade}
+\FourCascadeTable
+\end{table}
+
+Offsets, promotion bands, staircases, and contextual cascades, \FourCandidates{} rules inspired by but not identical to the winning entry, did not help (Table~\ref{tab:cascade}): the tuned cascade's difference from persistence is \FourDevCascadeDiff{} \FourDevCascadeCI{}. Its inner-fold gain was positive in all five blocks and its held-out gain in two, and without event \FourPivotEvent{} the difference is \FourPivotWithout{}. One rule, promoting latest risks in $[-6.05,-6)$, is steady (difference \FourPromotionDiff{} \FourPromotionCI{}), but it was singled out after all families had been seen: a lead for new data, not a result. A severity regression on persistence's own high calls raises the loss to \FourRidgeLoss{}.
+
+Ordered history (every field of the latest message, summaries of earlier ones, changes, and slopes) has loss \FourHTwoChallenger{} against \FourHTwoComparator{} for the cascade and \FourDevPersistLoss{} for persistence. As a ranking it found \FourHThreeChallenger{} of \FourDevHigh{} high events at 5\% review against \FourHThreeComparator{} for latest risk (Fig.~\ref{fig:detection}). At 1\% it found \FourDevHistoryAtOne{} against \FourDevPersistAtOne{}, but the latest message alone does as well (\FourDevSnapshotAtOne{}). Ordered history minus order-free summaries is \FourOrderVsUnorderedDiff{} \FourOrderVsUnorderedCI{}. Shuffling earlier messages raised the loss, but the shuffled models are no better than the order-free one, so no contribution of chronology is demonstrated.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.88\linewidth]{figures/r4/detection_curves.png}
+\caption{High-risk events found at fixed review budgets, with 95\% intervals; the dotted line is the number of high events. (a) Development, the frozen population. (b) Official test, a secondary check.}
+\label{fig:detection}
+\end{figure}
+
+\subsection{Lead time and transfer}
+In an exploratory refit with histories cut at 96 to 24 hours on the same \FourLandmarkEvents{} events, persistence's loss falls from \FourLmPersistLossNinetySix{} to \FourLmPersistLossTwentyFour{}. No history model had a demonstrably lower loss than persistence at any lead time, and no ranking found demonstrably more high events than latest risk. The one favourable loss interval for history, at 36 hours, was against the cascade, which was itself worse than persistence there (Fig.~\ref{fig:landmarks}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.88\linewidth]{figures/r4/landmarks.png}
+\caption{Loss and high events found at 5\% review on the same events at five landmarks. Waiting also leaves less time to act, which is not scored.}
+\label{fig:landmarks}
+\end{figure}
+
+On the official test the history ranking found \FourOffHistoryAtFive{} high events against \FourOffPersistAtFive{} (difference \FourOffRankDiff{} \FourOffRankCI{}, unadjusted $p=\FourOffRankP{}$). This secondary result cannot rescue H3: the latest message alone already finds \FourOffSnapshotAtFive{}, and at development prevalence, an analysis fixed after H1 to H3 were known, the recall difference is \FourScenarioRecall{} \FourScenarioRecallCI{}. The share of events ending high is \FourDevShare{}\% in development and \FourOffShare{}\% in the test, and calibrated probabilities do not transfer (\FourOffExpected{} high events expected, \FourOffHigh{} observed). With \FourCalHigh{} calibration positives a Bonferroni guarantee on missed high events is infeasible.
+
+\subsection{Against published results}
+Table~\ref{tab:published} places numbers side by side only where loss and events coincide. Persistence matches to three decimals in both terms of the loss, on the official test and on the eligible training events. The protocols differ: competitors saw a leaderboard on 90\% of the test events, the winner reported trial and error against it, and the winning rules used the composition of the test set~\cite{uriot2021}. Published entries therefore did beat persistence, none of our official values reaches the tenth-ranked entry, and the winner's full cascade is worse than persistence on the training events. Our official values below 0.694 are not demonstrated improvements. Other learned forecasts are not comparable: they use a different message set~\cite{abay2021}, predict the next message~\cite{pinto2020}, or report no forecasting score~\cite{acciarini2020}.
+
+\begin{table}[H]
+\centering\footnotesize
+\caption{Challenge loss on the same events under different protocols (lower is better; a dash means not reported). Published values are from Tables 3 and 4 of~\citet{uriot2021}.}
+\label{tab:published}
+\begin{tabular}{@{}lrr@{}}\toprule
+Forecast & Training events & Official test\\\midrule
+Latest risk, published and this study & \FourDevPersistLoss{} & \FourOffPersistLoss{}\\
+Winner, first threshold step only (published) & 0.768 & 0.680\\
+Winner, final cascade (published) & 1.077 & 0.556\\
+Third entry, siamese network (published) & -- & 0.585\\
+Tenth entry (published) & -- & 0.649\\
+Tuned cascade (this study) & \FourDevCascadeLoss{} & \FourOffCascadeLoss{}\\
+Ordered history (this study) & \FourDevOrderedLoss{} & \FourOffOrderedLoss{}\\\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Reproducibility}
+The study saves every per-event forecast, replays its reports from those arrays, generates its tables from the reports, and compares \ReleaseHashes{} recorded SHA-256 hashes in a release gate. Hashes show that files are unchanged, not that they are right. Stored fits of earlier analyses of these labels give a harder test (Table~\ref{tab:repro}). The probable cause of the platform divergence, different random draws in the boosting library's row sampler under two C++ standard libraries, is inferred and \emph{not verified}.
+
+\begin{table}[H]
+\centering\footnotesize
+\caption{Reproducibility checks and their outcomes.}
+\label{tab:repro}
+\begin{tabular}{@{}p{0.36\linewidth}p{0.60\linewidth}@{}}\toprule
+Check & Outcome\\\midrule
+Refit, pinned Windows stack & \RoundRefitArchives{} of \RoundRefitArchives{} prediction archives byte-identical, one machine\\
+Same protocol, hosted Linux & 0 of \RoundLinuxArchives{} identical; a selection changed in \RoundLinuxPolicy{}\\
+Tolerance check ($10^{-6}$), Linux refit & fails: 0 of \RoundRefitArchives{} within tolerance; 13 of 65 policies change\\
+Deterministic variant, both systems & byte-identical; official loss 0.686, one more true high call; no demonstrated gain\\
+Study replay, hosted runners & float differences within $10^{-9}$; lead-time reports not replayed\\\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Discussion}
+For operators, the latest reported risk remains the benchmark that a history-based model has to beat on held-out data, against its best simple transformation and not only as released. In this archive the three frozen tests did not show that history does. That is not proof that history is useless: published entries beat persistence on the test set, which differs in outcome mix from the training data, and \FourDevHigh{} positives cannot resolve small effects. The contract can be reused for any input that claims to add to a last-value forecast, and a new dataset with more high-risk events is the natural next test.
+
+The archive's dominant value, $-30$, matters for anyone modelling it. An implied unscaled risk computed from the released maximum-risk fields exceeds $-30$ for \RoundAtomAbove{} of the \RoundRawAtoms{} messages recorded there, by less than 0.001, consistent with a hard lower bound. It is not proof: \RoundExceptions{} messages from \RoundExceptionEvents{} events are reported above $-30$ although their implied risk is not, and a selectively applied sentinel would look the same.
+
+Limitations: one archive, retrospective, intervals with fits held fixed, fitting variation measured for the cascade only, one feature set and one fixed sequence encoder, no pretrained temporal model, and possibly shared objects between events. Nothing here validates an operational decision.
+
+\section*{Data statement}
+The ESA data and labels are public at DOI 10.5281/zenodo.4463683 under CC BY 4.0. Code, per-event forecasts, and hashes are public; the link is withheld for anonymous review.
+
+\section*{Ethics statement}
+Anonymised conjunction records involve no human-participant data. No agency endorsement is implied.
+
+\bibliographystyle{unsrtnat}
+{\footnotesize\bibliography{references}}
+\end{document}
