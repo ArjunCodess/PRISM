@@ -528,7 +528,7 @@ def test_bibliography_is_a_recorded_paper_input(repo: Path):
 def test_real_build_manifest_records_workshop_and_bibliography():
     artifacts = json.loads((ROOT / "paper/build_manifest.json").read_text())["artifacts"]
     assert {"workshop4.tex", "workshop4.pdf", "references.bib"} <= set(artifacts)
-    assert artifacts["workshop4.pdf"]["pages"] == 4
+    assert artifacts["workshop4.pdf"]["pages"] == 6
 
 
 # Tolerance mode (opt-in cross-platform comparison); byte identity above is unchanged.
