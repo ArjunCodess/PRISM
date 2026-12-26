@@ -69,6 +69,10 @@ foreach ($name in "workshop4", "conference", "tmlr") {
             "(no stated licence). The README says where to get it. Keeping the tracked conference.pdf.")
         continue
     }
+    if ($name -eq "workshop4" -and -not (Test-Path (Join-Path $paper "iclr2027_conference.sty"))) {
+        Write-Host "Skipping workshop4.tex: install the official ICLR 2027 template kit (see README). Keeping the tracked workshop4.pdf."
+        continue
+    }
     Write-Host "pdflatex $name"
     & pdflatex -interaction=nonstopmode -halt-on-error "$name.tex"
     if ($LASTEXITCODE -ne 0) { throw "$name pdflatex failed. See paper/$name.log." }

@@ -20,6 +20,11 @@
    "package": "history",
    "sha256": "d4fcb2e24ef4dce22088d8a30a58f8d4fc37d0bfcf8b706001763ec8f572583c"
   },
+  "experiments/r4/history_refits.json": {
+   "kind": "report",
+   "package": "history",
+   "sha256": "0e3f35ef526233b34cda5f2d87c74f9c73f06677823008fce445d846a9b9e06c"
+  },
   "experiments/r4/horizons.json": {
    "kind": "report",
    "package": "horizons",
@@ -44,6 +49,11 @@
    "kind": "config",
    "package": "contract",
    "sha256": "904b9f2e077584d135b812a6bdb7f657bbf863498c8917c30cea08b424ca2676"
+  },
+  "experiments/r4/selection_audit.json": {
+   "kind": "report",
+   "package": "unclaimed",
+   "sha256": "6638663f8cf77cdcbad14572aa35d4e0abf946b4a2c5c9aa1237bd96c916707a"
   },
   "experiments/r4/shift.json": {
    "kind": "report",

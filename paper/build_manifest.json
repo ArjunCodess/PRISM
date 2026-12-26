@@ -4,38 +4,38 @@
   "exit_status": 0,
   "artifacts": {
     "main.tex": {
-      "sha256": "bb3091c6c29efa918770df2d285f6352b0aef26426214bf495f1fb94cdab3db5"
+      "sha256": "ca377e2e12d6d6a7edee0ebe3befa395e88fda8b8ae70c1e4c0e25424f672ad0"
     },
     "main.pdf": {
-      "sha256": "a14a9c785ea182f583d95854cdbb88eb25f4405215aabae7645d40cec55273eb",
-      "pages": 11
+      "sha256": "2c75f37f0139f02aa9d16845a3e85f838a476435b5e178d693e48730fbc3323c",
+      "pages": 12
     },
     "supplement.tex": {
-      "sha256": "11d361cd9cef9d844f2342703208670d0cf92c12d272d332dd853327d723d4be"
+      "sha256": "3455a936e9b0b10e31972abff9d3e777913166046e94b4591a47f815cdd16f06"
     },
     "supplement.pdf": {
-      "sha256": "5a12d5765b9e21e970067808eeb5c5323458ab2898a35020762380493f00b363",
-      "pages": 33
+      "sha256": "40059cd2ab7f33e30e67df7207b84fdad8f28bf642232aa9887a1a31c7cde691",
+      "pages": 35
     },
     "workshop4.tex": {
-      "sha256": "50f4a6f318ed1cfb65b5639e7141cff09c4e1d30311922f5b96353cbb448f673"
+      "sha256": "24d88323bac5b3413d4ae9dceeb51c5baeb11c9b0876cd99336b37abcde93667"
     },
     "workshop4.pdf": {
-      "sha256": "e49342482867057869d90b864ecf7ce5269f2b91c8621c6c072648222d72e46a",
-      "pages": 4
+      "sha256": "0d9e31b994276d2ddb2e1e524e77e33326c181c52f807a9d9e7a9e63cd19b592",
+      "pages": 6
     },
     "conference.tex": {
-      "sha256": "853bdd1438c72a8dc20a998a129b3de870396078d57388e64a88e6686281d699"
+      "sha256": "ee4abf1efc8f48da7b7e7d3129d0af395d4ed2f6eb131387a1d5766de9b8aedf"
     },
     "conference.pdf": {
-      "sha256": "635d2089299c2863d35af7094b87c8903d97887f3971705585f9beb41184bf07",
+      "sha256": "a1679c05b17ddfb8524996d669240f87da42c606124596774a4996795997d75b",
       "pages": 4
     },
     "tmlr.tex": {
       "sha256": "525e5bcf283557e126acdbb88c32c8e25df6bba512dfe5f485b3d007adad978f"
     },
     "tmlr.pdf": {
-      "sha256": "7cd04566fadaba13f045cce24ef83fcfa50ad1181c9e476ae826e1abf8506f08",
+      "sha256": "f3bb61987015a1c92245a52460d61b07b978bb3faa552c35bad82035963214d7",
       "pages": 17
     },
     "audit_results.tex": {
@@ -51,7 +51,7 @@
       "sha256": "9ce0995ed2f897f9abb93871f6554de95c661a45f47d0d29daf7b2f2cedc8c23"
     },
     "references.bib": {
-      "sha256": "b478aa75843a8a686597d6b9d981e416cc73ca8141982106f978c8f62ec2e4a1"
+      "sha256": "5ac919185e9b5d2151653ca6fbd18f35f4ca8bf9f7dd8986f0d2418f7d75ec1e"
     },
     "round2_results.tex": {
       "sha256": "3c7034552248f954dce1da735173e3c2788caaf6c8139ba6c5f6a456510b6f46"

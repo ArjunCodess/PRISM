@@ -8,8 +8,8 @@ Numbers are quoted from the package records ([cascade](R4_CASCADE.md), [history]
 
 | Item | What happened | Consequence |
 |---|---|---|
-| Repeated partitions | The protocol defines 20 partitions for secondary sensitivity. The history package recorded no fits on them. | Fitting variation of H2 and H3 is not estimated. |
-| Repeated partitions, cascade | Only sufficient statistics were saved. | No paired interval per partition exists. |
+| Repeated partitions | The protocol defines 20 partitions for secondary sensitivity. The original history package recorded no fits on them. The revision reruns H2 and H3 with full selection on all 20 partitions. | The spread in [history_refits.json](../experiments/r4/history_refits.json) describes sensitivity on the same events. |
+| Repeated partitions, cascade | The original cascade package saved sufficient statistics. The revision refit also saves comparator forecasts locally. | The frozen inference report uses the original records. |
 
 H1 to H3, their comparators, metrics, populations, outer blocks, review budget, bootstrap and Holm family were not changed.
 

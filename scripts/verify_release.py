@@ -63,7 +63,11 @@ PAPER_SOURCES = (
 PAPER_PDFS = tuple(source.removesuffix(".tex") + ".pdf" for source in PAPER_SOURCES)
 # Third-party style files with no stated licence, keyed by the document that needs them. They
 # are git-ignored and never recorded, so a checkout without them verifies.
-UNDISTRIBUTED_STYLES = {"conference": "paper/IAAConference.sty"}
+UNDISTRIBUTED_STYLES = {
+    "conference": "paper/IAAConference.sty",
+    "workshop4": "paper/iclr2027_conference.sty",
+}
+LOCAL_BIBLIOGRAPHY_STYLES = {"paper/iclr2027_conference.bst"}
 ANALYSIS_REPORTS = (
     "experiments/atom_shift.json",
     "experiments/review_budget.json",
@@ -116,6 +120,8 @@ ROUND4_REPORTS = (
     "experiments/r4/inference.json",
     "experiments/r4/influence.json",
     "experiments/r4/protocol.json",
+    "experiments/r4/selection_audit.json",
+    "experiments/r4/history_refits.json",
     "experiments/r4/shift.json",
     "experiments/r4/splits.json",
     "experiments/r4/utility.json",
@@ -342,7 +348,7 @@ def paper_inputs(
             for name in re.findall(command + r"\{([^}]+)\}", text):
                 if (root / "paper" / f"{name}{suffix}").is_file():
                     inputs.add(f"paper/{name}{suffix}")
-    return inputs - set(UNDISTRIBUTED_STYLES.values()), figures
+    return inputs - set(UNDISTRIBUTED_STYLES.values()) - LOCAL_BIBLIOGRAPHY_STYLES, figures
 
 
 def match(root: Path, rel: str, recorded, source: str, errors: list[str]) -> bool:

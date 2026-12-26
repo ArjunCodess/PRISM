@@ -22,7 +22,7 @@
       "sha256": "fabb7ddc44ab14125d0c77b5ce99c0ffae510132fc71c6e80d57827c66d04c74"
     },
     "docs/R4_DEVIATIONS.md": {
-      "sha256": "e3cfc62fee5e58a6c990c404427f48e584b56cc6675035892aca4037f674e4f6"
+      "sha256": "a2861eeb1c2abe776a550e98e12c06db16c2f3c69a6fbeda1797ae92d2cc5f55"
     },
     "docs/R4_HISTORY.md": {
       "sha256": "551858fda277c0fc08fce9e13df9f63417ebdaa694672b260ebc7441a569f2d8"
@@ -40,7 +40,7 @@
       "sha256": "af67670c02f2a9e4bd6eecd405655365ac51ad9e9ee9ca8fb8875b49849da795"
     },
     "docs/R4_RESULTS.md": {
-      "sha256": "e884c9879bc1ef576880fd6bab09ddb05d1586041bf0cbf0b84c1a14b546b215"
+      "sha256": "58c7c6d89d26eabc5f3bd192c94142936079fe9518ef0d7d40d69ceed0630cbf"
     },
     "docs/R4_UTILITY.md": {
       "sha256": "26a6a0fd2284eca47a564b06dd498d6ca165ec7dff8d4e121a0906a842ea1770"
@@ -79,7 +79,7 @@
       "sha256": "7928e09a0fc157defc0c4c71c6887d68e3817f29febf6b04b7212df24bff9619"
     },
     "experiments/r4/artifact_index.json": {
-      "sha256": "b184f5bf21c422fc8c12dbcadb0dc172b7e88d7ff8a84b1a8b4d053e99c44df7"
+      "sha256": "d5a3b03dedbc3b06b9656204999d15731cb0498facb94bd25f180534d9f9b4fb"
     },
     "experiments/r4/cascade.json": {
       "sha256": "11919a3ed7bca085332d34adf9335ba61b808efe5a56cc3524f2c7359201e786"
@@ -92,6 +92,9 @@
     },
     "experiments/r4/history_config.json": {
       "sha256": "d4fcb2e24ef4dce22088d8a30a58f8d4fc37d0bfcf8b706001763ec8f572583c"
+    },
+    "experiments/r4/history_refits.json": {
+      "sha256": "0e3f35ef526233b34cda5f2d87c74f9c73f06677823008fce445d846a9b9e06c"
     },
     "experiments/r4/horizons.json": {
       "sha256": "6f40c13762399765674876ccc9e3615f5f91657365af6fcd383f528c44639d50"
@@ -107,6 +110,9 @@
     },
     "experiments/r4/protocol.json": {
       "sha256": "904b9f2e077584d135b812a6bdb7f657bbf863498c8917c30cea08b424ca2676"
+    },
+    "experiments/r4/selection_audit.json": {
+      "sha256": "6638663f8cf77cdcbad14572aa35d4e0abf946b4a2c5c9aa1237bd96c916707a"
     },
     "experiments/r4/shift.json": {
       "sha256": "730cf72aaa9b7ffac10ffb7dcfa6beedbb2b079c0914ebbc94cddd0b4841fb84"

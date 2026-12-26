@@ -95,3 +95,7 @@ ml/artifacts/rt3_analyses/
 
 # IAA conference template style: no stated licence, so it is not redistributed (see README).
 paper/IAAConference.sty
+
+# Local ICLR template kit (see README).
+paper/iclr2027_conference.sty
+paper/iclr2027_conference.bst

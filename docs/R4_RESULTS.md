@@ -285,3 +285,7 @@ The plotted values are in `paper/figures/r4/figure_data.json`. Array digests:
 - event_id: `dea64e210415c259543d6e26b4c0504a4de80d50ed8065b48eb8a5d766267236`
 - latest: `24fbe919b2f43e3c930b98be8c7e4ee78a3cd3a46ea39647e2ca32118d612f6f`
 - final: `5504c883c9cd27abca989fa01c7026c56ac3bcbac31eb0df9010286284832019`
+
+## Peer-review revision
+
+The post-hoc [selection and timing audit](../experiments/r4/selection_audit.json) replays the fixed-budget queue decomposition and the exclusion of negative final target times from the released forecasts. The [repeated-partition report](../experiments/r4/history_refits.json) records full reselection and refitting for the H2 and H3 procedures on the protocol's 20 partitions. They are sensitivity analyses on previously examined labels. The original tables and Holm family use the frozen ID-block analysis.

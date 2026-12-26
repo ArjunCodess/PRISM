@@ -1,0 +1,252 @@
+{
+  "development": {
+    "alerts": 308,
+    "alerts_and_slots_by_fold": {
+      "0": [
+        58,
+        83
+      ],
+      "1": [
+        51,
+        83
+      ],
+      "2": [
+        51,
+        83
+      ],
+      "3": [
+        70,
+        83
+      ],
+      "4": [
+        78,
+        83
+      ]
+    },
+    "found_nonnegative_target_time": {
+      "history_ranking": 48.0,
+      "persistence": 51.0,
+      "snapshot_model": 48.0
+    },
+    "history_minus_persistence": {
+      "already_alerted": -2.0,
+      "found": -2.0,
+      "previously_unalerted": 0.0
+    },
+    "losses": {
+      "cadence_only": {
+        "all": 21.316117829303085,
+        "nonnegative_target_time": 20.04330294460544
+      },
+      "contextual_cascade": {
+        "all": 0.8415500059544161,
+        "nonnegative_target_time": 0.8118503277381327
+      },
+      "history_ranking": {
+        "all": 0.8742153146722591,
+        "nonnegative_target_time": 0.8504395748491345
+      },
+      "latest_cadence": {
+        "all": 0.8758007292878359,
+        "nonnegative_target_time": 0.8339890998826871
+      },
+      "latest_risk_model": {
+        "all": 0.8796590119855145,
+        "nonnegative_target_time": 0.8400568162136797
+      },
+      "offset_shift": {
+        "all": 0.8044128306498434,
+        "nonnegative_target_time": 0.7746001032363337
+      },
+      "ordered_history": {
+        "all": 0.8742153146722591,
+        "nonnegative_target_time": 0.8504395748491345
+      },
+      "ordered_shuffled_s11": {
+        "all": 1.151405272730312,
+        "nonnegative_target_time": 1.1538529034147096
+      },
+      "ordered_shuffled_s12": {
+        "all": 0.9492987373130249,
+        "nonnegative_target_time": 0.9274092985460599
+      },
+      "ordered_shuffled_s13": {
+        "all": 1.0854443306081543,
+        "nonnegative_target_time": 1.0752506711689813
+      },
+      "persistence": {
+        "all": 0.8037528478120635,
+        "nonnegative_target_time": 0.7773868975040007
+      },
+      "sequence_model": {
+        "all": 1.2481661203702143,
+        "nonnegative_target_time": 1.2607617599817316
+      },
+      "snapshot_model": {
+        "all": 1.0439041154376638,
+        "nonnegative_target_time": 1.0278673128321634
+      },
+      "staircase": {
+        "all": 0.9014073781154118,
+        "nonnegative_target_time": 0.8403604465129846
+      },
+      "standin_threshold": {
+        "all": 0.7700448244278547,
+        "nonnegative_target_time": 0.7422336630063414
+      },
+      "threshold_promotion": {
+        "all": 0.7700448244278547,
+        "nonnegative_target_time": 0.7422336630063414
+      },
+      "tuned_cascade": {
+        "all": 0.8387726131954906,
+        "nonnegative_target_time": 0.8090265005112175
+      },
+      "unordered_history": {
+        "all": 0.9599309829019719,
+        "nonnegative_target_time": 0.980640669800397
+      }
+    },
+    "negative_target_time": 331,
+    "negative_target_time_high": 5,
+    "review_rankings": {
+      "history_ranking": {
+        "already_alerted": 45.0,
+        "found": 51.0,
+        "previously_unalerted": 6.0
+      },
+      "persistence": {
+        "already_alerted": 47.0,
+        "found": 53.0,
+        "previously_unalerted": 6.0
+      },
+      "snapshot_model": {
+        "already_alerted": 45.0,
+        "found": 50.0,
+        "previously_unalerted": 5.0
+      }
+    },
+    "slots": 415,
+    "target_time_range_days": [
+      -0.1442702199074074,
+      0.9973166435185188
+    ]
+  },
+  "official": {
+    "alerts": 178,
+    "alerts_and_slots_by_fold": {
+      "-1": [
+        178,
+        109
+      ]
+    },
+    "found_nonnegative_target_time": {
+      "history_ranking": 80.0,
+      "persistence": 66.0,
+      "snapshot_model": 76.0
+    },
+    "history_minus_persistence": {
+      "already_alerted": 11.0,
+      "found": 14.0,
+      "previously_unalerted": 3.0
+    },
+    "losses": {
+      "cadence_only": {
+        "all": 32.19611170682224,
+        "nonnegative_target_time": 28.65064935567903
+      },
+      "contextual_cascade": {
+        "all": 0.6898359481001073,
+        "nonnegative_target_time": 0.6816583332944668
+      },
+      "history_ranking": {
+        "all": 0.682463319200633,
+        "nonnegative_target_time": 0.6741019561544727
+      },
+      "latest_cadence": {
+        "all": 0.7171977299890708,
+        "nonnegative_target_time": 0.6861588668082554
+      },
+      "latest_risk_model": {
+        "all": 0.6812483557804391,
+        "nonnegative_target_time": 0.6727334917396891
+      },
+      "offset_shift": {
+        "all": 0.68487361471601,
+        "nonnegative_target_time": 0.6780387494503516
+      },
+      "ordered_history": {
+        "all": 0.682463319200633,
+        "nonnegative_target_time": 0.6741019561544727
+      },
+      "ordered_shuffled_s11": {
+        "all": 0.7432146205329738,
+        "nonnegative_target_time": 0.7412358207124567
+      },
+      "ordered_shuffled_s12": {
+        "all": 0.7538713246344491,
+        "nonnegative_target_time": 0.7536698065119126
+      },
+      "ordered_shuffled_s13": {
+        "all": 0.7124757673830225,
+        "nonnegative_target_time": 0.7074833246602842
+      },
+      "persistence": {
+        "all": 0.6939612611815035,
+        "nonnegative_target_time": 0.6868919033538533
+      },
+      "sequence_model": {
+        "all": 0.6738737830808209,
+        "nonnegative_target_time": 0.6649388723312141
+      },
+      "snapshot_model": {
+        "all": 0.6830609522899805,
+        "nonnegative_target_time": 0.6770179090415107
+      },
+      "staircase": {
+        "all": 0.6939612611815035,
+        "nonnegative_target_time": 0.6868919033538533
+      },
+      "standin_threshold": {
+        "all": 0.6815175189965113,
+        "nonnegative_target_time": 0.6738330966721074
+      },
+      "threshold_promotion": {
+        "all": 0.6815175189965113,
+        "nonnegative_target_time": 0.6738330966721074
+      },
+      "tuned_cascade": {
+        "all": 0.6815175189965113,
+        "nonnegative_target_time": 0.6738330966721074
+      },
+      "unordered_history": {
+        "all": 0.7524597567836919,
+        "nonnegative_target_time": 0.7521187905803953
+      }
+    },
+    "negative_target_time": 97,
+    "negative_target_time_high": 10,
+    "review_rankings": {
+      "history_ranking": {
+        "already_alerted": 81.0,
+        "found": 84.0,
+        "previously_unalerted": 3.0
+      },
+      "persistence": {
+        "already_alerted": 70.0,
+        "found": 70.0,
+        "previously_unalerted": 0.0
+      },
+      "snapshot_model": {
+        "already_alerted": 80.0,
+        "found": 80.0,
+        "previously_unalerted": 0.0
+      }
+    },
+    "slots": 109,
+    "target_time_range_days": [
+      -0.0669795949074074,
+      0.9772003819444446
+    ]
+  }
+}
