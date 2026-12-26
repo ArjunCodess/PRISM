@@ -10,6 +10,8 @@ def test_saved_queue_decomposition_and_timing():
     dev, official = report["development"], report["official"]
     assert (dev["alerts"], dev["slots"]) == (308, 415)
     assert all(alerts <= slots for alerts, slots in dev["alerts_and_slots_by_fold"].values())
+    assert dev["review_rankings"]["persistence"]["found"] == 53
+    assert dev["review_rankings"]["history_ranking"]["found"] == 51
     assert (official["alerts"], official["slots"]) == (178, 109)
     assert official["review_rankings"] == {
         "persistence": {"found": 70, "already_alerted": 70, "previously_unalerted": 0},

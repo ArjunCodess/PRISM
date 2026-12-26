@@ -53,11 +53,12 @@ if (-not (Test-Path $pdf)) {
 Write-Host "Wrote $pdf"
 
 if (Test-Path (Join-Path $paper "supplement.tex")) {
-    Write-Host "pdflatex supplement"
-    & pdflatex -interaction=nonstopmode -halt-on-error supplement.tex
-    if ($LASTEXITCODE -ne 0) { throw "supplement pdflatex failed" }
-    & pdflatex -interaction=nonstopmode -halt-on-error supplement.tex
-    if ($LASTEXITCODE -ne 0) { throw "supplement pdflatex failed" }
+    # Float placement can change reference page numbers on the second pass of a fresh build.
+    foreach ($pass in 1, 2, 3) {
+        Write-Host "pdflatex supplement (pass $pass)"
+        & pdflatex -interaction=nonstopmode -halt-on-error supplement.tex
+        if ($LASTEXITCODE -ne 0) { throw "supplement pdflatex failed (pass $pass)" }
+    }
     Write-Host "Wrote $(Join-Path $paper 'supplement.pdf')"
 }
 
