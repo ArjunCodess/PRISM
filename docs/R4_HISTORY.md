@@ -20,7 +20,7 @@ All families share the learners (L2 logistic regression, shallow histogram boost
 | Family | Features | Count |
 |---|---|---|
 | `latest_risk_model` | transforms of the latest risk | 5 |
-| `snapshot_model` | plus every numeric field of the latest message | 112 |
+| `snapshot_model` | plus the latest message's numeric fields except the mission number, and the object type | 112 |
 | `unordered_history` | plus order-free summaries of earlier messages and the count | 191 |
 | `ordered_history` | plus time-aware changes, slopes and update intervals | 303 |
 | `sequence_model` | snapshot plus 100 fixed random causal kernels over the last 8 messages (logistic only) | 413 |
@@ -62,7 +62,7 @@ Differences are `ordered_history` (or `history_ranking`) minus the comparator, s
 | shuffled, seed 12 | −0.075 (−0.135, −0.010), 0.030 | −2 (−5, +2), 0.52 |
 | shuffled, seed 13 | −0.211 (−0.525, −0.021), 0.019 | −2 (−6, +2), 0.53 |
 
-- **Shuffle control.** Permuting the earlier messages and refitting raised the loss in all three seeds (1.151, 0.949, 1.085 against 0.874; unadjusted p 0.01 to 0.03). It did not lower the review yield (54, 53, 53 against 51). The loss result does not show that order helps: the shuffled models are also no better than the order-free model (0.960), which shuffling cannot touch, so scrambled trajectory features may simply act as harmful noise.
+- **Shuffle control.** Permuting the earlier messages and refitting raised the loss in all three seeds (1.151, 0.949, 1.085 against 0.874; unadjusted p 0.01 to 0.03). It did not lower the review yield (54, 53, 53 against 51). The loss result does not show that order helps: the shuffled models show no consistent advantage over the order-free model (0.960, which shuffling cannot touch; seed 12 is slightly lower at 0.949), so scrambled trajectory features may simply act as harmful noise.
 - **Fixed learner.** Ordered minus unordered is −0.027 (−0.245, +0.133) with logistic regression and −0.049 (−0.422, +0.274) with boosting. With boosting, adding the latest message's other fields made the loss worse than latest risk alone (+0.480, 0.078 to 1.081, p = 0.012).
 - **Ordering versus forecasting.** Models with more fields put more high events near the very top (23 to 25 at 1% against 16). The snapshot model does this as well as history does, and the gain is gone at the 5% budget. History − latest risk at 1% is +8 (−1, +15), p = 0.12.
 - **Why the loss does not improve.** Ordered history finds as many high events as identity persistence (47) with 5 fewer false alarms, but its squared error on high events is larger (0.362 against 0.330).

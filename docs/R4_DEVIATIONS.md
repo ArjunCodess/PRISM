@@ -43,7 +43,7 @@ H1 to H3, their comparators, metrics, populations, outer blocks, review budget, 
 **History (H2, H3).**
 
 - The latest-risk model (0.880), snapshot (1.044), order-free (0.960), ordered (0.874) and sequence (1.248) models all have a higher development loss than persistence (0.804). Message count and age alone give 21.3.
-- Shuffling earlier messages raised the loss in three seeds. This does not show that order helps: the shuffled models are also no better than the order-free model.
+- Shuffling earlier messages raised the loss in three seeds. This does not show that order helps: the shuffled models show no consistent advantage over the order-free model (seed 12 is slightly lower, 0.949 against 0.960).
 - The sequence model was run with logistic regression only, on one fixed encoder.
 
 **Landmarks and hazard.**

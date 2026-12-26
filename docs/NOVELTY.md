@@ -4,7 +4,7 @@ Written 22 December 2026, rewritten on 23 December 2026 after round 4, and updat
 
 ## One-sentence message
 
-On ESA's Collision Avoidance Challenge archive, conjunction message history shows no demonstrated predictive value beyond a properly optimised latest-risk forecast: neither a tuned cascade nor the history models and ranking improve on their comparators on the development events, no history model improves on persistence at any lead time from four days to one, and the one positive official signal is no longer distinguishable from zero when reweighted to development prevalence.
+On ESA's Collision Avoidance Challenge archive, conjunction message history shows no demonstrated predictive value beyond a validation-tuned latest-risk forecast: neither a tuned cascade nor the history models and ranking improve on their comparators on the development events, no history model improves on persistence at any lead time from four days to one, and the one positive official signal is no longer distinguishable from zero when reweighted to development prevalence.
 
 ## What is new (empirical, specific to this benchmark)
 
