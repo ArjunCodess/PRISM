@@ -1,5 +1,9 @@
 """Reproduce the headline queue decomposition from the frozen event forecasts."""
 
+import json
+import statistics
+from pathlib import Path
+
 import pytest
 
 from scripts.audit_r4_selection import audit
@@ -44,3 +48,72 @@ def test_saved_queue_decomposition_and_timing():
                 tuple(sorted(primary, key=lambda name: population["losses"][name][subset]))
                 == ordering
             )
+
+
+ROOT = Path(__file__).resolve().parents[2]
+
+
+def load(rel):
+    return json.loads((ROOT / rel).read_text(encoding="utf-8"))
+
+
+def assert_close(actual, recorded, where="report"):
+    if isinstance(recorded, dict):
+        assert set(actual) == set(recorded), where
+        for key in recorded:
+            assert_close(actual[key], recorded[key], f"{where}.{key}")
+    elif isinstance(recorded, list):
+        assert len(actual) == len(recorded), where
+        for i, (a, r) in enumerate(zip(actual, recorded)):
+            assert_close(a, r, f"{where}[{i}]")
+    else:
+        assert actual == pytest.approx(recorded, abs=1e-9), where
+
+
+def test_committed_audit_is_what_the_script_computes():
+    assert_close(json.loads(json.dumps(audit())), load("experiments/r4/selection_audit.json"))
+
+
+def test_repeated_refits_support_the_stated_spread():
+    report = load("experiments/r4/history_refits.json")
+    runs = report["partitions"]
+    assert [run["repeat"] for run in runs] == list(range(20))
+    h2 = [run["loss"]["ordered_history"] - run["loss"]["tuned_cascade"] for run in runs]
+    h3 = [
+        run["positives_found"]["ordered_history"] - run["positives_found"]["persistence"]
+        for run in runs
+    ]
+    for values, key in ((h2, "h2_loss_delta"), (h3, "h3_found_delta")):
+        assert_close(
+            {
+                "min": min(values),
+                "median": statistics.median(values),
+                "max": max(values),
+                "sample_sd": statistics.stdev(values),
+                "negative": sum(v < 0 for v in values),
+                "positive": sum(v > 0 for v in values),
+                "zero": sum(v == 0 for v in values),
+            },
+            report["spread"][key],
+            key,
+        )
+    # The refitted comparator agrees with the original cascade package on every partition.
+    original = load("experiments/r4/cascade.json")["repeated_partitions"]["procedures"]
+    assert [run["loss"]["tuned_cascade"] for run in runs] == pytest.approx(
+        original["tuned_cascade"]["pooled_loss"], abs=1e-9
+    )
+    assert sum(run["loss"]["ordered_history"] > run["loss"]["persistence"] for run in runs) == 19
+
+    spread2, spread3 = report["spread"]["h2_loss_delta"], report["spread"]["h3_found_delta"]
+    stated = (
+        f"ranged from $-{-spread2['min']:.3f}$ to $+{spread2['max']:.3f}$",
+        f"median $+{spread2['median']:.3f}$, sample SD {spread2['sample_sd']:.3f}",
+        f"history in {spread2['negative']} partitions",
+        f"ranged from $-{-spread3['min']:.0f}$ to $+{spread3['max']:.0f}$ high events",
+        f"sample SD {spread3['sample_sd']:.2f}",
+        f"fewer in {spread3['negative']}",
+    )
+    for name in ("main", "supplement", "workshop4", "conference"):
+        text = (ROOT / f"paper/{name}.tex").read_text(encoding="utf-8")
+        missing = [phrase for phrase in stated if phrase not in text]
+        assert not missing, (name, missing)

@@ -4,39 +4,39 @@
   "exit_status": 0,
   "artifacts": {
     "main.tex": {
-      "sha256": "ca377e2e12d6d6a7edee0ebe3befa395e88fda8b8ae70c1e4c0e25424f672ad0"
+      "sha256": "1c338155ec6863857524a100f5ed1d361e153b09f3891ec25f1049c367083ec0"
     },
     "main.pdf": {
-      "sha256": "2c75f37f0139f02aa9d16845a3e85f838a476435b5e178d693e48730fbc3323c",
+      "sha256": "c5bbd198c3249f0f9e82097bc43d64aeb491b465b657e8ae55ab7b089b8aa3bc",
       "pages": 12
     },
     "supplement.tex": {
-      "sha256": "3455a936e9b0b10e31972abff9d3e777913166046e94b4591a47f815cdd16f06"
+      "sha256": "6c2b094f7c4416dc4a4270ed7b416817b7487fe6a81031a7a353904f05c3497a"
     },
     "supplement.pdf": {
-      "sha256": "40059cd2ab7f33e30e67df7207b84fdad8f28bf642232aa9887a1a31c7cde691",
+      "sha256": "9bfcce0b849abd40b7cb6ed687dd0d4a87557b43808d28515751f77b56d554d1",
       "pages": 35
     },
     "workshop4.tex": {
-      "sha256": "24d88323bac5b3413d4ae9dceeb51c5baeb11c9b0876cd99336b37abcde93667"
+      "sha256": "3cc43b27c9f4173276a3c26a342f0c2897f9ee4ea88ca7b0e8552589794ea1f9"
     },
     "workshop4.pdf": {
-      "sha256": "0d9e31b994276d2ddb2e1e524e77e33326c181c52f807a9d9e7a9e63cd19b592",
-      "pages": 6
+      "sha256": "3c21d7853ecd3359fbd7e37ed6e4d23b3e3c436ce8d5e8b8aec801a3d6d50b39",
+      "pages": 7
     },
     "conference.tex": {
-      "sha256": "ee4abf1efc8f48da7b7e7d3129d0af395d4ed2f6eb131387a1d5766de9b8aedf"
+      "sha256": "0c0d822ce1602446ab7b95346a16b34dfd0e75ae53e55af7b58cbb25c8dc96d9"
     },
     "conference.pdf": {
-      "sha256": "a1679c05b17ddfb8524996d669240f87da42c606124596774a4996795997d75b",
-      "pages": 4
+      "sha256": "efeeece80483c816ead438491f4d2d98cb3f09ca71db478b04585ee7a59c06c2",
+      "pages": 5
     },
     "tmlr.tex": {
       "sha256": "525e5bcf283557e126acdbb88c32c8e25df6bba512dfe5f485b3d007adad978f"
     },
     "tmlr.pdf": {
-      "sha256": "f3bb61987015a1c92245a52460d61b07b978bb3faa552c35bad82035963214d7",
-      "pages": 17
+      "sha256": "61916ebe78b4987cfe9323413413104d6d35c5f29ecbf6560f661679b95ac2c1",
+      "pages": 18
     },
     "audit_results.tex": {
       "sha256": "26db9528eb04a5b76ccd5bbe13aab9be38b39ea696a9a440d026c351578892c8"

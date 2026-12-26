@@ -1,12 +1,12 @@
 # PRISM
 
-At a 5% review budget on ESA's Collision Avoidance Challenge official test, a history ranking found 84 high-risk events against 70 for persistence. A post-hoc audit attributes 11 of the 14 additional finds to reordering existing alerts. The matched latest-message snapshot already found 80, all among existing alerts.
+At a 5% review budget on ESA's Collision Avoidance Challenge official test, a history ranking found 84 high-risk events against 70 for persistence. A post-hoc audit attributes 11 of the 14 additional finds to reordering existing alerts. The matched latest-message snapshot already found 80, all among existing alerts. This is a secondary, unadjusted contrast, not one of the three frozen hypotheses.
 
 The official test had 178 alerts for 109 review slots. On development, all 308 alerts fit in their folds' 415 slots, leaving room to review potential escalations. PRISM measures both effects on archived forecasts of the final reported `log10(Pc)`, using the challenge's two-day cutoff.
 
 ## Current result
 
-The tested history models did not establish an advantage on development. All three headline intervals include zero, and all Holm-adjusted p-values are 1.0. Every evaluation label had been examined before the [protocol](docs/R4_PROTOCOL.md) was frozen, so the study is retrospective.
+The tested history models did not establish an advantage on development. All three headline intervals include zero, and all Holm-adjusted p-values are 1.0. This is no demonstrated advantage, not evidence of equivalence. Every evaluation label had been examined before the [protocol](docs/R4_PROTOCOL.md) was frozen, so the study is retrospective and exploratory.
 
 Development events: 8,293, of which 66 end high risk (final risk at least −6).
 
@@ -16,17 +16,16 @@ Development events: 8,293, of which 66 end high risk (final risk at least −6).
 | H2 | Does ordered history beat that cascade? | 0.874 against 0.839 | +0.035 (−0.179, +0.250), 0.74 | Not supported |
 | H3 | Does a history ranking find more high events at 5% review? | 51 against 53 of 66 | −2 (−6, +3), 0.63 | Not supported |
 
-H2 changes both the input and the forecasting procedure. The shared-learner comparisons give ordered-history loss differences of −0.170 [−0.524, +0.093] versus the latest-message snapshot, −0.086 [−0.479, +0.221] versus order-free history, and −0.002 [−0.117, +0.138] versus latest risk with cadence. The snapshot excludes event and mission identifiers. Among shuffle controls, seed 12 gave 0.9493 versus 0.9599 for order-free history, while the controls as a group did not establish a chronology advantage.
-
+H2 changes both the input and the forecasting procedure. The shared-learner comparisons give ordered-history loss differences of −0.170 [−0.524, +0.093] versus the latest-message snapshot, −0.086 [−0.479, +0.221] versus order-free history, and −0.002 [−0.117, +0.138] versus latest risk with cadence. The snapshot excludes event and mission identifiers. Among shuffle controls, seed 12 gave 0.9493 versus 0.9599 for order-free history, but the three shuffled models also found no fewer high events than the unshuffled one (54, 53, 53 against 51), so no contribution of chronology is demonstrated.
 
 - **Few events carry these contrasts.** H1 rests on one event (8767); without it the difference is −0.001.
-- **The official gain depends on the review setting.** On the official test (2,167 events, 150 high) the history ranking finds 84 high events at 5% review against 70 for latest risk (+14, +2 to +21, unadjusted p = 0.021). Reweighted to development prevalence the recall difference is +0.020 (−0.033, +0.047).
+- **The one positive signal is fragile and depends on the review setting.** On the official test (2,167 events, 150 high) the history ranking finds 84 high events at 5% review against 70 for latest risk (+14, +2 to +21, unadjusted p = 0.021). Reweighted to development prevalence the recall difference is +0.020 (−0.033, +0.047).
 - **Other horizons.** At landmarks from 96 to 24 hours, no history model has a demonstrably lower loss than persistence.
 - **Guarantees are costly and local.** With half the development events for calibration, a sequential test certifies at most 10% of high events unreviewed (95% confidence) at a latest-risk threshold of −15, which reviews 30% of events. The primary Bonferroni rule has too few positives (35 against 49 to 54 needed). Such a bound assumes exchangeability, which does not hold between development and the official test: 0.8% of events end high in one and 6.9% in the other.
 
-Across 20 repeated five-fold partitions, full inner selection and refitting on the same events gave H2 loss differences from -0.142 to +0.624 (median +0.172, sample SD 0.184, 4 favouring history). H3 ranged from -8 to +1 positives found (median -2, sample SD 2.18, 1 favouring history). These spreads describe sensitivity to partition and refitting on the same archive. [Per-partition report](experiments/r4/history_refits.json). Regenerate it and the per-event forecasts with `python scripts/refit_r4_history.py --output-dir NEW_DIRECTORY --workers 4` using the historical pins and checksum-verified ESA files.
+Across 20 repeated five-fold partitions of the same events, with full inner selection and refitting, ordered history minus the refitted cascade ranged from −0.142 to +0.624 in loss (median +0.172, sample SD 0.184) and favoured history in 4. Its loss exceeded persistence's in 19. The history ranking minus latest risk ranged from −8 to +1 high events (median −2, sample SD 2.18): more in 1 partition, the same in 2, fewer in 17. The [per-partition report](experiments/r4/history_refits.json) is committed; the per-event forecasts are not. Regenerate both with `python scripts/refit_r4_history.py --output-dir NEW_DIRECTORY --workers 4` using `experiments/requirements-fmts-review.txt` and the checksum-verified ESA files.
 
-Negative final `time_to_tca` occurs for 331 development targets and 97 official targets. The archive and its documentation leave the cause unexplained. Excluding these targets without refitting preserves the headline loss and review ordering on both populations, with some secondary loss reversals. Run `python scripts/audit_r4_selection.py` to reproduce the post-hoc audit from committed forecasts. Add `--check-raw` to compare the saved labels with the checksum-verified ESA files.
+Negative final `time_to_tca` occurs for 331 development targets and 97 official targets. The challenge paper and data description do not explain it. Excluding these targets without refitting keeps the loss ordering of persistence, tuned cascade and ordered history and the review ordering of history against persistence. Two secondary loss comparisons reverse: ordered history against latest risk with cadence in development, and persistence against latest risk with cadence on the official test. Run `python scripts/audit_r4_selection.py` to reproduce the post-hoc audit from committed forecasts, and add `--check-raw` to compare the saved labels with the checksum-verified ESA files.
 
 Zerrouki et al. study Transformer-based CDM trajectory forecasts on the Kelvins archive. Equivalence of metrics and splits with the challenge comparison remains unverified. [Acta Astronautica, 249, 1175–1186](https://doi.org/10.1016/j.actaastro.2026.08.013).
 
